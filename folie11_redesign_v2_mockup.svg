@@ -1,0 +1,63 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1280" height="720" fill="#ffffff"/>
+
+  <!-- Header (Deck-Stil) -->
+  <text x="60" y="60" font-size="30" font-weight="700" fill="#111111">Übergang zu unserem Problem</text>
+  <text x="60" y="88" font-size="18" fill="#555555">Vom allgemeinen MILP-Baukasten zum konkreten Modell der WFG-Bildung</text>
+  <rect x="60" y="102" width="1160" height="3" fill="#00549f"/>
+
+  <!-- Scharnier: was steht bereit  ->  unser Modell -->
+  <g>
+    <!-- linke Karte: Recap -->
+    <rect x="90" y="170" width="440" height="150" rx="12" fill="#f4f6f8" stroke="#c3ccd4"/>
+    <text x="115" y="205" font-size="15" font-weight="700" fill="#8a97a3">Was steht bereit</text>
+    <text x="115" y="238" font-size="17" fill="#333">· Problem als constrained clustering</text>
+    <text x="115" y="266" font-size="17" fill="#333">· gekoppelte Entscheidungen erkannt</text>
+    <text x="115" y="294" font-size="17" fill="#333">· LP/MILP + deklarativer Ansatz</text>
+
+    <!-- Pfeil -->
+    <line x1="548" y1="245" x2="628" y2="245" stroke="#00549f" stroke-width="5"/>
+    <polygon points="628,245 613,237 613,253" fill="#00549f"/>
+    <text x="588" y="230" font-size="16" font-weight="700" fill="#00549f" text-anchor="middle">jetzt</text>
+
+    <!-- rechte Karte: unser Modell -->
+    <rect x="646" y="170" width="544" height="150" rx="12" fill="#00549f"/>
+    <text x="672" y="205" font-size="15" font-weight="700" fill="#bcd6ef">Was jetzt folgt</text>
+    <text x="672" y="244" font-size="22" font-weight="700" fill="#ffffff">Ein konkretes MILP für die</text>
+    <text x="672" y="274" font-size="22" font-weight="700" fill="#ffffff">Bildung der Wirkflächengruppen</text>
+    <text x="672" y="303" font-size="14" fill="#cfe0f2">formal ausformuliert in Kapitel 5</text>
+  </g>
+
+  <!-- Roadmap der kommenden Folien (nur Abschnittsnamen, kein Inhalt) -->
+  <text x="90" y="392" font-size="15" font-weight="700" fill="#111">Aufbau der nächsten Folien</text>
+  <line x1="140" y1="452" x2="1140" y2="452" stroke="#9cc2e6" stroke-width="3"/>
+  <g text-anchor="middle">
+    <!-- Node 1 -->
+    <circle cx="200" cy="452" r="16" fill="#00549f"/>
+    <text x="200" y="457" font-size="15" font-weight="700" fill="#ffffff">1</text>
+    <text x="200" y="497" font-size="16" fill="#333">Mengen &amp;</text>
+    <text x="200" y="517" font-size="16" fill="#333">Variablen</text>
+    <!-- Node 2 -->
+    <circle cx="510" cy="452" r="16" fill="#00549f"/>
+    <text x="510" y="457" font-size="15" font-weight="700" fill="#ffffff">2</text>
+    <text x="510" y="497" font-size="16" fill="#333">Restriktionen</text>
+    <!-- Node 3 -->
+    <circle cx="820" cy="452" r="16" fill="#00549f"/>
+    <text x="820" y="457" font-size="15" font-weight="700" fill="#ffffff">3</text>
+    <text x="820" y="497" font-size="16" fill="#333">Zielfunktion</text>
+    <!-- Node 4 (Ergebnis) -->
+    <circle cx="1080" cy="452" r="16" fill="#ffffff" stroke="#00549f" stroke-width="3"/>
+    <text x="1080" y="457" font-size="14" font-weight="700" fill="#00549f">→</text>
+    <text x="1080" y="497" font-size="16" font-weight="700" fill="#00549f">Lösungs-</text>
+    <text x="1080" y="517" font-size="16" font-weight="700" fill="#00549f">varianten</text>
+  </g>
+
+  <!-- Takeaway -->
+  <rect x="60" y="560" width="1160" height="2" fill="#00549f"/>
+  <text x="60" y="596" font-size="20" font-weight="700" fill="#111">Ab hier übersetzen wir das Problem in ein konkretes, für den Solver lösbares Optimierungsmodell.</text>
+
+  <!-- Footer -->
+  <rect x="60" y="672" width="1160" height="2" fill="#d3dae1"/>
+  <text x="60" y="694" font-size="12" fill="#8a97a3">Folie 11 · Redesign v2 (Übergangs-/Abschnittsfolie) · Jan Michael Hendriks</text>
+  <text x="1220" y="694" font-size="12" fill="#8a97a3" text-anchor="end">Lehrstuhl für Software Engineering · RWTH Aachen</text>
+</svg>

@@ -1,0 +1,144 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1280" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="60" y="58" font-size="30" font-weight="700" fill="#111111">Übergang zu unserem Problem</text>
+  <text x="60" y="86" font-size="18" fill="#555555">Von der Ähnlichkeitsanalyse zu einer gekoppelten Entscheidung – gelöst als ein MILP</text>
+  <rect x="60" y="100" width="1160" height="3" fill="#00549f"/>
+
+  <!-- ZONE 1: bisher (Scholl), gedimmt -->
+  <g opacity="0.55">
+    <rect x="60" y="150" width="230" height="250" rx="10" fill="#f4f6f8" stroke="#c3ccd4"/>
+    <text x="175" y="178" font-size="15" font-weight="700" fill="#555555" text-anchor="middle">bisher · Scholl</text>
+    <rect x="82" y="196" width="186" height="46" rx="6" fill="#ffffff" stroke="#c3ccd4"/>
+    <text x="175" y="219" font-size="13" fill="#333" text-anchor="middle">feste Material- &amp;</text>
+    <text x="175" y="235" font-size="13" fill="#333" text-anchor="middle">Positionswerte</text>
+    <text x="175" y="262" font-size="16" fill="#8a97a3" text-anchor="middle">↓</text>
+    <rect x="82" y="270" width="186" height="40" rx="6" fill="#ffffff" stroke="#c3ccd4"/>
+    <text x="175" y="295" font-size="13" fill="#333" text-anchor="middle">Ähnlichkeitsmatrix</text>
+    <text x="175" y="322" font-size="16" fill="#8a97a3" text-anchor="middle">↓</text>
+    <rect x="82" y="330" width="186" height="40" rx="6" fill="#ffffff" stroke="#c3ccd4"/>
+    <text x="175" y="355" font-size="13" fill="#333" text-anchor="middle">Gruppierung</text>
+  </g>
+
+  <!-- Pfeil "jetzt" -->
+  <g>
+    <line x1="300" y1="275" x2="360" y2="275" stroke="#00549f" stroke-width="4"/>
+    <polygon points="360,275 349,269 349,281" fill="#00549f"/>
+    <text x="330" y="262" font-size="15" font-weight="700" fill="#00549f" text-anchor="middle">jetzt</text>
+  </g>
+
+  <!-- ZONE 2: gekoppelte Entscheidung (Hero) -->
+  <rect x="378" y="150" width="470" height="250" rx="10" fill="#f7fbff" stroke="#9cc2e6"/>
+  <text x="398" y="176" font-size="16" font-weight="700" fill="#00549f">Eine gekoppelte Entscheidung je Wirkfläche</text>
+
+  <!-- Wirkfläche i -->
+  <circle cx="430" cy="250" r="26" fill="#ffffff" stroke="#00549f" stroke-width="2"/>
+  <text x="430" y="248" font-size="13" fill="#333" text-anchor="middle">WF</text>
+  <text x="430" y="263" font-size="13" fill="#333" text-anchor="middle">i</text>
+
+  <!-- Kopplungs-Pfeil -->
+  <line x1="458" y1="250" x2="500" y2="250" stroke="#00549f" stroke-width="2.5"/>
+  <polygon points="500,250 490,245 490,255" fill="#00549f"/>
+
+  <!-- y-Auswahlgitter: Zeilen WF, Spalten Cluster -->
+  <g font-size="12" fill="#555">
+    <text x="512" y="196" text-anchor="middle">C1</text>
+    <text x="556" y="196" text-anchor="middle">C2</text>
+    <text x="600" y="196" text-anchor="middle">C3</text>
+    <text x="474" y="228" text-anchor="end">WF1</text>
+    <text x="474" y="272" text-anchor="end">WF2</text>
+    <text x="474" y="316" text-anchor="end">WF3</text>
+  </g>
+  <!-- Zellen -->
+  <g stroke="#cfd8e0">
+    <!-- Zeile 1 -->
+    <rect x="490" y="204" width="44" height="40" fill="#d6e6f7" stroke="#00549f" stroke-width="2.5"/>
+    <rect x="534" y="204" width="44" height="40" fill="#ffffff"/>
+    <rect x="578" y="204" width="44" height="40" fill="#ffffff"/>
+    <!-- Zeile 2 -->
+    <rect x="490" y="248" width="44" height="40" fill="#d6e6f7" stroke="#00549f" stroke-width="2.5"/>
+    <rect x="534" y="248" width="44" height="40" fill="#ffffff"/>
+    <rect x="578" y="248" width="44" height="40" fill="#ffffff"/>
+    <!-- Zeile 3 -->
+    <rect x="490" y="292" width="44" height="40" fill="#ffffff"/>
+    <rect x="534" y="292" width="44" height="40" fill="#d6e6f7" stroke="#00549f" stroke-width="2.5"/>
+    <rect x="578" y="292" width="44" height="40" fill="#ffffff"/>
+  </g>
+  <g font-size="12" fill="#00549f" font-weight="700" text-anchor="middle">
+    <text x="512" y="229">p2</text>
+    <text x="512" y="273">p1</text>
+    <text x="556" y="317">p3</text>
+  </g>
+
+  <!-- Legende Variable -->
+  <text x="648" y="222" font-size="15" fill="#111">y</text>
+  <text x="658" y="226" font-size="11" fill="#111">i,c,p</text>
+  <text x="686" y="222" font-size="14" fill="#333">= 1</text>
+  <text x="648" y="248" font-size="12.5" fill="#555">Wirkfläche i in Cluster c</text>
+  <text x="648" y="266" font-size="12.5" fill="#555">mit Positionsvariante p</text>
+  <text x="648" y="300" font-size="13" fill="#111">x</text>
+  <text x="656" y="304" font-size="10" fill="#111">i,c</text>
+  <text x="676" y="300" font-size="12.5" fill="#555">= Σ</text>
+  <text x="698" y="304" font-size="9" fill="#555">p</text>
+  <text x="706" y="300" font-size="12.5" fill="#555">y  (abgeleitet)</text>
+  <text x="398" y="386" font-size="13" font-style="italic" fill="#00549f">Cluster + Position stecken gemeinsam in einer Variablen.</text>
+
+  <!-- ZONE 3: Cluster-Ebene + Zielfunktion -->
+  <rect x="868" y="150" width="352" height="118" rx="10" fill="#ffffff" stroke="#9cc2e6"/>
+  <text x="888" y="176" font-size="15" font-weight="700" fill="#00549f">Cluster-Ebene</text>
+  <text x="888" y="202" font-size="13" fill="#333">Material je Cluster:  h</text>
+  <text x="1007" y="206" font-size="10" fill="#333">c,m</text>
+  <text x="888" y="228" font-size="13" fill="#333">global verwendet:  z</text>
+  <text x="1000" y="232" font-size="10" fill="#333">m</text>
+  <text x="888" y="254" font-size="13" fill="#333">Cluster aktiv:  a</text>
+  <text x="972" y="258" font-size="10" fill="#333">c</text>
+
+  <rect x="868" y="282" width="352" height="118" rx="10" fill="#eef5fc" stroke="#9cc2e6"/>
+  <text x="888" y="308" font-size="15" font-weight="700" fill="#00549f">Zielfunktion (min)</text>
+  <text x="888" y="338" font-size="14" fill="#111">Σ K</text>
+  <text x="918" y="342" font-size="10" fill="#111">m</text>
+  <text x="926" y="338" font-size="14" fill="#111">z</text>
+  <text x="936" y="342" font-size="10" fill="#111">m</text>
+  <text x="960" y="338" font-size="14" fill="#111">+ w</text>
+  <text x="988" y="342" font-size="10" fill="#111">C</text>
+  <text x="996" y="338" font-size="14" fill="#111">Σ a</text>
+  <text x="1024" y="342" font-size="10" fill="#111">c</text>
+  <text x="1044" y="338" font-size="14" fill="#111">+ β Σ R</text>
+  <text x="1108" y="342" font-size="10" fill="#111">c,d</text>
+  <text x="888" y="366" font-size="12" fill="#8a5a00">Material</text>
+  <text x="980" y="366" font-size="12" fill="#8a5a00">#Cluster</text>
+  <text x="1075" y="366" font-size="12" fill="#8a5a00">Kompaktheit</text>
+  <text x="888" y="388" font-size="11.5" fill="#555">pseudo-lexikographische Priorisierung</text>
+
+  <!-- Restriktions-Chips -->
+  <text x="60" y="446" font-size="14" font-weight="700" fill="#111">Harte Restriktionen (direkt im Modell erzwungen):</text>
+  <g font-size="13" fill="#00549f">
+    <rect x="60" y="458" width="176" height="34" rx="17" fill="#eef5fc" stroke="#9cc2e6"/>
+    <text x="148" y="480" text-anchor="middle">Σ y = 1 (eindeutig)</text>
+    <rect x="248" y="458" width="176" height="34" rx="17" fill="#eef5fc" stroke="#9cc2e6"/>
+    <text x="336" y="480" text-anchor="middle">Mindestgröße μ = 2</text>
+    <rect x="436" y="458" width="182" height="34" rx="17" fill="#eef5fc" stroke="#9cc2e6"/>
+    <text x="527" y="480" text-anchor="middle">Materialzulässigkeit</text>
+    <rect x="630" y="458" width="176" height="34" rx="17" fill="#eef5fc" stroke="#9cc2e6"/>
+    <text x="718" y="480" text-anchor="middle">Must-/Cannot-Link</text>
+    <rect x="818" y="458" width="220" height="34" rx="17" fill="#eef5fc" stroke="#9cc2e6"/>
+    <text x="928" y="480" text-anchor="middle">Bounding-Box ≤ Bauraum</text>
+  </g>
+
+  <!-- Ergebnis-Pfeil + Output -->
+  <g>
+    <line x1="1050" y1="440" x2="1050" y2="418" stroke="#00549f" stroke-width="0"/>
+  </g>
+  <rect x="1058" y="458" width="162" height="34" rx="8" fill="#00549f"/>
+  <text x="1139" y="480" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">→ WFG-Kandidaten</text>
+
+  <!-- Takeaway -->
+  <rect x="60" y="548" width="1160" height="2" fill="#00549f"/>
+  <text x="60" y="582" font-size="19" font-weight="700" fill="#111">Gruppierung, Material und Position werden nicht nacheinander, sondern gemeinsam in einem MILP entschieden.</text>
+
+  <!-- Footer -->
+  <rect x="60" y="672" width="1160" height="2" fill="#d3dae1"/>
+  <text x="60" y="694" font-size="12" fill="#8a97a3">Folie 11 · Redesign-Idee · Jan Michael Hendriks</text>
+  <text x="1220" y="694" font-size="12" fill="#8a97a3" text-anchor="end">Lehrstuhl für Software Engineering · RWTH Aachen</text>
+</svg>

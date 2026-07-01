@@ -1,0 +1,8 @@
+node_modules/
+dist/
+tmp/
+__pycache__/
+*.pyc
+.Rhistory
+.DS_Store
+npm-debug.log*

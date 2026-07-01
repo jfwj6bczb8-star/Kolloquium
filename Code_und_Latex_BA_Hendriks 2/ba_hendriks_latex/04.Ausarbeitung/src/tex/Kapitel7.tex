@@ -1,0 +1,104 @@
+\chapter{Zusammenfassung und Ausblick}
+
+\section{Zusammenfassung und Fazit}
+
+Ziel dieser Arbeit war die Entwicklung eines Verfahrens, das Wirkflächen automatisiert zu
+Wirkflächengruppen gruppiert und dabei gleichzeitig zulässige Material- und Positionsentscheidungen
+trifft. Den Ausgangspunkt bildete das Verfahren von Scholl \cite{Scholl2025}, das Wirkflächen auf
+Grundlage fest vorgegebener Material- und Positionswerte zu Wirkflächengruppen aggregiert. In der
+frühen Produktentwicklung liegen diese Eigenschaften jedoch häufig noch nicht eindeutig fest:
+Unterschiedliche Materialien können dieselbe Funktion erfüllen, und eine Wirkfläche kann innerhalb
+konstruktiv zulässiger Grenzen verschiedene Positionen einnehmen. Da die Ähnlichkeit zweier
+Wirkflächen damit von der jeweils gewählten Kombination abhängt, lassen sich Gruppierung,
+Materialwahl und Positionswahl nicht unabhängig voneinander bestimmen.
+
+Aus dieser Problemstellung wurden in Kapitel~3 drei Forschungsfragen abgeleitet, die im Verlauf
+der Arbeit beantwortet wurden. Die erste Forschungsfrage~(F1) betraf die Berücksichtigung variabler
+Material- und Positionsoptionen bei der Bewertung und Gruppierung von Wirkflächen. Sie wurde durch
+eine intervallbasierte Modellierung beantwortet, bei der je Wirkfläche mehrere zulässige
+Materialoptionen sowie mehrere mögliche Positionen innerhalb eines Toleranzbereichs zugelassen
+werden. Die zweite Forschungsfrage~(F2) zielte auf die
+gemeinsame Formulierung von Zuordnung, Material- und Positionswahl in einem einheitlichen
+Optimierungsmodell. Hierfür wurde ein gemischt-ganzzahliges lineares Programm (MILP) entwickelt,
+das die Clusterzuordnung der Wirkflächen sowie die Auswahl von Material und Position als gekoppelte
+Entscheidungen in einem gemeinsamen Modell abbildet (Kapitel~5). Die dritte Forschungsfrage~(F3)
+betraf die Integration globaler technischer Nebenbedingungen in die Bildung von Wirkflächengruppen.
+Diese wurden unmittelbar als Restriktionen in das Optimierungsmodell aufgenommen, sodass sie bereits
+während der Lösungsfindung eingehalten werden und nicht erst nachträglich geprüft werden müssen.
+Berücksichtigt wurden insbesondere paarweise Must- und Cannot-Link-Beziehungen, eine
+Mindestclustergröße als Cardinality Constraint sowie eine Begrenzung der Bauraumausdehnung einer
+Gruppe als Attribute Constraint.
+
+Die praktische Eignung des Verfahrens wurde in Kapitel~6 am Fallbeispiel der dezentralen
+Hydraulik~II \cite{IGF01IF22246N} untersucht. Für eine Instanz mit 94 aktiven Wirkflächen wurden
+Lösungen erzeugt und einer manuell erstellten Referenzgruppierung gegenübergestellt. Die Analyse der Positionswahl verdeutlichte, dass die
+Nutzung der zulässigen Verschiebungsspielräume die Bounding-Box einer Gruppe deutlich verkleinert,
+im betrachteten Cluster um rund 37\,\%. Zwei ausgewählte Lösungsvarianten wurden anschließend
+fachlich eingeordnet: Variante~A reproduziert die manuelle Referenzgruppierung weitgehend und
+integriert darüber hinaus funktionsübergreifende Wirkflächen, während Variante~B durch eine
+erweiterte Materialauswahl eine kompaktere Lösung mit weniger Gruppen erzeugt.
+
+Offen bleibt die Frage der Validierung. Da für die Bildung von Wirkflächengruppen keine eindeutige
+Ground Truth existiert, lässt sich nicht unmittelbar bestimmen, ob eine gefundene Lösung die
+bestmögliche Bauteilstruktur darstellt. Gleichwohl konnten durch das Verfahren neue Ansätze für die
+Ausgestaltung der Bauteilstruktur aufgezeigt werden, die beispielsweise die Anzahl der Bauteile
+reduzieren könnten.
+
+Insgesamt zeigt die Arbeit, dass das intervallbasierte Clustering von Wirkflächen ein geeigneter
+Ansatz zur automatisierten Unterstützung der Bauteilstrukturierung in MBSE-Systemmodellen ist.
+Darüber hinaus zeigt sich, dass ein gemischt-ganzzahliges lineares Programm eine geeignete
+Möglichkeit zur Umsetzung dieses Ansatzes bietet und brauchbare Lösungsvarianten mit interessanten Trade-offs erzeugen kann.
+
+Insgesamt ist die Zielsetzung dieser Arbeit damit vollumfänglich erfüllt: Das entwickelte
+intervallbasierte Verfahren erweitert den Ansatz von Scholl um die variable Material- und
+Positionswahl, integriert die technischen Nebenbedingungen direkt in das Optimierungsmodell und
+erzeugt am realen Fallbeispiel plausible Gruppierungsvarianten als Ausgangspunkt für die weitere
+Bauteilgestaltung.
+
+\section{Ausblick}
+
+Aufbauend auf den Ergebnissen dieser Arbeit ergeben sich mehrere Ansatzpunkte für zukünftige
+Untersuchungen, Ausarbeitungen und Verbesserungen.
+
+Ein erster Ansatzpunkt besteht in der weiteren Ausarbeitung der Materialbewertung. Wie in
+Abschnitt~\ref{sec:material-positions-analyse} gezeigt, bewertet das Modell ein Material bislang nur
+danach, ob es überhaupt verwendet wird, nicht nach der tatsächlich benötigten Menge, und die
+Vielfaltsminimierung dominiert die materialspezifische Bewertung: So wird etwa für Cluster~5 der
+nach Kosten und Dichte günstigere Stahl nicht gewählt, weil ein zusätzliches Material bestraft würde.
+Eine differenziertere Modellierung könnte die Materialwahl stärker in die Lösungsfindung einbeziehen.
+Denkbar sind insbesondere:
+\begin{itemize}
+    \item eine Kopplung von Clustergröße beziehungsweise Bauteilvolumen und Materialkosten, sodass
+          die Materialwahl die wirtschaftliche Bewertung einer Gruppe mengenabhängig und unmittelbar
+          beeinflusst, und
+    \item eine differenzierte Auswertung, die Kosten, Gewicht und Performance der zulässigen
+          Materialien gemeinsam berücksichtigt.
+\end{itemize}
+
+Zukünftig sollte zudem automatisiert berücksichtigt werden, dass Trennflächen die Gruppierung
+bestimmter Wirkflächen unzulässig machen können. In der aktuellen Umsetzung müssen solche
+Trennflächen manuell als Cannot-Link-Beziehungen modelliert werden. Die Bestimmung der Lage einer
+Wirkfläche in Bezug auf eine andere ist dabei nicht immer durch eine einfache Heuristik wie
+\glqq links\grqq{} oder \glqq rechts\grqq{} von einer Trennfläche beschreibbar, sodass hierfür ein
+allgemeineres Verfahren erforderlich wäre.
+
+Darüber hinaus sollte die Methodik auf weitere reale Datensätze angewendet werden. Weitere
+Fallbeispiele aus verschiedenen Bereichen des Maschinenbaus könnten zeigen, ob die Methodik allgemein
+übertragbar ist.
+
+Ein weiterer Ansatzpunkt besteht in der Erweiterung der Bewertungskriterien. Neben Material, Position
+und Bounding-Box-Ausdehnung könnten die von Scholl \cite{Scholl2025} identifizierten Eigenschaften
+direkter und indirekter Symmetrie potenziell über ein Pattern-Matching-Verfahren bestimmt und in die
+Bewertung einbezogen werden.
+
+Zudem könnte es ein vielversprechender Ansatz sein, bestimmte Strukturen vorzuklassifizieren. So
+ließe sich beispielsweise eine charakteristische Bauteilstruktur wie eine Welle definieren und
+anschließend ein Verfahren entwickeln, das solche spezifischen Bauteile erkennt und klassifiziert.
+
+Schließlich sollte untersucht werden, wie die Methodik in einen realen Entwicklungsprozess
+eingebunden werden kann. Die bisherige Anwendung erfolgt auf Basis eines bestehenden beziehungsweise
+rekonstruierten Fallbeispiels. Ein nächster Schritt wäre es, die Methode während eines laufenden
+Produktentwicklungsprozesses einzusetzen und ihren Nutzen unter realen Entwicklungsbedingungen zu
+bewerten.
+
+\cleardoublepage

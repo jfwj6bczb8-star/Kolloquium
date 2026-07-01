@@ -1,0 +1,23 @@
+{
+    "name": "kolloquium",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite --host 127.0.0.1",
+        "build": "vite build",
+        "preview": "vite preview --host 127.0.0.1",
+        "format": "prettier --write .",
+        "lint": "eslint ."
+    },
+    "dependencies": {
+        "katex": "^0.17.0",
+        "reveal.js": "^6.0.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.6.0",
+        "prettier": "^3.9.1",
+        "vite": "^8.1.0"
+    }
+}

@@ -1,0 +1,8 @@
+Titel         :   Clustering von Wirkflächen nach Merkmalsintervallen zur Optimierung der 			  Bauteilstruktur in MBSE-Systemmodellen
+Abgabedatum   : 24.06.2026
+Name          :	Hendriks
+Vorname       :	Jan Michael
+Mat.Nr.       : 422532
+Studiengang   :	Informatik
+Handy         : 015779633250
+Email         : Michael.Hendriks@rwth-aachen.de

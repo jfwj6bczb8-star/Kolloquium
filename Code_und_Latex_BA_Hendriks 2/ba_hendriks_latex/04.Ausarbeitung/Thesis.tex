@@ -1,0 +1,220 @@
+\documentclass[a4paper,11pt,twoside,openright]{report}
+
+\usepackage{graphicx}
+\usepackage{ngerman}
+\usepackage[utf8x]{inputenc}
+\usepackage{fancyvrb}
+\usepackage{courier}
+\usepackage{helvet}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{pdfpages}
+\usepackage[strict]{changepage}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usetikzlibrary{positioning}
+\usepackage{makecell}
+\providecommand{\textcite}[1]{\cite{#1}}
+\raggedbottom
+
+
+\pdfoptionpdfminorversion=6
+
+% \definecolor{se_dark_blue}{RGB}{0,103,166} % powerpoint
+\definecolor{se_dark_blue}{RGB}{0,96,178} % website
+% \definecolor{se_light_blue}{RGB}{119,158,201} % powerpoint
+\definecolor{se_light_blue}{RGB}{129,160,225} % website
+
+
+%% setup listings
+\usepackage{listings}
+\lstset{
+    numbers=left,
+    numberstyle=\tiny,
+    numbersep=5pt,
+    xleftmargin=11pt,
+    xrightmargin=4pt,
+    frame=single,
+    aboveskip=0pt,
+    belowskip=-6pt,
+    sensitive=true,
+    float=!t,
+    breaklines=true,
+    breakautoindent=true,
+    breakindent=0.6em,
+    captionpos=b,
+    tabsize=2,
+    showstringspaces=false,
+    basicstyle=\small\ttfamily,
+    morecomment=[l]{//},
+    morecomment=[s][\itshape]{/**}{*/}
+}
+
+%% defines the listings laguage named 'MontiArc' derived from the language 'Java' 
+%% adding the below listed keywords. See 
+%% ftp://ftp.tex.ac.uk/tex-archive/macros/latex/contrib/listings/listings.pdf
+%% for listings documentation
+\lstdefinelanguage{MontiArc}[]{Java}{
+  morekeywords={component, port, in, out, inv, package, import, connect, autoconnect}
+}
+
+% Seite einrichten
+\setlength{\voffset}{-1in}
+\setlength{\hoffset}{-1in}
+
+\setlength{\topmargin}{2.5cm}		   
+\setlength{\headheight}{0cm}		   
+\setlength{\headsep}{0cm}		   
+\setlength{\oddsidemargin}{3,3cm}  % innen ein wenig mehr Rand für die Klebebindung
+\setlength{\evensidemargin}{2,7cm} % dafür außen ein wenig weniger
+\setlength{\textwidth}{15cm}		   
+\setlength{\textheight}{23,5cm}		   
+\setlength{\parindent}{0cm}
+
+\newcommand{\emptyLine}{{\LARGE ~\\}}
+
+%% When writing in English:
+%\renewcommand{\sectionautorefname}{Section}
+%\renewcommand{\subsectionautorefname}{Subsection}
+%\newcommand{\listingautorefname}{Listing}
+%\renewcommand{\figureautorefname}{Figure}
+%\renewcommand{\bibname}{Bibliography}
+%\renewcommand{\contentsname}{Contents}
+%\renewcommand{\chaptername}{Chapter}
+
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+\definecolor{seblue}{RGB}{0,96,178}
+\definecolor{softblue}{RGB}{232,241,252}
+\definecolor{okgreen}{RGB}{34,139,74}
+\definecolor{badred}{RGB}{190,54,54}
+\definecolor{textgray}{RGB}{45,45,45}
+
+\tikzset{
+  wf/.style={
+    circle,
+    draw=seblue,
+    fill=softblue,
+    very thick,
+    minimum size=11mm,
+    font=\sffamily\bfseries\small,
+    text=textgray
+  },
+  mledge/.style={
+    draw=seblue,
+    very thick,
+    -{Latex[length=2mm]},
+    shorten >=1.5pt,
+    shorten <=1.5pt
+  },
+  box/.style={
+    rounded corners=2pt,
+    draw=#1,
+    fill=#1!8,
+    line width=.8pt,
+    inner sep=5pt,
+    font=\sffamily\small,
+    text=textgray,
+    align=left
+  },
+  panel/.style={
+    rounded corners=3pt,
+    draw=#1,
+    fill=#1!4,
+    line width=1pt,
+    inner sep=8pt
+  },
+  note/.style={
+    font=\sffamily\small,
+    text=textgray,
+    align=center
+  }
+}
+
+\newcommand{\mustlinkcase}[7]{%
+  \begin{scope}[shift={#1}]
+    \node[wf] (w1) at (-2.25,2.35) {\(\mathrm{WF}_i\)};
+    \node[wf] (w2) at (0,2.35) {\(\mathrm{WF}_j\)};
+    \node[wf] (w3) at (2.25,2.35) {\(\mathrm{WF}_k\)};
+
+    \draw[mledge] (w1) -- node[above,font=\sffamily\tiny,text=seblue] {Must-Link} (w2);
+    \draw[mledge] (w2) -- node[above,font=\sffamily\tiny,text=seblue] {Must-Link} (w3);
+
+    \node[box=seblue,anchor=north,text width=5.35cm] (mat) at (0,1.55) {
+      \textbf{Zulässige Materialien}\\
+      \(M_i=#3\)\\
+      \(M_j=#4\)\\
+      \(M_k=#5\)
+    };
+
+    \node[box=#2,below=3mm of mat,text width=5.35cm] (res) {
+      \textbf{Schnittmenge der Komponente}\\
+      \(M_{\{i,j,k\}}=M_i\cap M_j\cap M_k=#6\)
+    };
+
+    \node[note,text=#2,below=4mm of res,text width=5.35cm] (status) {\textbf{#7}};
+
+    \begin{scope}[on background layer]
+      \node[panel=#2,fit=(w1)(w3)(mat)(res)(status)] {};
+    \end{scope}
+  \end{scope}
+}
+
+
+
+\begin{document}
+
+% Einrücken von Absätzen verhindern und 1.5 Zeilen Absatzabstand
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5ex plus0.5ex minus0.5ex}
+
+\input{src/tex/cover_de}
+% \input{src/tex/cover_en} % English cover
+
+\clearpage
+
+% Die Eidesstattliche_Versicherung muss seperat abgegeben werden.
+% The Statutory_Declaration_in_Lieu_of_an_Oath has to be submitted as a separate document.
+% (In previous template versions it used to be embedded at this location)
+
+\input{src/tex/abstract}
+
+\input{src/tex/aufgabenstellung}
+
+\tableofcontents
+
+\clearpage
+
+% Ab erstem Kapitel Seiten arabisch zählen
+\setcounter{page}{1}
+\pagenumbering{arabic}
+
+\input{src/tex/Kapitel1.tex}
+\input{src/tex/Kapitel2.tex}
+\input{src/tex/Kapitel3.tex}
+\input{src/tex/Kapitel4}
+\input{src/tex/Kapitel5}
+\input{src/tex/Kapitel6}
+\input{src/tex/Kapitel7.tex}
+
+\bibliographystyle{alpha}
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Literaturverzeichnis}
+\bibliography{src/bib/Literatur}
+
+% Begin Anhang
+\appendix
+\input{src/tex/appendix_docu}
+
+\end{document}

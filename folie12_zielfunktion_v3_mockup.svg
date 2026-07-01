@@ -1,0 +1,76 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1280" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="60" y="52" font-size="28" font-weight="700" fill="#111111">Zielfunktion – drei gewichtete Ziele</text>
+  <rect x="60" y="68" width="1160" height="3" fill="#00549f"/>
+
+  <!-- Formel-Leiste -->
+  <rect x="60" y="82" width="1160" height="72" rx="10" fill="#f7fbff" stroke="#9cc2e6"/>
+  <text x="640" y="127" font-size="25" fill="#111" text-anchor="middle">
+    min<tspan dx="10" fill="#8a5a00">Σ K</tspan><tspan font-size="14" dy="6" fill="#8a5a00">m</tspan><tspan dy="-6" font-size="25" fill="#8a5a00"> z</tspan><tspan font-size="14" dy="6" fill="#8a5a00">m</tspan><tspan dy="-6" font-size="25" fill="#111">  +  </tspan><tspan fill="#00549f">w</tspan><tspan font-size="14" dy="6" fill="#00549f">C</tspan><tspan dy="-6" font-size="25" fill="#00549f"> Σ a</tspan><tspan font-size="14" dy="6" fill="#00549f">c</tspan><tspan dy="-6" font-size="25" fill="#111">  +  </tspan><tspan fill="#2f6b34">β Σ Σ R</tspan><tspan font-size="14" dy="6" fill="#2f6b34">c,d</tspan></text>
+
+  <!-- Drei Term-Karten mit Gewicht -->
+  <!-- Material -->
+  <rect x="60" y="166" width="372" height="150" rx="10" fill="#fdf6ea" stroke="#ead9bd"/>
+  <rect x="60" y="166" width="372" height="6" rx="3" fill="#8a5a00"/>
+  <text x="80" y="196" font-size="17" font-weight="700" fill="#8a5a00">1 · Material</text>
+  <rect x="300" y="180" width="112" height="24" rx="12" fill="#fff" stroke="#ead9bd"/>
+  <text x="356" y="197" font-size="13" font-weight="700" fill="#8a5a00" text-anchor="middle">Gewicht K_m</text>
+  <text x="80" y="228" font-size="15.5" font-weight="700" fill="#111">→ wenige / gute Materialien</text>
+  <text x="80" y="256" font-size="12.5" fill="#555">K_m selbst gewichtet:</text>
+  <text x="80" y="276" font-size="12.5" fill="#555">Vielfalt (fest 0,5) + Güte (0,5·w_m)</text>
+  <text x="80" y="296" font-size="12.5" fill="#555">w_m aus Kosten k_m &amp; Dichte ρ_m</text>
+
+  <!-- Cluster -->
+  <rect x="454" y="166" width="372" height="150" rx="10" fill="#eef5fc" stroke="#9cc2e6"/>
+  <rect x="454" y="166" width="372" height="6" rx="3" fill="#00549f"/>
+  <text x="474" y="196" font-size="17" font-weight="700" fill="#00549f">2 · Anzahl Cluster</text>
+  <rect x="708" y="180" width="98" height="24" rx="12" fill="#fff" stroke="#9cc2e6"/>
+  <text x="757" y="197" font-size="13" font-weight="700" fill="#00549f" text-anchor="middle">Gewicht w_C</text>
+  <text x="474" y="228" font-size="15.5" font-weight="700" fill="#111">→ wenige aktive WFGs</text>
+  <text x="474" y="256" font-size="12.5" fill="#555">weniger separate Bauteile</text>
+  <text x="474" y="276" font-size="12.5" fill="#555">und Schnittstellen</text>
+
+  <!-- Kompaktheit -->
+  <rect x="848" y="166" width="372" height="150" rx="10" fill="#f0f8f1" stroke="#cfe3d0"/>
+  <rect x="848" y="166" width="372" height="6" rx="3" fill="#2f6b34"/>
+  <text x="868" y="196" font-size="17" font-weight="700" fill="#2f6b34">3 · Kompaktheit</text>
+  <rect x="1130" y="180" width="72" height="24" rx="12" fill="#fff" stroke="#cfe3d0"/>
+  <text x="1166" y="197" font-size="13" font-weight="700" fill="#2f6b34" text-anchor="middle">Gewicht β</text>
+  <text x="868" y="228" font-size="15.5" font-weight="700" fill="#111">→ kompakte Bounding-Box</text>
+  <text x="868" y="256" font-size="12.5" fill="#555">fertigbar im begrenzten</text>
+  <text x="868" y="276" font-size="12.5" fill="#555">Bauraum (FDM / LPBF)</text>
+
+  <!-- Gewichtungs-Ebene -->
+  <rect x="60" y="330" width="1160" height="190" rx="10" fill="#ffffff" stroke="#9cc2e6"/>
+  <rect x="60" y="330" width="6" height="190" rx="3" fill="#00549f"/>
+  <text x="84" y="360" font-size="18" font-weight="700" fill="#111">Die Gewichte steuern den Schwerpunkt – nur die Verhältnisse zählen</text>
+
+  <!-- gamma -->
+  <rect x="84" y="376" width="360" height="64" rx="8" fill="#f7fbff" stroke="#9cc2e6"/>
+  <text x="102" y="402" font-size="17" fill="#111">γ = w_C / β</text>
+  <text x="102" y="426" font-size="12.5" fill="#555">Cluster ↔ Kompaktheit · groß: wenige, größere Gruppen</text>
+  <!-- eta -->
+  <rect x="460" y="376" width="360" height="64" rx="8" fill="#fdf6ea" stroke="#ead9bd"/>
+  <text x="478" y="402" font-size="17" fill="#111">η = w_M / w_C</text>
+  <text x="478" y="426" font-size="12.5" fill="#555">Material ↔ Cluster · groß: wenige/günstige Materialien</text>
+  <!-- Priorität -->
+  <rect x="836" y="376" width="360" height="64" rx="8" fill="#eef5fc" stroke="#9cc2e6"/>
+  <text x="854" y="402" font-size="17" font-weight="700" fill="#00549f">w_C ≫ w_M ≫ β</text>
+  <text x="854" y="426" font-size="12.5" fill="#555">Priorität: erst Cluster, dann Material, dann Kompaktheit</text>
+
+  <!-- Material intern -->
+  <rect x="84" y="452" width="1112" height="52" rx="8" fill="#fdf9f0" stroke="#ead9bd"/>
+  <text x="102" y="474" font-size="13.5" fill="#555">Material zusätzlich <tspan font-weight="700" fill="#8a5a00">intern</tspan> gewichtet:  K_m = β·γ·η·(0,5 + 0,5·w_m)  —  0,5 bestraft Vielfalt, 0,5·w_m bevorzugt günstige/dichte Materialien.</text>
+  <text x="102" y="494" font-size="12.5" fill="#8a97a3">w_m greift v. a. beim Neu-Einführen einer Materialklasse; sonst dominiert die Vielfaltsminimierung.</text>
+
+  <!-- Takeaway -->
+  <rect x="60" y="562" width="1160" height="2" fill="#00549f"/>
+  <text x="60" y="596" font-size="18" font-weight="700" fill="#111">Andere Verhältnisse γ, η → anderer Schwerpunkt → andere Lösungsvariante. Die Bewertungslogik steuert, nicht der Zufall.</text>
+
+  <!-- Footer -->
+  <rect x="60" y="672" width="1160" height="2" fill="#d3dae1"/>
+  <text x="60" y="694" font-size="12" fill="#8a97a3">Folie 12 · Redesign Zielfunktion v3 (Gewichtung aller Ziele) · Jan Michael Hendriks</text>
+  <text x="1220" y="694" font-size="12" fill="#8a97a3" text-anchor="end">Lehrstuhl für Software Engineering · RWTH Aachen</text>
+</svg>

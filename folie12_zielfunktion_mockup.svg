@@ -1,0 +1,69 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1280" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="60" y="56" font-size="29" font-weight="700" fill="#111111">Zielfunktion – Bewertung der zulässigen Lösungen</text>
+  <rect x="60" y="72" width="1160" height="3" fill="#00549f"/>
+
+  <!-- Formel-Leiste mit farbcodierten Termen -->
+  <rect x="60" y="92" width="1160" height="104" rx="10" fill="#f7fbff" stroke="#9cc2e6"/>
+  <text x="640" y="150" font-size="30" fill="#111" text-anchor="middle">
+    min<tspan dx="14" fill="#8a5a00">Σ K</tspan><tspan font-size="16" dy="6" fill="#8a5a00">m</tspan><tspan dy="-6" font-size="30" fill="#8a5a00"> z</tspan><tspan font-size="16" dy="6" fill="#8a5a00">m</tspan><tspan dy="-6" font-size="30" fill="#111">  +  </tspan><tspan fill="#00549f">w</tspan><tspan font-size="16" dy="6" fill="#00549f">C</tspan><tspan dy="-6" font-size="30" fill="#00549f"> Σ a</tspan><tspan font-size="16" dy="6" fill="#00549f">c</tspan><tspan dy="-6" font-size="30" fill="#111">  +  </tspan><tspan fill="#2f6b34">β Σ Σ R</tspan><tspan font-size="16" dy="6" fill="#2f6b34">c,d</tspan></text>
+  <!-- Term-Unterstriche -->
+  <rect x="360" y="168" width="150" height="4" rx="2" fill="#8a5a00"/>
+  <rect x="600" y="168" width="120" height="4" rx="2" fill="#00549f"/>
+  <rect x="820" y="168" width="150" height="4" rx="2" fill="#2f6b34"/>
+
+  <!-- Drei Term-Karten -->
+  <!-- 1 Material -->
+  <rect x="60" y="222" width="372" height="196" rx="10" fill="#fdf6ea" stroke="#ead9bd"/>
+  <rect x="60" y="222" width="372" height="6" rx="3" fill="#8a5a00"/>
+  <text x="82" y="256" font-size="18" font-weight="700" fill="#8a5a00">1 · Material</text>
+  <text x="82" y="286" font-size="20" fill="#111">Σ K<tspan font-size="12" dy="4">m</tspan><tspan dy="-4"> z</tspan><tspan font-size="12" dy="4">m</tspan></text>
+  <text x="82" y="322" font-size="16" font-weight="700" fill="#111">→ wenige / gute Materialien</text>
+  <text x="82" y="350" font-size="13.5" fill="#555">sortenrein &amp; wiederverwertbar;</text>
+  <text x="82" y="370" font-size="13.5" fill="#555">Gewicht K<tspan font-size="10" dy="3">m</tspan><tspan dy="-3"> aus Kosten &amp; Dichte</tspan></text>
+  <text x="82" y="398" font-size="13.5" fill="#555">(einheitlich = nur Anzahl Materialien)</text>
+
+  <!-- 2 Cluster -->
+  <rect x="454" y="222" width="372" height="196" rx="10" fill="#eef5fc" stroke="#9cc2e6"/>
+  <rect x="454" y="222" width="372" height="6" rx="3" fill="#00549f"/>
+  <text x="476" y="256" font-size="18" font-weight="700" fill="#00549f">2 · Anzahl Cluster</text>
+  <text x="476" y="286" font-size="20" fill="#111">w<tspan font-size="12" dy="4">C</tspan><tspan dy="-4"> Σ a</tspan><tspan font-size="12" dy="4">c</tspan></text>
+  <text x="476" y="322" font-size="16" font-weight="700" fill="#111">→ wenige aktive WFGs</text>
+  <text x="476" y="350" font-size="13.5" fill="#555">weniger separate Bauteile</text>
+  <text x="476" y="370" font-size="13.5" fill="#555">und weniger Schnittstellen</text>
+
+  <!-- 3 Kompaktheit -->
+  <rect x="848" y="222" width="372" height="196" rx="10" fill="#f0f8f1" stroke="#cfe3d0"/>
+  <rect x="848" y="222" width="372" height="6" rx="3" fill="#2f6b34"/>
+  <text x="870" y="256" font-size="18" font-weight="700" fill="#2f6b34">3 · Räumliche Kompaktheit</text>
+  <text x="870" y="286" font-size="20" fill="#111">β Σ Σ R<tspan font-size="12" dy="4">c,d</tspan></text>
+  <text x="870" y="322" font-size="16" font-weight="700" fill="#111">→ kompakte Bounding-Box</text>
+  <text x="870" y="350" font-size="13.5" fill="#555">fertigbar im begrenzten</text>
+  <text x="870" y="370" font-size="13.5" fill="#555">Bauraum (FDM / LPBF)</text>
+
+  <!-- Zielhierarchie -->
+  <rect x="60" y="440" width="1160" height="96" rx="10" fill="#ffffff" stroke="#9cc2e6"/>
+  <text x="82" y="470" font-size="16" font-weight="700" fill="#111">Zielhierarchie über die Gewichte (pseudo-lexikographisch)</text>
+  <g font-size="15">
+    <rect x="82" y="486" width="230" height="34" rx="17" fill="#eef5fc" stroke="#9cc2e6"/>
+    <text x="197" y="508" text-anchor="middle" fill="#00549f">w_C ≈ 1000  · wenige Cluster</text>
+    <text x="330" y="508" font-size="18" fill="#00549f" text-anchor="middle">≫</text>
+    <rect x="352" y="486" width="240" height="34" rx="17" fill="#fdf6ea" stroke="#ead9bd"/>
+    <text x="472" y="508" text-anchor="middle" fill="#8a5a00">K_m ≈ 100  · Material</text>
+    <text x="610" y="508" font-size="18" fill="#2f6b34" text-anchor="middle">≫</text>
+    <rect x="632" y="486" width="250" height="34" rx="17" fill="#f0f8f1" stroke="#cfe3d0"/>
+    <text x="757" y="508" text-anchor="middle" fill="#2f6b34">β = 0,5  · Kompaktheit</text>
+    <text x="922" y="508" font-size="13.5" fill="#555">Skalarisierung eines multikriteriellen Problems</text>
+  </g>
+
+  <!-- Takeaway -->
+  <rect x="60" y="556" width="1160" height="2" fill="#00549f"/>
+  <text x="60" y="590" font-size="19" font-weight="700" fill="#111">Andere Gewichte → andere Varianten: die Bewertungslogik steuert die Lösung, nicht der Zufall.</text>
+
+  <!-- Footer -->
+  <rect x="60" y="672" width="1160" height="2" fill="#d3dae1"/>
+  <text x="60" y="694" font-size="12" fill="#8a97a3">Folie 12 · Redesign Zielfunktion · Jan Michael Hendriks</text>
+  <text x="1220" y="694" font-size="12" fill="#8a97a3" text-anchor="end">Lehrstuhl für Software Engineering · RWTH Aachen</text>
+</svg>

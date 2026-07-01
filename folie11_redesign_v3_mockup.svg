@@ -1,0 +1,103 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1280" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="60" y="56" font-size="29" font-weight="700" fill="#111111">Unser Modell im Überblick</text>
+  <text x="60" y="84" font-size="17" fill="#555555">Alle Variablen und Nebenbedingungen des MILP (Kapitel 5) – gruppiert, ohne Zielfunktion</text>
+  <rect x="60" y="98" width="1160" height="3" fill="#00549f"/>
+
+  <!-- ===== Spalte 1: Entscheidungsvariablen ===== -->
+  <g>
+    <rect x="60" y="120" width="370" height="418" rx="10" fill="#ffffff" stroke="#9cc2e6"/>
+    <rect x="60" y="120" width="370" height="40" rx="10" fill="#00549f"/>
+    <rect x="60" y="150" width="370" height="10" fill="#00549f"/>
+    <text x="80" y="146" font-size="17" font-weight="700" fill="#ffffff">1 · Entscheidungsvariablen</text>
+
+    <!-- Kernvariable -->
+    <rect x="76" y="174" width="338" height="70" rx="7" fill="#eef5fc" stroke="#c9ddf1"/>
+    <text x="90" y="196" font-size="12" font-weight="700" fill="#8a5a00">KERN</text>
+    <text x="90" y="220" font-size="17" fill="#111">y<tspan font-size="11" dy="3">i,c,p</tspan><tspan dy="-3" font-size="17"> ∈ {0,1}</tspan></text>
+    <text x="90" y="238" font-size="12.5" fill="#555">Wirkfläche i in Cluster c mit Position p</text>
+
+    <text x="90" y="272" font-size="16" fill="#111">x<tspan font-size="11" dy="3">i,c</tspan><tspan dy="-3" font-size="16"> ∈ [0,1]</tspan></text>
+    <text x="90" y="290" font-size="12.5" fill="#555">reine Zuordnung (aus y abgeleitet)</text>
+
+    <text x="90" y="322" font-size="16" fill="#111">a<tspan font-size="11" dy="3">c</tspan><tspan dy="-3" font-size="16"> ∈ {0,1}</tspan></text>
+    <text x="90" y="340" font-size="12.5" fill="#555">Cluster aktiv / genutzt</text>
+
+    <text x="90" y="372" font-size="16" fill="#111">h<tspan font-size="11" dy="3">c,m</tspan><tspan dy="-3" font-size="16">, </tspan>z<tspan font-size="11" dy="3">m</tspan><tspan dy="-3" font-size="16"> ∈ {0,1}</tspan></text>
+    <text x="90" y="390" font-size="12.5" fill="#555">Material je Cluster / global verwendet</text>
+
+    <text x="90" y="422" font-size="16" fill="#111">L<tspan font-size="11" dy="3">c,d</tspan><tspan dy="-3" font-size="16">, </tspan>U<tspan font-size="11" dy="3">c,d</tspan><tspan dy="-3" font-size="16">, </tspan>R<tspan font-size="11" dy="3">c,d</tspan><tspan dy="-3" font-size="16"> ≥ 0</tspan></text>
+    <text x="90" y="440" font-size="12.5" fill="#555">Bounding-Box: untere/obere Grenze, Ausdehnung</text>
+
+    <text x="90" y="486" font-size="12.5" font-style="italic" fill="#00549f">Kern ist y: Cluster und Position in einer Variablen.</text>
+  </g>
+
+  <!-- ===== Spalte 2: Zuweisung & Aktivierung ===== -->
+  <g>
+    <rect x="450" y="120" width="370" height="418" rx="10" fill="#ffffff" stroke="#9cc2e6"/>
+    <rect x="450" y="120" width="370" height="40" rx="10" fill="#00549f"/>
+    <rect x="450" y="150" width="370" height="10" fill="#00549f"/>
+    <text x="470" y="146" font-size="17" font-weight="700" fill="#ffffff">2 · Zuweisung &amp; Aktivierung</text>
+
+    <rect x="466" y="176" width="338" height="66" rx="7" fill="#f6f9fc" stroke="#dbe6f0"/>
+    <text x="480" y="205" font-size="16" fill="#111">Σ<tspan font-size="10" dy="3">c,p</tspan><tspan dy="-3" font-size="16"> y</tspan><tspan font-size="11" dy="3">i,c,p</tspan><tspan dy="-3" font-size="16"> = 1</tspan></text>
+    <text x="480" y="228" font-size="12.5" fill="#555">jede Wirkfläche genau einer WFG + Position</text>
+
+    <rect x="466" y="252" width="338" height="66" rx="7" fill="#f6f9fc" stroke="#dbe6f0"/>
+    <text x="480" y="281" font-size="16" fill="#111">x<tspan font-size="11" dy="3">i,c</tspan><tspan dy="-3" font-size="16"> = Σ</tspan><tspan font-size="10" dy="3">p</tspan><tspan dy="-3" font-size="16"> y</tspan><tspan font-size="11" dy="3">i,c,p</tspan></text>
+    <text x="480" y="304" font-size="12.5" fill="#555">Kopplung Zuordnung ↔ Positionswahl</text>
+
+    <rect x="466" y="328" width="338" height="66" rx="7" fill="#f6f9fc" stroke="#dbe6f0"/>
+    <text x="480" y="357" font-size="16" fill="#111">Σ<tspan font-size="10" dy="3">i</tspan><tspan dy="-3" font-size="16"> x</tspan><tspan font-size="11" dy="3">i,c</tspan><tspan dy="-3" font-size="16"> ≥ μ · a</tspan><tspan font-size="11" dy="3">c</tspan></text>
+    <text x="480" y="380" font-size="12.5" fill="#555">Mindestgröße einer WFG (μ = 2)</text>
+
+    <rect x="466" y="404" width="338" height="66" rx="7" fill="#f6f9fc" stroke="#dbe6f0"/>
+    <text x="480" y="433" font-size="16" fill="#111">Σ<tspan font-size="10" dy="3">i</tspan><tspan dy="-3" font-size="16"> x</tspan><tspan font-size="11" dy="3">i,c</tspan><tspan dy="-3" font-size="16"> ≤ |I| · a</tspan><tspan font-size="11" dy="3">c</tspan></text>
+    <text x="480" y="456" font-size="12.5" fill="#555">Zuordnung nur in aktive Cluster</text>
+
+    <text x="470" y="500" font-size="12.5" font-style="italic" fill="#00549f">a koppelt Aktivierung, Größe und Zuordnung.</text>
+  </g>
+
+  <!-- ===== Spalte 3: Technische Nebenbedingungen ===== -->
+  <g>
+    <rect x="840" y="120" width="380" height="418" rx="10" fill="#ffffff" stroke="#9cc2e6"/>
+    <rect x="840" y="120" width="380" height="40" rx="10" fill="#00549f"/>
+    <rect x="840" y="150" width="380" height="10" fill="#00549f"/>
+    <text x="860" y="146" font-size="17" font-weight="700" fill="#ffffff">3 · Technische Nebenbedingungen</text>
+
+    <rect x="856" y="176" width="348" height="78" rx="7" fill="#eef7ef" stroke="#cfe3d0"/>
+    <text x="870" y="197" font-size="13" font-weight="700" fill="#2f6b34">MATERIAL</text>
+    <text x="870" y="219" font-size="14.5" fill="#111">x<tspan font-size="10" dy="3">i,c</tspan><tspan dy="-3" font-size="14.5"> ≤ Σ</tspan><tspan font-size="10" dy="3">m∈S_i</tspan><tspan dy="-3" font-size="14.5"> h</tspan><tspan font-size="10" dy="3">c,m</tspan><tspan dy="-3" font-size="14.5">   ·   h</tspan><tspan font-size="10" dy="3">c,m</tspan><tspan dy="-3" font-size="14.5"> ≤ z</tspan><tspan font-size="10" dy="3">m</tspan></text>
+    <text x="870" y="242" font-size="12.5" fill="#555">gemeinsames, zulässiges Material je WFG</text>
+
+    <rect x="856" y="262" width="348" height="62" rx="7" fill="#fdf1f1" stroke="#f2d4d4"/>
+    <text x="870" y="283" font-size="13" font-weight="700" fill="#a23b3b">PAARE</text>
+    <text x="870" y="306" font-size="14.5" fill="#111">x<tspan font-size="10" dy="3">i,c</tspan><tspan dy="-3" font-size="14.5">=x</tspan><tspan font-size="10" dy="3">j,c</tspan><tspan dy="-3" font-size="14.5">  (Must)   ·   x</tspan><tspan font-size="10" dy="3">i</tspan><tspan dy="-3" font-size="14.5">+x</tspan><tspan font-size="10" dy="3">j</tspan><tspan dy="-3" font-size="14.5"> ≤ 1  (Cannot)</tspan></text>
+
+    <rect x="856" y="332" width="348" height="78" rx="7" fill="#eef5fc" stroke="#c9ddf1"/>
+    <text x="870" y="353" font-size="13" font-weight="700" fill="#00549f">GEOMETRIE / BAURAUM</text>
+    <text x="870" y="375" font-size="14.5" fill="#111">L ≤ … ≤ U ,   R<tspan font-size="10" dy="3">c,d</tspan><tspan dy="-3" font-size="14.5"> ≥ U</tspan><tspan font-size="10" dy="3">c,d</tspan><tspan dy="-3" font-size="14.5">−L</tspan><tspan font-size="10" dy="3">c,d</tspan></text>
+    <text x="870" y="397" font-size="14.5" fill="#111">R<tspan font-size="10" dy="3">c,d</tspan><tspan dy="-3" font-size="14.5"> ≤ R</tspan><tspan font-size="10" dy="3">d</tspan><tspan dy="-8" font-size="10">max</tspan><tspan dy="5" font-size="14.5"> · a</tspan><tspan font-size="10" dy="3">c</tspan><tspan dy="-3" font-size="14.5">   (Bounding-Box ≤ Bauraum)</tspan></text>
+
+    <rect x="856" y="418" width="348" height="46" rx="7" fill="#f4f6f8" stroke="#d3dae1"/>
+    <text x="870" y="440" font-size="12.5" font-weight="700" fill="#666">MODELLSTÄRKUNG</text>
+    <text x="870" y="457" font-size="12.5" fill="#666">Symmetriebrechung &amp; gültige Cuts (Performance)</text>
+
+    <text x="860" y="500" font-size="12.5" font-style="italic" fill="#00549f">Alle Regeln sind hart im Modell – keine Nachfilterung.</text>
+  </g>
+
+  <!-- Hinweis Zielfunktion -->
+  <rect x="60" y="552" width="1160" height="34" rx="8" fill="#f4f6f8" stroke="#d3dae1"/>
+  <text x="80" y="574" font-size="14" fill="#555">Bewertung der zulässigen Lösungen – die <tspan font-weight="700" fill="#00549f">Zielfunktion</tspan> – folgt als eigener Schritt.</text>
+
+  <!-- Takeaway -->
+  <rect x="60" y="606" width="1160" height="2" fill="#00549f"/>
+  <text x="60" y="640" font-size="19" font-weight="700" fill="#111">Ein einziges Modell koppelt Zuordnung, Material und Position – kompakt in Variablen und harten Nebenbedingungen.</text>
+
+  <!-- Footer -->
+  <rect x="60" y="672" width="1160" height="2" fill="#d3dae1"/>
+  <text x="60" y="694" font-size="12" fill="#8a97a3">Folie 11 · Redesign v3 (Modell-Gesamtüberblick) · Jan Michael Hendriks</text>
+  <text x="1220" y="694" font-size="12" fill="#8a97a3" text-anchor="end">Lehrstuhl für Software Engineering · RWTH Aachen</text>
+</svg>

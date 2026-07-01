@@ -1,0 +1,456 @@
+\chapter{Methodischer Lösungsansatz}
+
+Kapitel~\ref{chap:problemdefinition} hat gezeigt, dass die Erweiterung des Wirkflächen-Clusterings um Materialoptionen und Positionsvarianten zu einem gekoppelten Optimierungsproblem führt. Clusterzuordnung, Materialwahl und Positionswahl beeinflussen sich gegenseitig und können daher nicht unabhängig voneinander bestimmt werden.
+
+Das Problem wird in dieser Arbeit als partitionierendes (hartes) Clustering im Sinne von Abschnitt~\ref{subsec:clustering_klassen} modelliert, bei dem jede Wirkfläche genau einem Cluster zugeordnet wird. Diese disjunkte Zuordnung entspricht der fachlichen Anforderung, dass eine Wirkfläche genau einem Bauteil angehört.
+Der methodische Lösungsansatz dieser Arbeit besteht darin, diese gekoppelten Entscheidungen in einem gemeinsamen gemischt-ganzzahligen linearen Optimierungsmodell abzubilden. Dieses Kapitel begründet die Wahl dieses Ansatzes, bewertet alternative Lösungsstrategien anhand ihrer Erweiterbarkeit, Skalierbarkeit und ihres Implementierungsaufwands, stellt die entwickelte Optimierungspipeline vor und erläutert die zentralen Modellierungsentscheidungen auf konzeptioneller Ebene. Die formale mathematische Ausarbeitung des Modells erfolgt anschließend in Kapitel~\ref{ch:entscheidungsweg}.
+
+\section{Anforderungen aus der Problemdefinition}
+\label{sec:method_anforderungen}
+Aus der Problemdefinition und dem Entwicklungskontext ergeben sich folgende Anforderungen an die fachliche Zulässigkeit der WFG-Kandidaten und an die Effizienz des Verfahrens.
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \caption{Anforderungen an den methodischen Lösungsansatz}
+    \label{tab:anforderungen-methodischer-loesungsansatz}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{0.28\textwidth}
+        >{\raggedright\arraybackslash}X
+    }
+        \toprule
+        \textbf{Anforderung} & \textbf{Bedeutung für den Lösungsansatz} \\
+        \midrule
+
+        Vollständige Zuordnung &
+        Jede Wirkfläche muss genau einer WFG zugeordnet werden. \\
+
+        \midrule
+
+        Harte technische Bedingungen &
+        Must-Link-, Cannot-Link- und Mindestgrößenbedingungen müssen direkt im Lösungsverfahren erzwungen werden. \\
+
+        \midrule
+
+        Gemeinsame Materialwahl &
+        Jede aktive WFG muss ein gemeinsames zulässiges Material erhalten. Eine Wirkfläche darf nur einer WFG zugeordnet werden, deren Material für diese Wirkfläche zulässig ist. \\
+
+        \midrule
+
+        Positionsentscheidung &
+        Für jede Wirkfläche muss eine zulässige Positionsvariante ausgewählt werden. \\
+
+        \midrule
+
+        Räumliche Bewertung &
+        Es sollen kompakte WFGs bevorzugt werden. \\
+
+        \midrule
+
+        Skalierbarkeit &
+        Das Verfahren muss auch für größere Instanzen praktikabel sein. \\
+
+        \midrule
+
+        Erweiterbarkeit &
+        Zusätzliche Nebenbedingungen oder weitere Zielgrößen sollen mit vertretbarem Aufwand in das Verfahren integrierbar sein. \\
+
+        \midrule
+
+        Interpretierbarkeit &
+        Die erzeugten Lösungen sollen fachlich nachvollziehbar sein, sodass die resultierenden WFGs als Grundlage für die weitere Bauteilgestaltung verwendet werden können. \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Die Anforderungen führen zu einem kombinatorischen Optimierungsproblem mit Zuordnungsentscheidungen, Auswahlentscheidungen und technischen Nebenbedingungen.
+
+
+
+\section{Abgrenzung alternativer Ansätze und Methodenwahl}
+\label{sec:methodenwahl}
+Neben einer als Lösungsansatz gewählten MILP-basierten Modellierung des Problems wurden zwei alternative Strategien betrachtet: eine Set-Partitioning-Formulierung mit Branch-and-Price sowie eine evolutionäre Intervalloptimierung auf Basis von CMA-ES (Covariance Matrix Adaptation Evolution Strategy).
+
+\subsection{Cluster-Selection und Set-Partitioning mit Column Generation}
+\label{subsec:cluster_selection_column_generation}
+
+Ein möglicher Ansatz besteht darin, nicht einzelne Wirkflächen direkt Clusterindizes zuzuordnen, sondern vollständige Kandidaten für Wirkflächengruppen zu erzeugen. Ein solcher Kandidat beschreibt eine mögliche Wirkflächengruppe einschließlich der enthaltenen Wirkflächen, eines gemeinsamen zulässigen Materials und der gewählten Positionsvarianten. 
+Danach wird aus diesen Kandidaten ausgewählt. Dabei wird das Auswahlproblem häufig als Masterproblem bezeichnet. Das Masterproblem enthält für jeden bereits bekannten Kandidaten eine Spalte. Eine Spalte steht also nicht für eine einzelne Wirkfläche, sondern für eine vollständige mögliche Wirkflächengruppe. Die Aufgabe des Masterproblems ist es, eine Kombination dieser Spalten auszuwählen, die alle Wirkflächen genau einmal abdeckt und die Zielfunktion minimiert.
+Dies entspricht dann einer Set-Partitioning-Formulierung. Solche Formulierungen werden öfter für Constrained Clustering und exakte Clusteringverfahren mit Column Generation genutzt \cite{Babaki2014,SudosoAloise2025}.
+
+Für die betrachtete Problemstellung muss ein Kandidat eine realisierte Alternative eines WFG-Kandidaten darstellen, also die enthaltenen Wirkflächen, ein gemeinsames zulässiges Material und die gewählten Positionsvarianten festlegen. 
+Die Zielfunktion bewertet die ausgewählten Kandidaten, beispielsweise über eine Clusterstrafe und ein Kompaktheitsmaß.
+Die Schwierigkeit liegt in der Größe der Kandidatenmenge. Eine vollständige Enumeration aller möglichen Wirkflächengruppen ist wegen des exponentiellen Wachstums nicht praktikabel. Column Generation versucht dieses Problem zu umgehen, indem zunächst nur ein eingeschränktes Masterproblem mit wenigen Kandidaten gelöst wird. Danach sucht ein weiteres Teilproblem, das sogenannte Pricing-Problem, nach zusätzlichen Kandidaten, die den Zielfunktionswert verbessern könnten. Hierzu nutzt das Verfahren Informationen aus der aktuellen Lösung des Masterproblems. Ein integriertes Branching überführt diese Zwischenergebnisse anschließend in diskrete Ja/Nein-Entscheidungen. Durch diese Kombination entsteht ein Branch-and-Price-Ansatz.
+
+Für die vorliegende Problemstellung wurde dieser Ansatz nicht weiterverfolgt. Der Suchraum möglicher WFG-Kandidaten wächst durch die Kombination aus Wirkflächenzuordnung, Materialoptionen und Positionsvarianten sehr stark an. Wird beispielsweise ein Kandidat aus \(s\) Wirkflächen gebildet, müssen zunächst diese \(s\) Wirkflächen aus insgesamt \(n\) Wirkflächen ausgewählt werden. Zusätzlich sind für den Kandidaten eine gemeinsame Materialwahl und die Positionsvarianten der enthaltenen Wirkflächen festzulegen. Bei \(m\) möglichen Materialien und \(p\) Positionsvarianten pro Wirkfläche ergibt sich überschlägig:
+\begin{equation}
+\binom{n}{s} \cdot m \cdot p^s
+\end{equation}
+mögliche realisierte Kandidaten der Größe \(s\). Bereits für \(n=100\) Wirkflächen, Kandidaten der Größe \(s=5\), \(m=3\) Materialoptionen und \(p=5\) Positionsvarianten ergibt sich:
+
+\begin{equation}
+\binom{100}{5} \cdot 3 \cdot 5^5
+=
+75\,287\,520 \cdot 3 \cdot 3125
+=
+705\,820\,500\,000.
+\end{equation}
+
+Damit entstehen bereits für Kandidaten aus nur fünf Wirkflächen mehr als \(7 \cdot 10^{11}\) mögliche Varianten. Für größere Instanzen und größere Cluster steigt diese Anzahl weiter stark an. Um einen explorativen Branch-and-Price-Ansatz effizient einsetzen zu können, wären daher problemangepasste Heuristiken zur Erzeugung guter Kandidaten erforderlich. Die Entwicklung solcher Heuristiken hätte einen erheblichen zusätzlichen Aufwand verursacht, weshalb stattdessen eine direkte integrierte MILP-Modellierung gewählt wird.
+
+
+\subsection{Evolutionäre Intervalloptimierung mit CMA-ES}
+\label{subsec:cma_es_intervalloptimierung}
+
+Als eine weitere alternative Lösungsstrategie wird ein Black-Box-Ansatz auf Basis von
+CMA-ES betrachtet. Die Grundidee besteht darin, Material- und
+Positionsentscheidungen nicht direkt in einem mathematischen Modell zu
+formulieren, sondern durch einen äußeren Optimierer vorzuschlagen. Für jeden
+vorgeschlagenen Kandidaten werden anschließend die Positionen und gegebenenfalls
+Materialoptionen festgelegt, ein heuristisches Clustering ausgeführt und die
+resultierende Gruppierung über einen Fitnesswert bewertet.
+
+Eine verwandte Bewertungsstruktur findet sich bei Hammer et al.~\cite{Hammer2025DBOpt}. Dort werden
+Parameter dichtebasierter Clusteringverfahren über einen internen
+Validierungsscore bewertet. Das Verfahren DBOpt koppelt den DBCV-Score (Density-Based Clustering Validation) mit
+Bayesian Optimization, um Parameterkombinationen für DBSCAN, HDBSCAN und
+OPTICS zu identifizieren. DBCV bewertet dabei die Clusterqualität anhand
+intra-clusterbezogener Dichte beziehungsweise Sparseness und inter-clusterbezogener
+Separation \cite{Hammer2025DBOpt}. Für die hier betrachtete Alternative
+würde nicht Bayesian Optimization, sondern CMA-ES als äußerer Optimierer
+verwendet.
+
+Auf die vorliegende Problemstellung übertragen würde CMA-ES Kandidaten für Positionswerte innerhalb der zulässigen Intervalle und Materialentscheidungen der Wirkflächen erzeugen. Für jeden Kandidaten müsste ein inneres Clusteringproblem eine Gruppierung der Wirkflächen bestimmen. Diese Gruppierung könnte anschließend über einen dichtebasierten Score, eine geometrische Kompaktheitsbewertung oder eine kombinierte Fitnessfunktion bewertet werden. Die hierfür benötigte Dichte kann aus den Ähnlichkeitswerten zwischen Wirkflächen abgeleitet werden, sodass Gruppen mit hoher innerer Ähnlichkeit eine höhere Dichte aufweisen als schwach zusammenhängende Gruppen. CMA-ES würde auf Grundlage dieser Fitnesswerte seine Suchverteilung anpassen und iterativ neue Kandidaten erzeugen.
+
+Ein Problem dabei ist die Bewertung im inneren Clusteringproblem. Das Clustering muss Must-Link-Beziehungen, Cannot-Link-Beziehungen, Mindestclustergrößen, Materialkompatibilität und geometrische Bewertungen berücksichtigen. 
+Das CMA-ES-Verfahren benötigt zur Anpassung seiner Suchverteilung eine große Anzahl von Fitnessauswertungen. Das innere Clusteringproblem müsste daher während eines Optimierungslaufs vielfach gelöst werden.
+
+Wird dieses innere Clusteringproblem heuristisch gelöst, bewertet CMA-ES nicht immer die beste Lösung für die vorgeschlagenen Material- und Positionsentscheidungen. Wird das innere Clusteringproblem dagegen exakt oder deklarativ gelöst, reduziert sich diese Verzerrung. Dann entsteht jedoch ein verschachteltes Optimierungsproblem, bei dem für jeden CMA-ES-Kandidaten deklarativ ein eigenes beschränktes Clusteringproblem gelöst werden muss, was hohe Laufzeiten verursachen kann. In ersten Experimenten zeigte sich, dass der Ansatz für kleine Instanzen mit 100 bis 300 Wirkflächen praktikable Lösungen erzeugte. Für größere Instanzen mit etwa 1000 Wirkflächen konnten hingegen innerhalb vertretbarer Rechenzeiten keine praktikablen Lösungen gefunden werden.
+
+
+\subsection{Begründung der Wahl einer MILP-Modellierung}
+\label{subsec:entscheidung_milp}
+
+
+
+
+Neben den zuvor betrachteten Ansätzen existieren weitere mögliche Lösungsstrategien, beispielsweise Constraint Programming, Clusteringverfahren auf Basis der Design Structure Matrix (DSM), graph- und cliquebasierte Verfahren, Netzwerkmodelle oder SAT-basierte Ansätze. 
+Diese Ansätze bieten zwar grundsätzlich interessante Möglichkeiten zur Lösung des betrachteten Optimierungsproblems, werden im Rahmen dieser Arbeit jedoch nicht weiterverfolgt. Der Grund hierfür liegt darin, dass sie meist lediglich eine alternative Darstellung der Zusammenhänge erlauben, jedoch keine effizienteren Lösungsverfahren für das kombinatorische Kernproblem bereitstellen.
+So existieren beispielsweise für eine DSM-, DMM- oder MDM-basierte Darstellung (Domain Mapping Matrix bzw. Multiple Domain Matrix), wie sie von Scholl angewandt wurde, spezifische Heuristiken. Bei umfangreicheren Problemstellungen wird jedoch häufig auf deklarative Ansätze zurückgegriffen, indem das Problem als MILP modelliert wird. Die Relevanz und den Nutzen einer solchen exakten Optimierungsformulierung im Rahmen von DSMs belegt beispielsweise die in~\cite{KimEtAl2025DSMMILP} beschriebene Anwendung auf das Modularisierungs- und Clusteringproblem:
+\begin{quote}
+Das DSM-Modularisierungs- bzw. Clusteringproblem zielt darauf ab,
+die Modularität eines Systems, quantifiziert durch die Q-Metrik,
+unter Berücksichtigung praktischer Randbedingungen aus Konstruktion,
+Fertigung und Instandhaltung zu maximieren. Hierfür wird eine
+gemischt-ganzzahlige lineare Optimierungsformulierung (MILP)
+entwickelt, mit der eine optimale Modularchitektur unter
+Nebenbedingungen bestimmt werden kann. Die Validierung erfolgt
+anhand zweier Fallstudien aus den Bereichen Automobil- und
+Schienenfahrzeugtechnik, welche die Wirksamkeit und praktische
+Anwendbarkeit des vorgeschlagenen Ansatzes belegen.
+\end{quote}
+Ausgehend von diesen Erkenntnissen fokussiert sich die vorliegende Arbeit auf die mathematische Formulierung und Modellierung als MILP, ohne die zugrunde liegenden Daten vorab in großem Umfang zu strukturieren.
+
+
+Die Entscheidung wurde zudem daran festgemacht, dass eine MILP-basierte Modellierung gut erweiterbar und skalierbar ist. Zusätzliche Nebenbedingungen oder weitere Zielgrößen können durch neue Gleichungen, Ungleichungen oder Erweiterungen der Zielfunktion vergleichsweise einfach integriert werden.
+
+
+Allerdings ist auch eine direkte MILP-Modellierung mit erheblichen Herausforderungen verbunden. Erste Modellvarianten führten bei großen Benchmark-Instanzen mit bis zu 1000 Wirkflächen zu sehr hohen Laufzeiten. Die Ursache hierfür lag primär in einer paarweisen Modellierung der Wirkflächen (für Details siehe Abschnitt~\ref{subsec:bounding_box_kompaktheit} und Abschnitt~\ref{sec:modellgroesse}), was zu einem extrem großen Lösungsraum führt. Für das Branch-and-Bound-Verfahren resultiert daraus ein so massiver Suchbaum, dass bereits dessen Aufbau signifikante Rechenzeit beansprucht. Bestimmte logische Zusammenhänge und Reduktionen dieses Lösungsraums lassen sich jedoch vergleichsweise einfach umsetzen, um den Suchraum effektiv einzuschränken.
+
+Zur Modellstärkung werden dabei z.\,B. sogenannte Cuts (Schnittebenen) eingesetzt. Dabei handelt es sich um zusätzliche mathematische Ungleichungen, die den Suchraum einschränken, indem sie Kombinationen wegschneiden, ohne dabei potenzielle optimale Lösungen auszuschließen. Ein Beispiel dafür findet sich in Abschnitt~\ref{subsec:materialkompatibilitaet}.
+
+Durch geeignete Preprocessing-Schritte, Modellstärkungen und die Wahl eines linearen Kompaktheitsmaßes auf Basis von Bounding-Boxen konnte die Lösbarkeit deutlich verbessert werden.
+
+Die Aufgabenstellung nennt für die systematische Parameterexploration zusätzlich Ansätze wie statistische Versuchsplanung (Design of Experiments), Sensitivitätsanalysen und Approximationsverfahren. Diese Verfahren und der zuvor betrachtete CMA-ES-Ansatz teilen dieselbe Grundstruktur: eine äußere Schleife über wiederholte Berechnungsläufe, die den Parameterraum abtastet oder approximiert. Da die vorliegende Arbeit das Kernproblem als MILP neu formuliert und die Teilentscheidungen über Zuordnung, Material und Position direkt integriert, ist eine solche vorgeschaltete Schicht nicht erforderlich.
+Dies kann jedoch zur Betrachtung und Generierung verschiedener Varianten dienen.
+
+Die daraus resultierende Optimierungspipeline sowie die getroffenen Modellierungsentscheidungen werden in den folgenden Abschnitten detailliert vorgestellt.
+
+
+
+
+\section{MILP-basierte Optimierungspipeline}
+\label{sec:milp_pipeline}
+
+Die Optimierungspipeline überführt Wirkflächendaten, Materialoptionen, Positionsvarianten und technische Paarrelationen in ein MILP-Modell. Nach dem Solverlauf werden die Entscheidungsvariablen in eine fachliche Clusterlösung zurückübersetzt und visualisiert. Abbildung~\ref{fig:optimierungspipeline_me} zeigt die Schritte der Pipeline.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{src/pic/Kapitel4/optimierungspipeline.png}
+    \caption{Überblick über die implementierte Optimierungspipeline des Verfahrens}
+    \label{fig:optimierungspipeline_me}
+\end{figure}
+
+
+Die Ausgangsdaten liegen im Rahmen dieser Arbeit als Excel-Dateien vor. Langfristig
+soll die Optimierung jedoch direkt an einen Systemmodellierer angebunden werden,
+sodass Wirkflächen, Wirkflächenpaare, Materialoptionen und Positionsintervalle
+unmittelbar aus dem Systemmodell übernommen werden können.
+Aus diesem Grund überführt zunächst das Preprocessing die Eingabedaten in eine einheitliche interne Repräsentation.
+Die einzelnen Schritte des Preprocessings werden in Abschnitt~\ref{sec:preprocessing} beschrieben.
+Dadurch bleibt der eigentliche Optimierungsalgorithmus unabhängig von der
+verwendeten Datenquelle.
+Dann werden im Preprocessing bestimmte Modellstärkungen vorgenommen, um die Rechenzeit zu reduzieren; diese werden in Abschnitt~\ref{subsec:materialkompatibilitaet} sowie in Abschnitt~\ref{sec:cuts_symmetrie} erläutert.
+Der Modellaufbau erzeugt auf Basis dieser Datenstrukturen Entscheidungsvariablen, Nebenbedingungen, gültige Modellstärkungen und die Zielfunktion.
+Das Modell wird dann von Gurobi ausgewertet.
+Das Postprocessing liest die Werte aus Gurobi aus und bereitet die Lösung für die Auswertung und Visualisierung vor.
+
+
+Während diese softwaretechnische Pipeline den algorithmischen Ablauf und die Datenströme strukturiert, erfordert die mathematische Umsetzung des Kernproblems zunächst grundlegende konzeptionelle Festlegungen. Die hierfür maßgeblichen theoretischen Grundlagen werden im folgenden Kapitel eingehend erläutert.
+
+
+
+\subsection{Harte technische Nebenbedingungen}
+\label{subsec:harte_technische_nebenbedingungen}
+
+Die harten Nebenbedingungen des Optimierungsmodells leiten sich direkt aus den physikalischen und methodischen Anforderungen an valide Wirkflächengruppen ab. 
+In der industriellen Praxis können vielfältige konstruktive, fertigungstechnische oder materialmechanische Ursachen dazu führen, dass eine gemeinsame Clustereinteilung bestimmter Wirkflächen kategorisch ausgeschlossen oder zwingend erforderlich ist. 
+Im Rahmen dieser Arbeit werden zur Definition dieser Restriktionen die folgenden wesentlichen Ursachen betrachtet: die geometrische Lage und Zuordnung der Wirkflächen, die wechselseitige Materialkompatibilität, die Einhaltung einer funktionalen Mindestclustergröße sowie explizite, technologisch begründete Bedingungen in Form von Must-Link- und Cannot-Link-Beziehungen.
+
+Der methodische Ansatz dieser Arbeit baut hierzu auf den absoluten Ausschlusskriterien für die Bauteilskelettbildung nach Scholl (siehe Abschnitt~2.1.3) auf und integriert diese systematisch in das mathematische Framework des Constrained Clusterings (siehe Abschnitt~\ref{sec:constrained_clustering}). Die Verletzung einer dieser im Folgenden definierten Bedingungen macht eine Gruppierung technisch unzulässig.
+
+\begin{enumerate}
+    \item \textbf{Wirkflächenpaarbedingung (Cannot-Link)}
+    \begin{itemize}
+        \item \textbf{Herkunft:} Die grundlegende Definition von Wirkflächenpaaren ist in \newline Abschnitt~2.1.1 dargelegt. Darauf aufbauend leitet Scholl in Abschnitt~2.1.3 die methodische Bedingung ab, dass die Partner eines solchen Paares zwingend getrennt werden müssen.
+        \item \textbf{Begründung:} Ein Wirkflächenpaar beschreibt per Definition den Austausch von Energie, Stoff oder Information zwischen zwei \textit{unterschiedlichen} Bauteilen. Folglich dürfen die beiden Flächen eines Paares nicht demselben Cluster (also demselben zukünftigen Bauteil) zugeordnet werden, da dies dem physikalischen Konzept einer Schnittstelle widerspräche.
+    \end{itemize}
+
+    \item \textbf{Zugehörigkeit zum Solution Element (Must-Link)}
+    \begin{itemize}
+        \item \textbf{Herkunft:} Diese Bedingung leitet sich aus der übergeordneten Systemmodellierung ab, in der Wirkflächen als feste Bestandteile von Solution Elements definiert sind.
+        \item \textbf{Begründung:} Wirkflächen, die im Systemmodell demselben Solution Element zugeordnet sind, bilden eine untrennbare funktionale Einheit. Sie müssen zwingend gemeinsam gruppiert werden, um diese logische Zusammengehörigkeit beim Übergang in die physikalische Produktstruktur beizubehalten.
+    \end{itemize}
+
+    \item \textbf{Mindestgröße aktiver Cluster (Cardinality Constraint)}
+    \begin{itemize}
+        \item \textbf{Herkunft:} Diese Restriktion basiert auf den geometrisch-strukturellen Vorgaben für Bauteilskelette nach Scholl (siehe Abschnitt~2.1.3).
+        \item \textbf{Begründung:} Eine WFG hat die mechanische Aufgabe, eine verbindende Struktur zwischen mindestens zwei Schnittstellen herzustellen. Ein Cluster, der nur eine einzige Wirkfläche enthält, realisiert keine solche Verbindung und ist als eigenständiges Bauteil technisch nicht sinnvoll.
+    \end{itemize}
+\newpage
+    \item \textbf{Gemeinsames Clustermaterial (Attribute Constraint)}
+    \begin{itemize}
+        \item \textbf{Herkunft:} Diese Bedingung stellt eine Erweiterung des absoluten Materialkriteriums von Scholl (siehe Abschnitt~2.1.3) dar.
+        \item \textbf{Begründung:} Da ein Festkörperbauteil aus einem homogenen Material gefertigt wird, müssen alle zugeordneten Wirkflächen materialkompatibel sein. Für alle Wirkflächen innerhalb einer gemeinsamen Wirkflächengruppe muss daher eine nichtleere Schnittmenge der Materialoptionen existieren.
+    \end{itemize}
+    \item \textbf{Bauraumbegrenzung der Wirkflächengruppen (Attribute Constraint)}
+\begin{itemize}
+    \item \textbf{Herkunft:} Diese Bedingung ergibt sich aus dem verfügbaren Bauraum des betrachteten Fertigungssystems.
+    \item \textbf{Begründung:} Eine Wirkflächengruppe ist nur dann als WFG-Kandidat zulässig, wenn ihre räumliche Ausdehnung innerhalb einer vorgegebenen maximalen Bauraumgröße liegt. Die formale Modellierung dieser Restriktion erfolgt in Abschnitt~\ref{sec:bounding-box-modellierung}.
+\end{itemize}
+\end{enumerate}
+
+
+
+\begin{table}[H]
+\centering
+
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{6pt}
+
+\begin{tabularx}{\textwidth}{
+    >{\raggedright\arraybackslash}p{0.22\textwidth}
+    >{\raggedright\arraybackslash}p{0.22\textwidth}
+    >{\raggedright\arraybackslash}p{0.50\textwidth}
+}
+\toprule
+\textbf{Bedingung} &
+\textbf{Constraint-Typ} &
+\textbf{Beschreibung} \\
+\midrule
+
+Wirkflächenpaarbedingung &
+Cannot-Link &
+Die beiden Wirkflächen eines Wirkflächenpaares dürfen nicht derselben Wirkflächengruppe zugeordnet werden. \\
+\midrule
+
+Must-Link-Beziehungen &
+Must-Link &
+Wirkflächen desselben Solution Elements müssen gemeinsam derselben Wirkflächengruppe zugeordnet werden. \\
+\midrule
+
+Mindestgröße aktiver Cluster &
+Cardinality Constraint &
+Jede Wirkflächengruppe muss mindestens zwei Wirkflächen enthalten. \\
+\midrule
+
+Gemeinsames Clustermaterial &
+Attribute Constraint &
+Alle Wirkflächen einer Wirkflächengruppe müssen mit einem gemeinsamen Material realisierbar sein. \\
+\midrule
+
+Bauraumbegrenzung &
+Attribute Constraint &
+Die WFG muss in den Bauraum passen. \\
+
+\bottomrule
+\end{tabularx}
+
+\caption{Übersicht der harten technischen Nebenbedingungen}
+\label{tab:harte-technische-nebenbedingungen}
+
+\end{table}
+
+\newpage
+
+
+\subsection{Auswahl des linearen Kompaktheitsmaßes}
+\label{subsec:bounding_box_kompaktheit}
+
+Um räumlich kompakte WFG zu bevorzugen, benötigt das Modell ein Kompaktheitsmaß, das die Ausdehnung bewertet und sich zugleich effizient in eine lineare Optimierungsstruktur integrieren lässt. Wie in Abschnitt~\ref{subsec:wf_kriterien} dargestellt, führen weit voneinander entfernte Wirkflächen zu ausladenden und damit ungünstigen WFG. Die Einführung von Kompaktheitskosten dient folglich dazu, große räumliche Distanzen innerhalb eines Clusters zu sanktionieren.
+Scholl bewertet Schnittstellenpositionen paarweise über Distanzen beziehungsweise daraus abgeleitete Ähnlichkeitsmaße.
+
+Eine vollständige paarweise Distanzmodellierung erzeugt für \(n\) Wirkflächen exakt
+\begin{equation}
+\frac{n(n-1)}{2}
+\end{equation}
+mögliche Paare. Bei einer Instanzgröße von 1000 Wirkflächen resultieren daraus $499\,500$ Paarbeziehungen. Diese müssten zudem mit komplexen Cluster- und Positionsentscheidungen gekoppelt werden. Zwar ließen sich euklidische Distanzen bei festen Positionsvarianten vorab berechnen, sie müssten jedoch für sämtliche Zuordnungsfälle im Modell verknüpft werden. Auch der Wechsel zu einer linearisierbaren Manhattan-Distanz löst das Problem der hohen Variablen- und Restriktionsanzahl nicht. Für große Probleminstanzen ist ein vollständiger paarweiser Ansatz folglich ineffizient.
+
+Als Alternativen wurden daher verschiedene Modellierungsansätze untersucht. Tabelle~\ref{tab:kompaktheitsvarianten} fasst deren Eigenschaften zusammen.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Einordnung betrachteter Modellierungsvarianten für räumliche Kompaktheit}
+\label{tab:kompaktheitsvarianten}
+\begin{tabularx}{\textwidth}{
+>{\raggedright\arraybackslash}p{0.30\textwidth}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Variante} & \textbf{Vorteil} & \textbf{Einschränkung} \\
+\midrule
+Pairwise-Distanzen & Innere Abstände direkt bewertbar. & Sehr viele Paare und starke Kopplung. \\
+KNN-Pairwise ($k$-nearest-neighbor) & Weniger Paare als vollständige Pairwise-Distanzen. & Nur lokale Nähe; globale Ausdehnung fehlt. \\
+Center-Spread & Abstände zu einem Clusterzentrum bewertbar. & Zusätzliche Zentrumvariablen und Kopplungen. \\
+Center-Bounding-Box & Zentrum und Spannweite kombiniert. & Größeres Modell als reine Bounding-Box. \\
+Bounding-Box & Linear, kompakt und interpretierbar. & Bewertet primär die äußere Spannweite. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Abbildung~\ref{fig:kompaktheitsvarianten} visualisiert die zugrunde liegenden geometrischen Konzepte dieser Varianten.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{src/pic/Kapitel4/bb_kompaktheitsvarianten_minimal_xy.png}
+\caption{Schematischer Vergleich betrachteter Kompaktheitsmodellierungen}
+\label{fig:kompaktheitsvarianten}
+\end{figure}
+
+Aus Gründen der Skalierbarkeit fällt die Wahl auf eine Bounding-Box-Modellierung pro Cluster. Dabei wird für jede Raumrichtung die Spannweite zwischen der äußersten unteren und der äußersten oberen Flächenkante der zugeordneten Wirkflächen ermittelt. Jede Wirkfläche geht dabei mit ihrer vollständigen achsenparallelen Ausdehnung ein und wird nicht auf ihren Mittelpunkt reduziert:
+\begin{equation}
+\operatorname{Spannweite}_d = \max_{i}\, v^{\max}_{i,d} \;-\; \min_{i}\, v^{\min}_{i,d} \quad \text{für } d \in \{x, y, z\}.
+\end{equation}
+Die räumlichen Kosten eines Clusters entsprechen der Summe dieser drei Dimensionen:
+\begin{equation}
+\operatorname{Raumkosten} = \operatorname{Spannweite}_x + \operatorname{Spannweite}_y + \operatorname{Spannweite}_z.
+\end{equation}
+Diese Raumkosten fungieren als lineares Strafmaß, um das Clustern von Wirkflächen mit der fertigungstechnischen Forderung nach kompakten WFG zu verbinden. Innerhalb der MILP-Zielfunktion machen sie den Zielkonflikt zwischen einer reduzierten Bauteilanzahl und der räumlichen Kompaktheit der resultierenden Cluster steuerbar.
+
+Obwohl die Bounding-Box keine exakte physische Distanz zwischen individuellen Wirkflächen misst, approximiert sie die globale Ausdehnung des Clusters. Der Vorteil liegt in der mathematischen Formulierung: Die äußeren Spannweiten lassen sich linear über obere und untere Koordinatenschranken pro Cluster modellieren. Dies hält das Modell kleiner als bei paarweisen Distanzkosten.
+
+Somit stellt die Bounding-Box einen praxistauglichen Kompromiss zwischen geometrischer Aussagekraft und algorithmischer Lösbarkeit dar. Während paarweise oder zentrumsbasierte Varianten die interne Struktur eines Clusters detaillierter abbilden, führen sie zu unhandlichen Kopplungsstrukturen. Die Bounding-Box hingegen bleibt strikt linear und skaliert vorteilhaft mit der Instanzgröße. Die exakte formale Integration der Bounding-Box-Grenzen in Abhängigkeit der Positionsvarianten wird in Abschnitt~\ref{sec:bounding-box-modellierung} beschrieben.
+
+
+\subsection{Diskretisierung der Positionsintervalle}
+\label{subsec:diskretisierung_positionsintervalle}
+
+Die Positionsfreiheitsgrade einer Wirkfläche \(i\) ließen sich grundsätzlich über kontinuierliche Entscheidungsvariablen mit unteren und oberen Intervallgrenzen je Raumrichtung beschreiben. Diese Modellierung ist jedoch nachteilig, weil eine Position die Bounding-Box eines Clusters nur dann beeinflussen darf, wenn die Wirkfläche diesem Cluster zugeordnet ist. Die Positionsentscheidung ist damit logisch an die binäre Clusterzuordnung gekoppelt. Eine kontinuierliche Formulierung dieser bedingten Abhängigkeit erfordert Big-\(M\)-Restriktionen, die die lineare Relaxation schwächen und den Branch-and-Bound-Prozess verlangsamen können \cite{Vielma2015}. Hinzu kommt eine geometrische Kopplung: Bestimmte Wirkflächen gehören konstruktiv zusammen und dürfen deshalb nur gemeinsam und in dieselbe Richtung, also um denselben Verschiebungsvektor, verschoben werden. In einer kontinuierlichen Modellierung müsste diese Bedingung über zusätzliche globale Variablen abgebildet werden.
+
+Die Positionsspielräume werden deshalb bereits vor der MILP-Formulierung in eine endliche Menge zulässiger Positionsvarianten überführt. Eine Variante beschreibt eine konkrete Realisierung der Position, beispielsweise die Ausgangsposition oder eine Verschiebung entlang einer positiven oder negativen Achsenrichtung, deren Koordinaten und geometrische Randwerte bereits vorab berechnet werden und im Modell nur noch als feste Parameter auftreten. Die kontinuierliche Koordinatenbestimmung reduziert sich damit auf die Auswahl einer diskreten Variante über die binäre Variable \(y_{i,c,p}\) (Abschnitt~\ref{sec:entscheidungsvariablen}). Dadurch lassen sich Clusterzuordnung, Positionswahl und Bounding-Box-Bewertung linear koppeln: Die reine Clusterzuordnung \(x_{i,c}\) wird aus den gewählten Varianten abgeleitet (Abschnitt~\ref{sec:zuweisung_aktivierung}), und die Einbindung in die Bounding-Box-Grenzen erfolgt in Abschnitt~\ref{sec:bounding-box-modellierung}. Auch die gemeinsame, gleichgerichtete Verschiebung konstruktiv zusammengehöriger Wirkflächen lässt sich nun über lineare Gleichheitsbedingungen erzwingen, ohne dass hierfür zusätzliche Variablen nötig sind.
+
+Für die Bounding-Box bleiben zwar Aktivierungsbedingungen nötig, insbesondere zur Deaktivierung der unteren Schranken bei inaktiven Clustern. Die zugehörigen Konstanten lassen sich jedoch aus der tatsächlichen Koordinatenspanne der jeweiligen Raumrichtung ableiten und führen so zu engeren Schranken als eine pauschale Big-\(M\)-Wahl. Die Wahl der Variantenmenge bestimmt schließlich den Kompromiss zwischen geometrischer Genauigkeit und Modellgröße: Eine gröbere Diskretisierung verringert die Anzahl binärer Variablen, bildet den Positionsspielraum aber nur näherungsweise ab, während eine feinere Diskretisierung den Suchraum vergrößert. Die resultierende Modellgröße wird in Abschnitt~\ref{sec:modellgroesse} quantifiziert.
+\newpage
+
+\section{Preprocessing als Konsistenzprüfung und Modellstärkung}
+\label{sec:preprocessing}
+
+Das Preprocessing bereitet die Instanz für den MILP-Modellbau vor. Es normalisiert Eingabedaten, erkennt Inkonsistenzen und erzeugt für den Solver nützliche Zusatzinformationen.
+Dadurch werden Widersprüche in den Nebenbedingungen bereits vor dem eigentlichen Optimierungslauf erkannt und unnötige Solveraufrufe vermieden. Gleichzeitig können strukturelle Eigenschaften der Instanz genutzt werden, um das mathematische Modell gezielt zu stärken. Dies führt zu engeren Schranken, kleineren Suchbäumen und damit zu einer effizienteren Lösung des MILP-Problems.
+
+Als erste, einfachste vorberechnete Größe ergibt sich eine obere Plausibilitätsgrenze für die Anzahl aktiver Cluster. Sei \(n\) die Anzahl der Wirkflächen und \(\mu\) die Mindestanzahl von Wirkflächen pro aktivem Cluster. Dann können höchstens
+
+\begin{equation}
+K_{\max}^{\text{aktiv}} =
+\left\lfloor \frac{n}{\mu} \right\rfloor
+\end{equation}
+
+Cluster aktiv sein. Falls die Eingabe bereits eine obere Grenze \(k\) für die Anzahl potenzieller Cluster vorgibt, wird das Minimum der beiden Werte genommen.
+
+\subsection{Aufbereitung der Paarbeziehungen}
+\label{subsec:einlesen_normalisierung}
+
+Das Preprocessing überführt die paarweisen technischen Beziehungen zwischen den Wirkflächen in eine einheitliche interne Darstellung. Die aus den Eingangsdaten bekannten Must-Link- und Cannot-Link-Beziehungen (vgl. Abschnitt~\ref{subsec:harte_technische_nebenbedingungen}) werden dazu in einer quadratischen Relationsmatrix über der Wirkflächenmenge zusammengefasst. Zeilen und Spalten entsprechen jeweils einer Wirkfläche; ein Eintrag gibt an, ob für das betreffende Paar keine explizite Beziehung, eine Must-Link- oder eine Cannot-Link-Beziehung vorliegt.
+Diese Darstellung greift das Matrixmodell von Scholl auf, in dem paarweise Bedingungen zwischen Wirkflächen ebenfalls über $n \times n$-Matrizen abgebildet werden (Abschnitt~\ref{subsec:scholl_matrixmodellierung}). Im Kern entspricht sie einer mengenbasierten Umsetzung der dort verwendeten binären Wirkflächenmatrizen (vgl. Abbildung~\ref{fig:binaere-wirkflaechenpaarmatrix}): Statt die harten Kriterien als vollständige Matrizen elementweise zu verrechnen, werden sie hier als Relation, also als Menge der Must-Link- und Cannot-Link-Paare, verwendet und direkt in die Nebenbedingungen des MILP überführt. Die Matrix dient damit als strukturierte Vorstufe der harten technischen Bedingungen. Auf ihr bauen die Bestimmung der Must-Link-Gruppen (Abschnitt~\ref{subsec:must_link_gruppen}) und die Analyse der Materialkompatibilität (Abschnitt~\ref{subsec:materialkompatibilitaet}) unmittelbar auf; die formale Umsetzung der Relationen im MILP erfolgt in Abschnitt~\ref{sec:must_cannot_link}.
+
+\subsection{Bestimmung von Must-Link-Gruppen}
+\label{subsec:must_link_gruppen}
+
+Must-Link-Beziehungen, wie sie in Abschnitt~\ref{subsec:harte_technische_nebenbedingungen} vorgestellt wurden, können transitive Gruppen bilden. Wenn Wirkfläche \(i\) mit Wirkfläche \(j\) verbunden ist und \(j\) wiederum mit \(k\), müssen alle drei Wirkflächen demselben Cluster zugeordnet werden. Die Vorverarbeitung fasst daher alle durch Must-Link verbundenen Wirkflächen zu disjunkten Gruppen zusammen.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.9,transform shape]
+
+  \mustlinkcase{(-3.65,0)}{okgreen}
+    {\{\mathrm{Stahl},\mathrm{Alu}\}}
+    {\{\mathrm{Alu},\mathrm{CFK}\}}
+    {\{\mathrm{Alu},\mathrm{Titan}\}}
+    {\{\mathrm{Alu}\}}
+    {gültig: gemeinsames Clustermaterial existiert}
+
+  \mustlinkcase{(3.65,0)}{badred}
+    {\{\mathrm{Stahl},\mathrm{Alu}\}}
+    {\{\mathrm{CFK},\mathrm{Titan}\}}
+    {\{\mathrm{Titan}\}}
+    {\emptyset}
+    {unzulässig: Abbruch vor dem MILP-Modellbau}
+
+\end{tikzpicture}
+\caption{Beispielhafte Must-Link-Komponenten mit nichtleerer und leerer gemeinsamer Materialmenge}
+\label{fig:must_link_union_find_faelle}
+\end{figure}
+
+Für diese Gruppensuche wird eine Union-Find-Struktur verwendet. Jede Wirkfläche beginnt als eigene Gruppe. Für jedes Must-Link-Paar werden die zugehörigen Gruppen vereinigt. Mit Pfadkompression und gewichteter Vereinigung erreicht Union-Find für Sequenzen von Vereinigungs- und Suchoperationen eine sehr geringe amortisierte Laufzeit \cite{Tarjan1975}.
+
+Für jede Must-Link-Gruppe wird die gemeinsame Materialmenge berechnet. Dazu werden die zulässigen Materialmengen aller enthaltenen Wirkflächen geschnitten. Ist die Schnittmenge leer, kann die Gruppe kein gemeinsames Clustermaterial erhalten. Die Instanz ist dann unzulässig und wird vor dem MILP-Modellbau abgebrochen.
+
+\subsection{Analyse der Materialkompatibilität}
+\label{subsec:materialkompatibilitaet}
+
+Materialmengen können eine gemeinsame Zuordnung auch ohne explizite Cannot-Link-Beziehung ausschließen. Zwei Wirkflächen können nur dann in demselben Cluster liegen, wenn mindestens ein Material existiert, das für beide Wirkflächen verwendbar ist.
+Die Vorverarbeitung prüft paarweise für alle Wirkflächen den Schnitt der zulässigen Materialmengen. Paare ohne gemeinsames zulässiges Material werden als materialunverträglich markiert. Die resultierende Materialkompatibilitätsmatrix kann zur Modellstärkung verwendet werden.
+
+Zusätzlich lassen sich aus den Must-Link-Gruppen gültige Materialschranken ableiten. Für jede Must-Link-Gruppe \(G\) mit einer gemeinsamen Materialmenge \(M_G\) muss zwingend mindestens eines dieser Materialien in der Gesamtlösung ausgewählt werden. 
+Mathematisch lässt sich dieser Zusammenhang als sogenannte Schnittebene (engl. \textit{Cut}) formulieren. Ein solcher Cut schränkt den zulässigen Suchraum des Solvers gezielt ein, indem er von vornherein mathematisch unzulässige Kombinationen „wegschneidet“, ohne dabei potenzielle optimale Lösungen zu verwerfen. Dadurch wird das Modell gestärkt und die Rechenzeit verkürzt. Der Materialabdeckungs-Cut ist wie folgt definiert:
+\begin{equation}
+\sum_{m \in M_G} z_m \geq 1
+\end{equation}
+Hierbei bezeichnet \(z_m \in \{0,1\}\) eine binäre Entscheidungsvariable, die den Wert 1 annimmt, wenn das Material \(m\) in der Gesamtlösung verwendet wird, und 0, wenn dies nicht der Fall ist.
+
+Zusätzlich wird eine globale Untergrenze für die Anzahl benötigter Materialien berechnet. Dazu wird bestimmt, wie viele Materialien mindestens ausgewählt werden müssen, damit jede Must-Link-Komponente durch mindestens ein zulässiges Material abgedeckt ist. Diese Voranalyse entspricht einem Hitting-Set- beziehungsweise Set-Covering-Problem über den Materialmengen der Komponenten. Solche Überdeckungsprobleme gehören zu den klassischen NP-vollständigen kombinatorischen Problemen \cite{Karp1972}.
+
+Aus technischer Sicht ist für einzelne Wirkflächen stets nur eine stark begrenzte Anzahl an Materialien sinnvoll. Da Materialmengen von bis zu 100 Optionen pro Wirkfläche für eine moderne Branch-and-Bound-Suche mathematisch kein Problem darstellen, kann diese globale Untergrenze deterministisch über eine Vorab-Suche über die möglichen Materialauswahlen berechnet werden \cite{Nickel2022OR}. Das Ergebnis wird anschließend als gültige globale Nebenbedingung in das Hauptmodell übernommen:
+\begin{equation}
+\sum_{m \in M} z_m \geq LB_M.
+\end{equation}
+Diese Bedingung verändert dann die zulässige ganzzahlige Lösungsmenge nicht, kann aber die Relaxation verschärfen \cite{Vielma2015}.
+
+\section{Postprocessing}
+\label{sec:postprocessing_uebergang}
+Nach Abschluss der Optimierung liegen die Ergebnisse zunächst ausschließlich als numerische Variablenbelegungen vor. Um diese für die fachliche Beurteilung nutzbar zu machen, überführt das Postprocessing (Nachverarbeitung) die mathematischen Entscheidungsvariablen in interpretierbare WFGs. Die vom MILP ermittelten Werte werden dabei unverändert übernommen.
+Diese Überführung der Lösungsdaten umfasst folgende zentrale Schritte:
+\begin{itemize}
+    \item \textbf{Rekonstruktion von WFGs, Materialien und Positionen:} Anhand der Aktivierungsvariablen werden die aktiven Cluster identifiziert und in fachliche WFGs überführt, während leere Cluster verworfen werden. Gleichzeitig wird jeder WFG das vom Solver gewählte Clustermaterial zugewiesen, die globale Materialvielfalt der Lösung erfasst und für jede Wirkfläche die gewählte diskrete Positionsvariante ausgelesen.
+
+    \item \textbf{Kennzahlen- und Variantenaggregation:} Da durch die Variation der Zielgewichte unterschiedliche Lösungsalternativen entstehen, können die Ergebnisse mehrerer Durchläufe konsolidiert werden, um anschließende Trade-off-Analysen, beispielsweise zwischen Clusteranzahl und räumlicher Kompaktheit, zu ermöglichen.
+
+    \item \textbf{Visualisierung der Ergebnisse:} Die Ergebnisse, welche die Positionen, Gruppen und Materialien umfassen, werden über ein von Georg Hartmann bereitgestelltes Python-Visualisierungsskript aufbereitet und können anschließend als HTML-Datei geöffnet werden (siehe Abbildung~\ref{fig:manuelle-gruppierung}).
+\end{itemize}
+
+Das Postprocessing schließt die methodische Pipeline ab und stellt die Verbindung zwischen der Solverausgabe und der fachlichen Bewertung her.

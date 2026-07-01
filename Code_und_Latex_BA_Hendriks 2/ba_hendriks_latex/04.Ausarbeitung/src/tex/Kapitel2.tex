@@ -1,0 +1,903 @@
+\chapter{Stand der Technik}
+
+
+\section{Produktentwicklung}
+Der Produktentwicklungsprozess beschreibt den Weg von einem technischen Bedarf zu
+einem realisierten Produkt. Ausgangspunkt sind Anforderungen und
+Randbedingungen, aus denen schrittweise Funktionen, technische Lösungen und
+schließlich eine konkrete Produktstruktur aus Bauteilen und Baugruppen entwickelt
+werden \cite{VDI2221,PahlBeitz2013}. Dabei handelt es sich um einen
+interdisziplinären und iterativen Problemlösungsprozess, in dem Informationen aus
+verschiedenen Entwicklungsbereichen miteinander verknüpft und fortlaufend
+konkretisiert werden \cite{VDI2221}.
+
+Wie bereits in Kapitel 1 eingeführt, verfolgt die modellbasierte Systementwicklung (MBSE) das Ziel, die für die Produktentwicklung relevanten Informationen in einem konsistenten Systemmodell abzubilden. Ein Systemmodell beschreibt dabei das zu entwickelnde Produkt und
+verknüpft die im Entwicklungsprozess entstehenden Informationen. Ein weit
+verbreiteter Ansatz zur Strukturierung eines solchen Systemmodells ist die
+RFLP-Logik mit den Ebenen Requirements, Functions, Logical Solutions und Product
+Structure. Anforderungen beschreiben Randbedingungen und Zielvorgaben für das
+System, Funktionen beschreiben das gewünschte Systemverhalten, logische Lösungen
+konkretisieren die physikalische Realisierung dieser Funktionen, und die
+Produktstruktur bildet schließlich die physische Umsetzung in Form von Bauteilen und
+Baugruppen ab~\cite{JacobsMBPE02}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{src/pic/Kapitel2/rflp.png}
+    \caption{RFLP-Ebenen als Strukturierung eines Systemmodells. Quelle: \cite{JacobsMBPE02}.}
+    \label{fig:rflp-ebenen}
+\end{figure}
+
+
+
+Für die Beschreibung physikalischer Wirkzusammenhänge auf der Lösungsebene
+werden in einigen MBSE-Methoden, wie z.\,B. der FAS4M, C\&C\textsuperscript{2} und der motegoMethod, Wirkflächen genutzt~\cite{FAS4M,CundC,Boelsen2025}.
+Matthiesen definiert Wirkflächen (WF) und Wirkflächenpaare (WFP) wie folgt:
+\begin{quote}
+„Wirkflächen sind feste Oberflächen von Körpern oder generalisierte Grenzflächen von Flüssigkeiten, Gasen oder Feldern, die dauernd oder zeitweise im Kontakt zu einer weiteren Wirkfläche stehen und am Energie-, Stoff- und Informationsaustausch des technischen Systems beteiligt sind.“
+
+„Wirkflächenpaare werden aus genau zwei Wirkflächen gebildet, die zeitweise, ganz oder teilweise, in Kontakt stehen und zwischen denen Energie, Stoff und Information übertragen wird.“
+\end{quote}
+
+\cite[S.~49-50]{Matthiesen2002}
+
+In der motegoMethod werden Wirkflächen als Bestandteil von SolutionElements modelliert und mit
+Informationen wie Funktion, Material und Geometrie verknüpft (vgl. Abbildung~\ref{fig:rflp-ebenen}). Sie stellen dabei erste
+geometrische Elemente der Lösungsmodellierung dar, da über sie funktional relevante
+Kontaktstellen bereits vor der detaillierten Bauteilgestaltung beschrieben werden können.
+Der Vorteil der kontaktbasierten Modellierung liegt darin, dass physikalische Wechselwirkungen explizit in der Systemarchitektur beschrieben werden. Damit können die für die Modellbildung und Analyse relevanten Informationen strukturiert erfasst und mit physikalischen Verhaltensmodellen verknüpft werden~\cite{FAS4M,Hoepfner2025,Boelsen2025}. \newline
+Dadurch eignen sie sich als
+erste geometrische Grundlage zur Beschreibung technischer Wirkprinzipien und der
+späteren Gestaltung von Bauteilen~\cite{Katzwinkel2019}. Eine eindeutige Zuordnung von Wirkflächen zu Bauteilen liegt auf der Lösungsebene zunächst nicht vor. Daraus ergibt
+sich die Notwendigkeit, Wirkflächen systematisch zu Wirkflächengruppen (WFGs) zu
+aggregieren. Scholl greift dieses Problem auf und entwickelt eine Methodik zur
+regelbasierten Gruppierung von Wirkflächen~\cite{Scholl2025}. \newline
+Diese Methodik an der Schnittstelle zwischen Lösungsstruktur und Produktstruktur bezeichnet Scholl als Bauteilskelettbildung. Dabei werden Wirkflächen, die im weiteren Gestaltungsprozess gemeinsam ein Bauteil bilden sollen, zu Wirkflächengruppen (WFGs) zusammengeführt, die Scholl als Bauteilskelette bezeichnet.\newline
+Damit soll der Übergang von der Lösungsmodellierung zur Produktstruktur methodisch unterstützt werden, der bislang überwiegend erfahrungsbasiert erfolgte. \newline
+Scholl verfolgt daher das Ziel, diesen Übergang durch eine systematische
+Ähnlichkeitsanalyse und anschließende Gruppierung der Wirkflächen reproduzierbarer und
+teilautomatisierbar zu gestalten.
+Dabei werden Material und Position als fest vorgegebene Eigenschaften der Wirkflächen angenommen. Dies stellt jedoch eine Vereinfachung dar, da in frühen Phasen der Produktentwicklung häufig mehrere Materialoptionen sowie Toleranzbereiche für die Position existieren. Auf die daraus entstehenden Einschränkungen und deren Auswirkungen auf die WFG-Bildung wird in Kapitel 3 näher eingegangen.
+Da dieses Verfahren den methodischen Ausgangspunkt der vorliegenden Arbeit bildet,
+werden im folgenden Kapitel die Grundlagen, Kriterien und Prozessschritte zusammengefasst.
+
+\subsection{Bedingungen und Wirkflächeneigenschaften für Wirkflächengruppen}
+\label{subsec:wf_kriterien}
+Scholl bildet die Gruppierung von WF als Clustering von Wirkflächen ab.
+Dafür leitet Scholl aus der Definition von Wirkflächen und Wirkflächenpaaren zwei grundlegende Bedingungen für die Bildung valider WFGs ab.
+Die erste Bedingung folgt unmittelbar aus der Definition des Wirkflächenpaares. Da ein Wirkflächenpaar den Energie-, Stoff- oder Informationsaustausch zwischen zwei unterschiedlichen Bauteilen beschreibt, dürfen die beiden zugehörigen Wirkflächen nicht derselben WFG angehören. \newline
+\textbf{Eine WFG darf daher kein vollständiges Wirkflächenpaar enthalten.} \newline
+Die zweite Bedingung ergibt sich daraus, dass eine
+WFG eine verbindende Wirkstruktur zwischen mindestens zwei Schnittstellen
+vorbereiten soll. Eine Gruppierung aus nur einer Wirkfläche beschreibt keine solche Verbindung
+und ist daher keine sinnvolle WFG:\newline
+\textbf{Eine WFG muss daher mindestens zwei Wirkflächen enthalten.}\newline
+Zudem nennt Scholl als Wirkflächeneigenschaften Material, Form, Symmetrie, Abmessung, Position,
+Orientierung, Oberflächenbeschaffenheit, Funktion und Modulzugehörigkeit.
+Daraus entwickelt Scholl Ähnlichkeitskriterien zwischen Wirkflächen mit den Eigenschaften als
+Eingangsgrößen.
+So werden Form, Abmessungen,
+Orientierung und Position beispielsweise zur Beurteilung zusammengesetzter Symmetrien
+herangezogen.
+Scholl unterscheidet dabei zwischen absoluten Kriterien, Optimierungskriterien und hybriden Kriterien.
+\subsubsection*{\large Absolute Kriterien}
+Absolute Kriterien beschreiben harte Ausschlussbedingungen. Zwei Wirkflächen sind
+hinsichtlich eines absoluten Kriteriums entweder kompatibel oder inkompatibel. Sind zwei
+Wirkflächen hinsichtlich eines absoluten Kriteriums inkompatibel, dürfen sie nicht
+demselben Bauteilskelett zugeordnet werden. Als absolute Kriterien betrachtet Scholl Material und Modulzugehörigkeit.
+\paragraph{Material}
+Da ein Bauteil im betrachteten Modellierungsansatz aus einem homogenen Material besteht, müssen auch alle zugehörigen Wirkflächen demselben Material zugeordnet werden. Bei einer binären Modellierung ergibt sich für zwei
+Wirkflächen $WF_i$ und $WF_j$:
+\begin{equation}
+S_{\mathrm{Mat}}(WF_i,WF_j)
+=
+\begin{cases}
+1, & \text{wenn beide Wirkflächen materialkompatibel sind,}\\
+0, & \text{wenn beide Wirkflächen nicht materialkompatibel sind.}
+\end{cases}
+\end{equation}
+\paragraph{Modulzugehörigkeit}
+Die Modulzugehörigkeit beschreibt die Zuordnung einer Wirkfläche zu einem Modul, zum Beispiel zu einem Funktions-, Montage- oder Fachbereichsmodul. Wirkflächen unterschiedlicher Module sollen im betrachteten Modellierungszusammenhang nicht derselben WFG zugeordnet werden, da Module voneinander abgegrenzte Einheiten darstellen und Bauteile daher nicht modulübergreifend gebildet werden sollen. Auch dieses Kriterium wird binär modelliert:
+\begin{equation}
+S_{\mathrm{Mod}}(WF_i,WF_j)
+=
+\begin{cases}
+1, & \text{wenn beide Wirkflächen demselben zulässigen Modulkontext angehören,}\\
+0, & \text{wenn die Modulzuordnung eine gemeinsame Gruppierung ausschließt.}
+\end{cases}
+\end{equation}
+
+\subsubsection*{\large Optimierungskriterien}
+Optimierungskriterien dienen nicht dem Ausschluss, sondern der Bewertung der
+Zweckmäßigkeit einer gemeinsamen Zuordnung. Ein niedriger Ähnlichkeitswert bedeutet
+bei einem Optimierungskriterium daher nicht automatisch, dass zwei Wirkflächen nicht
+gemeinsam gruppiert werden dürfen. Stattdessen werden Wirkflächen mit hoher
+Ähnlichkeit bei der WFG-Bildung bevorzugt.
+Zu den von Scholl betrachteten Optimierungskriterien zählen direkte Symmetrie,
+zusammengesetzte Symmetrie, Anzahl unterschiedlicher beziehungsweise gleicher
+Funktionen, Oberflächenbeschaffenheit und Schnittstellenposition.
+\paragraph{Direkte Symmetrie} beschreibt Symmetrieeigenschaften, die unmittelbar aus den
+Wirkflächen selbst hervorgehen. Zwei Wirkflächen besitzen eine hohe Ähnlichkeit, wenn
+ihre Symmetrieeigenschaften kompatibel sind. Scholl verwendet hierfür eine diskrete
+Bewertung:
+\begin{equation}
+S_{\mathrm{sym,dir}}(WF_i,WF_j)
+=
+\begin{cases}
+1, & \text{bei gleicher Art und Ausrichtung der Symmetrie,}\\
+0{,}5, & \text{bei teilweise kompatiblen Symmetrieeigenschaften,}\\
+0, & \text{wenn keine verwertbare Symmetriekompatibilität vorliegt.}
+\end{cases}
+\end{equation}
+\paragraph{Zusammengesetzte Symmetrie} entsteht nicht allein durch die Symmetrie einer einzelnen
+Wirkfläche, sondern durch die Anordnung mehrerer Wirkflächen in der WFG. Für die
+Bewertung sind unter anderem Form, Abmessungen, Orientierung und Position der
+Wirkflächen relevant. Scholl weist darauf hin, dass diese Art der Symmetrie nur dann
+berücksichtigt werden kann, wenn die notwendigen Informationen im Modell vorhanden
+sind oder Wirkflächen zuvor zu funktional zusammengehörigen Gruppen vorstrukturiert
+werden.
+\paragraph{Anzahl unterschiedlicher beziehungsweise gleicher Funktionen.}
+Dieses Kriterium dient dazu, funktionale Zusammenhänge zwischen Wirkflächen zu
+bewerten. Entscheidend ist nicht, dass exakt dieselbe Funktion mehrfach umgesetzt wird,
+sondern ob Funktionen gleicher Art in einer WFG gebündelt oder voneinander
+getrennt werden sollen. Der Vergleich kann nach Scholl über die Grundoperation und die
+Funktionsflüsse erfolgen:
+\begin{equation}
+S_{\mathrm{Fkt}}(WF_i,WF_j)
+=
+\begin{cases}
+1, & \text{bei gleicher Grundoperation und gleichen Funktionsflüssen,}\\
+0{,}5, & \text{bei gleicher Grundoperation und unterschiedlichen Funktionsflüssen,}\\
+0, & \text{bei unterschiedlichen Grundoperationen.}
+\end{cases}
+\end{equation}
+\paragraph{Oberflächenbeschaffenheit}
+Die Oberflächenbeschaffenheit ist insbesondere aus Sicht der fertigungsgerechten
+Gestaltung relevant. Wirkflächen mit ähnlichen Oberflächenanforderungen können häufig
+mit ähnlichen Fertigungs- oder Bearbeitungsschritten erzeugt werden. Ohne konkrete
+Informationen zu verfügbaren Fertigungseinrichtungen kann die Ähnlichkeit näherungsweise
+über eine Distanzfunktion der quantifizierten Oberflächengüten bestimmt werden.
+Für die Oberflächengüten $o_i$ und $o_j$ zweier Wirkflächen ergibt sich die Distanz zu:
+\begin{equation}
+D(o_i,o_j)=|o_j-o_i|.
+\end{equation}
+Eine normierte Ähnlichkeitsfunktion kann allgemein wie folgt formuliert werden:
+\begin{equation}
+S_{\mathrm{Ob}}(o_i,o_j)
+=
+1 -
+\frac{D(o_i,o_j)-\Delta o_{\min}}
+{\Delta o_{\max}-\Delta o_{\min}}.
+\end{equation}
+Dabei bezeichnet $\Delta o_{\min}$ die minimale und $\Delta o_{\max}$ die maximale
+Differenz der quantifizierten Oberflächengüten innerhalb der betrachteten Wirkflächenmenge.
+Wenn $\Delta o_{\min}=0$ gilt, vereinfacht sich die Gleichung zur Form:
+\begin{equation}
+S_{\mathrm{Ob}}(o_i,o_j)
+=
+1 -
+\frac{D(o_i,o_j)}
+{\Delta o_{\max}-\Delta o_{\min}}.
+\end{equation}
+\paragraph{Schnittstellenposition}
+Die Schnittstellenposition beschreibt die räumliche Lage einer Wirkfläche. Wirkflächen mit geringem räumlichem Abstand sind für die Bildung einer gemeinsamen WFG tendenziell besser geeignet, da zwischen ihnen kürzere und direktere Wirk- bzw. Kraftpfade realisiert werden können. Dies entspricht dem Gestaltungsprinzip der Kraftleitung, nach dem möglichst kurze Verbindungen zwischen Schnittstellen anzustreben sind~\cite[S.~541--553]{PahlBeitz2013}. \newline
+Für zwei Positionen $p_i$ und $p_j$ mit den kartesischen Koordinaten
+$(x_i,y_i,z_i)$ und $(x_j,y_j,z_j)$ kann die euklidische Distanz beschrieben werden durch:
+
+\begin{equation}
+D(p_i,p_j)
+=
+\sqrt{
+(x_j-x_i)^2+
+(y_j-y_i)^2+
+(z_j-z_i)^2
+}.
+\end{equation}
+Eine normierte Ähnlichkeitsfunktion wird durch folgenden Ausdruck beschrieben:
+\begin{equation}
+S_{\mathrm{Pos}}(p_i,p_j)
+=
+1 -
+\frac{D(p_i,p_j)-\Delta p_{\min}}
+{\Delta p_{\max}-\Delta p_{\min}}.
+\end{equation}
+
+Dabei bezeichnet $\Delta p_{\min}$ den minimalen und $\Delta p_{\max}$ den maximalen
+Abstand zweier Wirkflächen innerhalb der betrachteten Menge. Bei $\Delta p_{\min}=0$
+ergibt sich die von Scholl verwendete vereinfachte Schreibweise:
+\begin{equation}
+S_{\mathrm{Pos}}(p_i,p_j)
+=
+1 -
+\frac{D(p_i,p_j)}
+{\Delta p_{\max}-\Delta p_{\min}}.
+\end{equation}
+Scholl weist außerdem darauf hin, dass bei einer Erweiterung der Wirkflächenmenge die
+Grenzwerte neu bestimmt werden müssen. Alternativ kann eine Funktion verwendet werden,
+die sich für größere Abstände asymptotisch dem Wert $0$ annähert, zum Beispiel eine
+Exponentialfunktion.
+Ein weiterer Nachteil dieser Metrik besteht darin, dass die Distanz zwischen zwei Wirkflächen über ihre Schwerpunktkoordinaten bestimmt wird. Die tatsächliche räumliche Nähe der Wirkflächen wird dadurch nicht immer korrekt erfasst. Insbesondere bei großen oder langgestreckten Wirkflächen können die Schwerpunkte weit voneinander entfernt liegen, obwohl sich die Wirkflächen selbst räumlich nahe kommen. Für die Bewertung der WFG-Bildung wäre daher die minimale Distanz zwischen den Wirkflächen häufig aussagekräftiger als der Abstand ihrer Schwerpunkte.
+\subsubsection*{\large Hybride Kriterien}
+Hybride Kriterien verbinden die Wirkung absoluter Kriterien und Optimierungskriterien.
+Sie können einerseits eine Kombination ausschließen, wenn eine Mindestanforderung nicht
+erfüllt ist. Andererseits liefern sie für zulässige Kombinationen einen Ähnlichkeitswert.
+Als hybrides Kriterium betrachtet Scholl die Abmessung einer Wirkfläche.
+
+\paragraph{Abmessung}
+Die Abmessungen beschreiben die geometrische Größe einer Wirkfläche oder einer
+potenziellen Wirkflächengruppe. Dazu können je nach Wirkflächenart Länge, Breite,
+Durchmesser, Fläche, Höhe oder andere charakteristische Größen gehören. Da die Wirkflächen einer WFG später gemeinsam in einem Bauteil realisiert werden sollen, muss die resultierende Bauteilgröße fertigungstechnisch umsetzbar sein. Die Bewertung der Abmessung ist daher stark vom jeweiligen Fertigungskontext abhängig.
+Scholl schlägt vor, die Eignung einer Wirkflächenkombination über die Anzahl der verfügbaren Fertigungseinrichtungen zu bewerten, auf denen die resultierende Bauteilgeometrie hergestellt werden kann:
+\begin{equation}
+S_{\mathrm{Abm}}(WF_i,WF_j)
+=
+\frac{
+FE_{\mathrm{moegl}}(WF_i,WF_j)
+}{
+FE_{\max}
+}.
+\end{equation}
+Dabei bezeichnet $FE_{\mathrm{moegl}}(WF_i,WF_j)$ die Anzahl der Fertigungseinrichtungen,
+auf denen die Kombination der Wirkflächen $WF_i$ und $WF_j$ gefertigt werden kann.
+$FE_{\max}$ bezeichnet die Gesamtzahl der verfügbaren Fertigungseinrichtungen.
+
+Wenn keine Fertigungseinrichtung die Kombination herstellen kann, ergibt sich
+$S_{\mathrm{Abm}}=0$. In diesem Fall wirkt das hybride Kriterium wie ein absolutes
+Ausschlusskriterium. Wenn mindestens eine Fertigungseinrichtung geeignet ist, beschreibt
+der Wert zwischen $0$ und $1$ die Zweckmäßigkeit der Kombination.
+
+\begin{table}[H]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \caption[Kriterien zur Bauteilskelettbildung nach Scholl]
+    {Kriterien zur Bauteilskelettbildung, übernommen aus \cite[S.~46\,f., Tab.~8]{Scholl2025}.}
+    \label{tab:kriterien-bauteilskelettbildung-scholl}
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{0.18\textwidth}
+        >{\centering\arraybackslash}p{0.14\textwidth}
+        >{\raggedright\arraybackslash}p{0.25\textwidth}
+        >{\centering\arraybackslash}X
+    }
+        \toprule
+        \textbf{Art des Kriteriums} &
+        \textbf{Werte der Ähnlichkeit} &
+        \textbf{Bauteilskeletteigenschaft} &
+        \textbf{Ähnlichkeitsfunktion} \\
+        \midrule
+
+        Absolutes Kriterium &
+        $\{0,1\}$ &
+        Material &
+        -- \\
+        \midrule
+
+        Absolutes Kriterium &
+        $\{0,1\}$ &
+        Modulzugehörigkeit &
+        -- \\
+        \midrule
+
+        \makecell[l]{Optimierungs-\\kriterium} &
+        -- &
+        \makecell[l]{Zusammengesetzte\\Symmetrie} &
+        -- \\
+        \midrule
+
+        \makecell[l]{Optimierungs-\\kriterium} &
+        $\{0,\frac{1}{2},1\}$ &
+        Direkte Symmetrie &
+        Siehe Tabelle 5 von Scholl\\
+        \midrule
+
+        \makecell[l]{Optimierungs-\\kriterium} &
+        $\{0,\frac{1}{2},1\}$ &
+        \makecell[l]{Anzahl unterschiedl./\\gleicher Funktionen} &
+        Siehe Tabelle 6 von Scholl \\
+        \midrule
+
+        \makecell[l]{Optimierungs-\\kriterium} &
+        $[0,1]$ &
+        \makecell[l]{Oberflächen-\\beschaffenheit} &
+        $\displaystyle
+        1 -
+        \frac{D(o_i,o_j)}
+        {\Delta o_{\max}-\Delta o_{\min}}
+        $ \\
+        \midrule
+
+        \makecell[l]{Optimierungs-\\kriterium} &
+        $[0,1]$ &
+        Schnittstellenposition &
+        $\displaystyle
+        1 -
+        \frac{D(p_1,p_2)}
+        {\Delta p_{\max}-\Delta p_{\min}}
+        $ \\
+        \midrule
+
+        Hybrides Kriterium &
+        $[0,1]$ &
+        Abmessung &
+        $\displaystyle
+        \frac{
+        FE_{\mathrm{m\ddot{o}gl}}(w_1,w_2)
+        }{
+        FE_{\max}
+        }
+        $ \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+\subsection{Modellierung der Kriterien in Matrizen}
+\label{subsec:scholl_matrixmodellierung}
+
+Scholl stellt die betrachteten Bedingungen und Kriterien in Form von Matrizen dar. Die
+Zeilen und Spalten einer Matrix entsprechen den Wirkflächen. Ein Matrixeintrag beschreibt
+jeweils die Beziehung zwischen zwei Wirkflächen. Für eine Menge von $n$ Wirkflächen
+ergibt sich damit für jedes Kriterium $k$ eine Matrix $M_k \in \mathbb{R}^{n \times n}$.
+Der Eintrag $(M_k)_{ij}$ beschreibt die Kompatibilität oder Ähnlichkeit der Wirkflächen
+$WF_i$ und $WF_j$ hinsichtlich des Kriteriums $k$.
+Die Diagonale ist dabei irrelevant und wird in dieser Arbeit zur besseren Veranschaulichung mit „--“ dargestellt.
+\subsubsection*{Wirkflächenpaarmatrix}
+Die Wirkflächenpaarbedingung wird über eine eigene Binärmatrix
+$M_{\mathrm{WFP}}$ abgebildet.
+\begin{equation}
+(M_{\mathrm{WFP}})_{ij}
+=
+\begin{cases}
+0, & \text{wenn } WF_i \text{ und } WF_j \text{ ein Wirkflächenpaar bilden,}\\
+1, & \text{sonst.}
+\end{cases}
+\end{equation}
+Das Prinzip ist in Abbildung~\ref{fig:binaere-wirkflaechenpaarmatrix} dargestellt.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.40\textwidth]{src/pic/Kapitel2/01_binaere_wirkflaechenpaarmatrix.jpg}
+    \caption{Binäre Wirkflächenpaarmatrix}
+    \label{fig:binaere-wirkflaechenpaarmatrix}
+\end{figure}
+
+
+\subsubsection*{Matrizen absoluter Kriterien}
+
+Absolute Kriterien werden ebenfalls in binären Matrizen modelliert.
+Mehrere Matrizen absoluter Kriterien werden dann elementweise miteinander multipliziert:
+
+\begin{equation}
+(M_{\mathrm{abs}})_{ij}
+=
+\prod_{k \in K_{\mathrm{abs}}} (M_k)_{ij}.
+\end{equation}
+
+$K_{\mathrm{abs}}$ ist die Menge der absoluten Kriterien. Die elementweise
+Multiplikation sorgt dafür, dass bereits eine einzige Verletzung eines absoluten Kriteriums
+ausreicht, um die Kombination insgesamt auszuschließen. Sobald einer der beteiligten
+Matrixeinträge den Wert $0$ besitzt, wird auch der entsprechende Eintrag der kombinierten
+Matrix $M_{\mathrm{abs}}$ zu $0$.
+
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \node[inner sep=0] (img) {\includegraphics[width=0.82\textwidth, trim=0 42bp 0 0, clip]{src/pic/Kapitel2/02_elementweise_multiplikation_absolut.jpg}};
+        \fill[white] ([xshift=9.75cm,yshift=-0.05cm]img.north west) rectangle ([xshift=12.45cm,yshift=-0.65cm]img.north west);
+        \node at ([xshift=11.15cm,yshift=-0.38cm]img.north west) {\scriptsize $M_{\mathrm{abs\,\&\,WFP}}$};
+    \end{tikzpicture}
+    \caption{Elementweise Multiplikation}
+    \label{fig:elementweise-multiplikation-absolute-kriterien}
+\end{figure}
+
+In Abbildung~\ref{fig:elementweise-multiplikation-absolute-kriterien} werden sowohl
+die Matrizen der absoluten Kriterien als auch die Wirkflächenpaarmatrix
+$M_{\mathrm{WFP}}$ elementweise zusammengeführt.
+Es bleibt im Beispiel nur eine gültige Kombination übrig.
+Obwohl $M_{\mathrm{WFP}}$ kein
+Vergleichskriterium auf Basis einer Wirkflächeneigenschaft ist, kann sie rechnerisch wie
+ein absolutes Kriterium verarbeitet werden, da sie ebenfalls binär beschreibt, ob eine
+Kombination zweier Wirkflächen zulässig ist oder ausgeschlossen werden muss.
+\subsubsection*{Matrizen der Optimierungskriterien}
+Optimierungskriterien werden durch Ähnlichkeitswerte zwischen $0$ und $1$ modelliert.
+Ein Wert nahe $1$ beschreibt eine hohe Ähnlichkeit, ein Wert nahe $0$ eine geringe
+Ähnlichkeit. Im Unterschied zu absoluten Kriterien bedeutet der Wert $0$ bei einem
+Optimierungskriterium nicht automatisch, dass die Kombination unzulässig ist.
+Optimierungskriterien dürfen daher nicht elementweise miteinander multipliziert werden.
+Ein einzelner Nullwert würde sonst alle anderen positiven Ähnlichkeitsinformationen
+auslöschen. Scholl schlägt stattdessen eine additive Zusammenführung der
+Optimierungskriterien vor. Wenn alle Kriterien gleich gewichtet werden, kann die
+kombinierte Optimierungsmatrix beispielsweise durch Mittelwertbildung bestimmt werden:
+\begin{equation}
+M_{\mathrm{opt,ges}}
+=
+\frac{1}{|K_{\mathrm{opt}}|}
+\sum_{k \in K_{\mathrm{opt}}} M_k.
+\end{equation}
+Wenn die Optimierungskriterien im betrachteten Entwicklungsprozess unterschiedlich
+wichtig sind, kann stattdessen eine gewichtete Summe verwendet werden:
+\begin{equation}
+M_{\mathrm{opt,ges}}
+=
+\sum_{k \in K_{\mathrm{opt}}} \alpha_k M_k
+\quad \text{mit} \quad
+\sum_{k \in K_{\mathrm{opt}}} \alpha_k = 1.
+\end{equation}
+Dabei bezeichnet $\alpha_k$ das Gewicht des jeweiligen Optimierungskriteriums. Diese
+Gewichte sind keine allgemein vorgegebenen Werte nach Scholl, sondern müssen für den
+jeweiligen Anwendungsfall festgelegt werden. Sie können sich beispielsweise aus
+projektspezifischen Prioritäten, Expertenbewertungen oder einer späteren Kalibrierung des
+Verfahrens ergeben. Werden keine Prioritäten festgelegt, ist eine Gleichgewichtung der
+Kriterien naheliegend.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth, trim=0 42bp 0 0, clip]{src/pic/Kapitel2/03_gewichtete_addition_optimierung.jpg}
+    \caption{Gewichtete Addition der Optimierungsmatrizen}
+    \label{fig:gewichtete-addition-optimierungsmatrizen}
+\end{figure}
+Abbildung~\ref{fig:gewichtete-addition-optimierungsmatrizen} zeigt die additive
+Zusammenführung mehrerer Optimierungsmatrizen anhand beispielhaft gewählter
+Gewichtungen. Für den markierten Matrixeintrag besitzen die drei Eingangsmatrizen
+beispielsweise die Werte $0{,}8$, $0{,}6$ und $1{,}0$. Bei den beispielhaften Gewichten
+$0{,}5$, $0{,}3$ und $0{,}2$ ergibt sich:
+\begin{equation}
+0{,}5 \cdot 0{,}8
++
+0{,}3 \cdot 0{,}6
++
+0{,}2 \cdot 1{,}0
+=
+0{,}78.
+\end{equation}
+Der Wert $0{,}78$ beschreibt damit die gewichtete Gesamtähnlichkeit der betrachteten
+Wirkflächen hinsichtlich der berücksichtigten Optimierungskriterien.
+
+\subsubsection*{Matrizen hybrider Kriterien}
+
+Hybride Kriterien verbinden absolute Kriterien und Optimierungskriterien. Sie können
+daher in zwei Anteile überführt werden. Der binäre Anteil wird wie ein absolutes Kriterium
+behandelt und in $M_{\mathrm{abs,ges}}$ integriert. Der Ähnlichkeitsanteil wird wie ein
+Optimierungskriterium behandelt und in $M_{\mathrm{opt,ges}}$ integriert.
+
+
+\subsubsection*{Bildung der Gesamtmatrix}
+
+Die Gesamtmatrix wird schließlich gebildet, indem zunächst die Wirkflächenpaarmatrix,
+die Matrizen der absoluten Kriterien sowie die binären Anteile hybrider Kriterien zu
+$M_{\mathrm{abs,ges}}$ zusammengeführt werden. Diese Matrix wird anschließend
+elementweise mit $M_{\mathrm{opt,ges}}$ verknüpft, in der die Optimierungskriterien
+sowie die Ähnlichkeitsanteile hybrider Kriterien zusammengefasst sind:
+\begin{equation}
+(M_{\mathrm{ges}})_{ij}
+=
+(M_{\mathrm{abs,ges}})_{ij}
+\cdot
+(M_{\mathrm{opt,ges}})_{ij}.
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth, trim=0 42bp 0 0, clip]{src/pic/Kapitel2/05_bildung_gesamtmatrix.jpg}
+    \caption{Bildung der Gesamtmatrix}
+    \label{fig:bildung-gesamtmatrix}
+\end{figure}
+
+Abbildung~\ref{fig:bildung-gesamtmatrix} zeigt, wie harte Inkompatibilitäten auf die
+Gesamtmatrix übertragen werden. Besitzt die Wirkflächenpaarmatrix oder die kombinierte
+Matrix der absoluten Kriterien an einer Stelle den Wert $0$, wird auch der entsprechende
+Eintrag in $M_{\mathrm{ges}}$ zu $0$.
+
+Der Gesamtprozess des Matrixmodells ist in Abbildung~\ref{fig:uebersicht-matrixmodell-scholl}
+zusammengefasst.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth, trim=0 0 150bp 0, clip]{src/pic/Kapitel2/09_uebersicht_matrixmodell_ohne_summe.jpg}
+    \caption{Übersicht des Matrixmodells als eigene Darstellung in Anlehnung an \cite{Scholl2025}}
+    \label{fig:uebersicht-matrixmodell-scholl}
+\end{figure}
+
+
+\subsection{Clusteringverfahren nach Scholl}
+Ausgehend von der Gesamtmatrix $M_{\mathrm{ges}}$ erfolgt die WFG-Bildung
+durch ein iteratives Zusammenfassen von Wirkflächen beziehungsweise bereits gebildeten
+Wirkflächengruppen. Scholl entwickelt dafür ein eigenes Verfahren.
+Der Ablauf lässt sich wie folgt zusammenfassen:
+\begin{enumerate}
+    \item In der Gesamtmatrix $M_{\mathrm{ges}}$ wird der höchste zulässige
+    Ähnlichkeitswert gesucht.
+    \item Die beiden zugehörigen Wirkflächen oder Wirkflächengruppen werden zu einer
+    neuen Gruppe zusammengefasst.
+    \item Die Matrix wird aktualisiert. Dabei werden Inkompatibilitäten auf die neue Gruppe
+    übertragen.
+    \item Eine der zusammengeführten Zeilen und Spalten wird entfernt.
+    \item Der Vorgang wird wiederholt, bis keine zulässigen Kombinationen mehr vorhanden
+    sind.
+\end{enumerate}
+
+Werden zwei
+Wirkflächen oder Wirkflächengruppen in Schritt 3 zusammengefasst, müssen ihre Beziehungen zu allen
+weiteren Wirkflächen beziehungsweise Gruppen neu bestimmt werden. Für die Aktualisierung der Matrix definiert Scholl folgende Regel:
+\begin{equation}
+m' =
+\begin{cases}
+0, & \text{wenn beide ursprünglichen Werte } 0 \text{ sind,}\\
+0, & \text{wenn genau einer der ursprünglichen Werte } 0 \text{ ist,}\\
+\max(m_1,m_2), & \text{wenn beide ursprünglichen Werte größer als } 0 \text{ sind.}
+\end{cases}
+\end{equation}
+
+Dadurch werden Inkompatibilitäten konsequent übertragen. Wenn eine der beiden
+zusammengeführten Wirkflächen mit einer dritten Wirkfläche inkompatibel ist, gilt diese
+Inkompatibilität auch für die neu gebildete Gruppe. Sind beide ursprünglichen Beziehungen
+zulässig, wird der höhere Ähnlichkeitswert übernommen.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{src/pic/Kapitel2/06_iteratives_merging_clustering.png}
+    \caption{Exemplarische Aktualisierung der Gesamtmatrix nach Zusammenfassung zweier Wirkflächen}
+    \label{fig:iteratives-merging-clustering}
+\end{figure}
+
+Abbildung~\ref{fig:iteratives-merging-clustering} zeigt dieses Vorgehen.
+In der linken Matrix besitzt die Kombination aus $WF2$ und $WF5$ mit $0{,}92$ den
+höchsten Ähnlichkeitswert. Beide Wirkflächen werden daher zu einer neuen Gruppe
+$WF2 \& 5$ zusammengefasst. In der aktualisierten Matrix werden die Beziehungen dieser
+Gruppe zu den verbleibenden Wirkflächen neu bestimmt. Für $WF4$ ergibt sich der
+Wert $0$, weil $WF4$ und $WF5$ inkompatibel sind. Gegenüber $WF3$
+bleibt dagegen der höchste zulässige Wert von $0{,}65$ erhalten.
+
+Scholl weist darauf hin, dass ohne zusätzliche Abbruch- oder Validitätsbedingungen
+unerwünschte Ergebnisse entstehen können. Da der Algorithmus zunächst hohe
+Ähnlichkeiten und später zunehmend niedrigere Ähnlichkeiten verarbeitet, können am Ende
+zwei intern sinnvolle Gruppen über eine nur schwach ähnliche Verbindung zusammengeführt
+werden. Dies kann durch einen Schwellwert verhindert werden, bei dessen Unterschreitung
+das Verfahren abbricht. Alternativ können die entstehenden WFGs während der
+Iteration bewertet oder durch weitere Validitätsbedingungen geprüft werden.
+
+Ein weiteres Problem ist die Bildung isolierter Inseln. Diese können entstehen, wenn
+Wirkflächengruppen gebildet werden, die nicht sinnvoll an die übrige WFG-Struktur
+angeschlossen sind. Scholl schlägt daher vor, zwischen validen und nicht validen
+Verbindungen zu unterscheiden. Eine Verbindung ist insbesondere dann valide, wenn eine
+Wirkfläche zu einer bestehenden WFG hinzugefügt wird oder wenn eine neue
+WFG über ein Wirkflächenpaar an die bestehende Struktur angeschlossen ist.
+
+\subsection{Fallbeispiel}
+\label{subsec:fallbeispiel-subvention}
+
+Im Fallbeispiel \glqq Dezentrale Hydraulik~II\grqq{} zeigt Scholl die praktische Anwendung
+der Methodik an einem modellierten dezentralen Hydraulikaktuator. Dasselbe System dient in
+dieser Arbeit als Fallbeispiel (Kapitel~\ref{chap:fallbeispiel}); dort wird das Verfahren nach
+Scholl unmittelbar mit dem hier entwickelten Ansatz verglichen
+(Abschnitt~\ref{sec:vergleich-scholl}). Die folgende Darstellung beschränkt sich daher auf die
+für Scholls Verfahren wesentlichen Punkte. Der Aufbau des betrachteten Aktuators ist in
+Abbildung~\ref{fig:baugruppe-uebersicht} dargestellt. Um die Komplexität für die Erprobung der
+Methodik zu begrenzen, wird die Baugruppe Ventilblock nicht betrachtet. Ziel des Fallbeispiels
+ist es, aus den vorhandenen Wirkflächen neue WFGs abzuleiten.
+
+Für die Durchführung werden nur die im Modell verfügbaren Wirkflächeninformationen
+genutzt. Dazu gehören im Fallbeispiel Typ- und Maßangaben, Materialinformationen sowie
+Positionsinformationen. Da nicht alle zuvor beschriebenen Eigenschaften im Modell
+ausreichend formalisiert vorliegen, beschränkt Scholl die Durchführung auf Material und
+Schnittstellenposition als Kriterien. Die Umsetzung erfolgt automatisiert mit einem Plugin
+in Cameo Systems Modeler.
+
+Das Ergebnis des Fallbeispiels bewertet Scholl als überwiegend plausibel. Insgesamt
+werden sechs WFGs identifiziert. Die Wirkflächen des Hydraulikfluids und der
+Umgebungsluft werden jeweils separat gruppiert. Diese Gruppen sind nicht als zu
+gestaltende Festkörperbauteile, sondern als gesondert zu betrachtende Wirkstrukturen
+einzuordnen. Als Festkörper entstehen vier WFG. Davon werden zwei
+Stahlgruppen der Haltestruktur und zwei Gruppen aus thermoplastischem Kunststoff dem
+Motorgehäuse zugeordnet. Dabei entsteht eine WFG, der nur eine WF zugewiesen wird. Drei
+der vier festkörperbezogenen Gruppierungen sind damit plausibel. Scholl führt diese
+Fehlgruppierung auf die verwendete Abstandsdefinition zurück: Der Abstand wird zwischen den
+Ursprungspunkten der Wirkflächen bestimmt und nicht als minimaler Abstand ihrer ausgedehnten
+Flächen. Als Verbesserung schlägt Scholl vor, den minimalen Flächenabstand zu verwenden. Das
+resultierende Clusterergebnis nach Scholl ist in Abbildung~\ref{fig:scholl-clustering}
+dargestellt.
+
+Darüber hinaus beschreibt Scholl den Fall, dass Wirkflächen eines Wirkflächenpaares bei
+identischem Material und identischer Position zu identischen Matrixzeilen führen können.
+Dadurch kann der Algorithmus eine der beiden Wirkflächen bevorzugt verarbeiten, während
+die andere bis zum Ende der Gruppierung allein bleibt. Als mögliche Erweiterung nennt
+Scholl die Einführung zusätzlicher Richtungsinformationen, mit denen sich die
+Wirkflächen eines Wirkflächenpaares unterscheiden lassen.
+
+
+% !TEX root = ../../Thesis.tex
+% chktex-file 24
+
+
+% !TEX root = ../../Thesis.tex
+% chktex-file 24
+\section{Grundlagen des Clusterings und der Optimierung}
+
+Dieses Kapitel gibt einen Überblick über die für diese Arbeit relevanten Grundlagen des Clusterings. Zunächst wird Clustering als Aufgabe des Data Mining eingeordnet und im Kontext überwachter (supervised) und unüberwachter (unsupervised) Lernverfahren betrachtet. Anschließend werden die kombinatorische Schwierigkeit von Clusteringproblemen sowie ausgewählte Klassen von Clusteringverfahren beschrieben.
+Darauf aufbauend
+wird Constrained Clustering als Erweiterung eingeführt, bei der Nebenbedingungen in den Clusterbildungsprozess
+einfließen.
+
+Ziel des Kapitels ist es, eine theoretische Grundlage zu schaffen, auf deren
+Basis die Problemstellung dieser Arbeit fachlich eingeordnet werden kann.
+
+\subsection{Grundidee und Einordnung des Clusterings}
+
+Clustering bezeichnet die Aufteilung einer Menge von Objekten in Gruppen, sogenannte Cluster. Ziel ist es dabei, Objekte so zu gruppieren, dass sich Objekte innerhalb desselben Clusters möglichst ähnlich sind. Darüber hinaus wird häufig angestrebt, dass sich Objekte aus verschiedenen Clustern möglichst stark voneinander unterscheiden.
+
+Clustering ist ein Verfahren aus dem Bereich des Data Mining. Nach Usama Fayyad et al. wird zwischen Knowledge Discovery in Databases (KDD) als übergeordnetem Prozess und Data Mining als einem einzelnen Schritt innerhalb dieses Prozesses unterschieden. KDD umfasst unter anderem Datenauswahl, Vorverarbeitung,
+Transformation, Data Mining sowie Interpretation und Bewertung der gefundenen
+Muster. Data Mining bezeichnet in diesem Zusammenhang die Anwendung von
+Algorithmen zur Extraktion von Mustern aus Daten \cite{fayyad1996}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{src/pic/Kapitel2/DataminingUeberblick.png}
+    \caption{Überblick über den Knowledge-Discovery-Prozess nach \cite{fayyad1996}}
+    \label{fig:datamining_ueberblick}%
+\end{figure}
+
+
+Clustering ist ein Verfahren des Data Mining und wird in der Literatur typischerweise
+als unüberwachtes Verfahren zur Gruppierung ähnlicher Objekte beschrieben
+\cite{fayyad1996}.
+Bei überwachten Verfahren liegen Trainingsdaten vor, bei denen jedem
+Eingabeobjekt bereits eine gewünschte Ausgabe zugeordnet ist. Das Verfahren lernt
+auf Basis dieser Beispiele eine Abbildung zwischen Eingaben und Zielwerten, um
+anschließend für neue, unbekannte Daten Vorhersagen treffen zu können.
+Unüberwachte Verfahren arbeiten dagegen ohne vorgegebene Zielwerte. Das
+Verfahren erhält ausschließlich die vorhandenen Daten und versucht, darin
+selbstständig Strukturen, Muster oder Zusammenhänge zu erkennen.
+
+Der Unterschied lässt sich anhand von Klassifikation und Clustering verdeutlichen.
+Bei der Klassifikation sind Klassenlabels bereits vorgegeben. Das Verfahren lernt
+anhand dieser bekannten Klassen, neue Datenobjekte entsprechend zuzuordnen. Beim
+Clustering existieren dagegen keine vorgegebenen Klassen. Stattdessen werden
+ähnliche Datenobjekte zu Gruppen zusammengefasst,
+wodurch zuvor nicht explizit bekannte Muster oder Zusammenhänge sichtbar werden
+können. Damit ist Clustering typischerweise ein explorativer und
+unüberwachter Analyseschritt.
+
+
+Zwischen vollständig überwachtem und vollständig unüberwachtem Lernen lässt sich
+Semi-supervised Clustering einordnen. Dabei liegen keine vollständigen
+Klassenlabels für alle Objekte vor. Es können jedoch punktuelle
+Zusatzinformationen über gewünschte oder unerwünschte Beziehungen zwischen
+Objekten oder über Eigenschaften der Cluster selbst vorliegen. Teil davon ist das Constrained Clustering, das in
+Abschnitt~\ref{sec:constrained_clustering} näher betrachtet wird.
+
+\subsection{Formale Grundlagen des Clusterings}
+
+Ein Datensatz im Clustering kann als Menge von Objekten beschrieben werden:
+\begin{equation}
+X = \{x_1, x_2, \dots, x_n\}.
+\end{equation}
+Jedes Objekt \(x_i\) besitzt bestimmte Merkmale. Bei numerischen Daten kann ein
+Objekt beispielsweise als Vektor dargestellt werden:
+\begin{equation}
+x_i = (x_{i1}, x_{i2}, \dots, x_{ip}).
+\end{equation}
+Dabei bezeichnet \(p\) die Anzahl der Merkmale. Ein Clusteringverfahren benötigt eine Möglichkeit, die Ähnlichkeit oder Unähnlichkeit zwischen Objekten zu quantifizieren. Dazu wird oftmals
+eine Distanzfunktion oder eine Ähnlichkeitsfunktion eingesetzt. Bei numerischen
+Daten wird häufig die euklidische Distanz verwendet:
+\begin{equation}
+\delta(x_i, x_j) =
+\sqrt{
+\sum_{\ell=1}^{p}
+{(x_{i\ell} - x_{j\ell})}^2
+}.
+\end{equation}
+Die Schwierigkeit dabei
+liegt in der schnell wachsenden Anzahl möglicher Partitionen. Bereits bei einer
+kleinen Anzahl von Objekten gibt es sehr viele Möglichkeiten, diese Objekte in
+Cluster einzuteilen. Wenn \(n\) Objekte in genau \(k\) nichtleere, ungeordnete
+Cluster eingeteilt werden sollen, wird die Anzahl möglicher Partitionen durch
+die Stirling-Zahl zweiter Art beschrieben
+\cite[S.~1]{BagnoBiagioliGarber2019}:
+\begin{equation}
+S(n,k) =
+\frac{1}{k!}
+\sum_{j=0}^{k}
+{(-1)}^j
+\binom{k}{j}
+{(k-j)}^n .
+\end{equation}
+Diese Zahl zählt die möglichen Partitionen einer Menge mit \(n\) Elementen in
+genau \(k\) nichtleere Teilmengen. Wenn die Anzahl der Cluster nicht festgelegt
+ist, ergibt sich die Gesamtzahl aller möglichen Partitionen aus den Bell-Zahlen:
+\begin{equation}
+B_n =
+\sum_{k=1}^{n}
+S(n,k).
+\end{equation}
+Die kombinatorische Explosion lässt sich an einem Beispiel verdeutlichen. Für
+nur \(20\) Objekte und \(5\) Cluster gibt es bereits
+\begin{equation}
+S(20,5) = 749\,206\,090\,500
+\end{equation}
+mögliche Partitionen. Ein vollständiger Vergleich aller Möglichkeiten ist daher
+praktisch nicht möglich. Selbst wenn die Bewertung einer einzelnen Partition nur
+eine Millisekunde dauern würde, ergäbe sich eine Gesamtlaufzeit von etwa
+\(208\,113\) Stunden beziehungsweise rund \(23{,}7\) Jahren.
+
+Auch algorithmisch sind viele Clusteringproblemstellungen schwierig. Für das euklidische Sum-of-Squares-Clustering, auf dem auch das klassische k-Means-Verfahren basiert, wurde beispielsweise gezeigt, dass das Problem NP-schwer ist \cite{aloise2009}. Das bedeutet, dass für das Problem nach heutigem Kenntnisstand kein Algorithmus bekannt ist, der in polynomieller Zeit eine optimale Lösung berechnet. Zudem sind viele weitere distanzbasierte
+Clusteringkriterien, insbesondere unter zusätzlichen Nebenbedingungen, ebenfalls
+NP-schwer \cite{DaoVrain2024}.
+
+\subsection{Klassen von Clusteringverfahren}
+\label{subsec:clustering_klassen}
+
+Es existiert eine Vielzahl an Clusteringverfahren, welche zum Teil deutliche Unterschiede bezüglich der zugrunde liegenden Datenstrukturen, Zielsetzung und methodischen Annahmen aufweisen.
+Daher werden in der Literatur unterschiedliche Verfahrensklassen für
+verschiedene Anwendungskontexte unterschieden.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{src/pic/Kapitel2/10_clustering_taxonomy_pitafi_bw.png}
+\caption{Taxonomie von Clustering-Algorithmen nach Pitafi et al.~\cite{Pitafi2023}, Fig.~1.}
+\label{fig:clustering-uebersicht}%
+\end{figure}
+\paragraph{Partitionierendes Clustering.}
+Eine Partition ist eine Aufteilung einer Menge in disjunkte, nichtleere
+Teilmengen, deren Vereinigung wieder die ursprüngliche Menge ergibt. Bei einem
+klassischen harten Clustering wird genau eine solche Partition des Datensatzes
+gesucht. Eine Partition besteht aus \(k\) nichtleeren Teilmengen \(C_1, C_2, \dots, C_k\), für die gilt:
+\begin{equation}
+\forall r \in \{1,\ldots,k\}: \quad C_r \neq \emptyset,
+\qquad
+\forall r,s \in \{1,\ldots,k\}, \; r \neq s: \quad C_r \cap C_s = \emptyset,
+\qquad
+\bigcup_{r=1}^{k} C_r = X.
+\end{equation}
+
+Das bedeutet, dass jedes Cluster mindestens ein Objekt enthält, alle Cluster
+zusammen den gesamten Datensatz enthalten und jedes Objekt genau einem Cluster
+zugeordnet wird.
+Typischerweise wird dabei ein Gütekriterium optimiert, das eine hohe Ähnlichkeit
+innerhalb der Cluster und häufig auch eine gute Trennung zwischen verschiedenen
+Clustern abbildet. Das zugehörige Optimierungsproblem kann allgemein formuliert
+werden als:
+\begin{equation}
+\mathcal{C}^{*}
+=
+\arg\min_{\mathcal{C} \in \mathcal{P}_k(X)}
+Q(\mathcal{C}).
+\end{equation}
+
+Dabei bezeichnet \(\mathcal{P}_k(X)\) die Menge aller Partitionen des Datensatzes \(X\) in genau \(k\) nichtleere Cluster. Die Zielfunktion \(Q(\mathcal{C})\) bewertet die Kosten beziehungsweise Ungüte einer Partition \(\mathcal{C}\). Kosten bezeichnen dabei einen numerischen Wert, der unerwünschte Eigenschaften einer Clusterlösung quantifiziert. Welche Eigenschaften als ungünstig bewertet werden, hängt vom jeweiligen Clusteringverfahren ab. Gesucht ist somit eine Partition \(\mathcal{C}^{*}\), die unter allen zulässigen \(k\)-Partitionen den minimalen Zielfunktionswert besitzt.
+Bei k-means ist das Gütekriterium beispielsweise die Summe der quadrierten
+Abstände der Objekte zu ihren jeweiligen Clusterzentren:
+\begin{equation}
+Q_{\text{k-means}}(\mathcal{C})
+=
+\sum_{r=1}^{k}
+\sum_{x_i \in C_r}
+\lVert x_i - \mu_r \rVert^2.
+\end{equation}
+\(\mu_r\) definiert den Mittelpunkt des Clusters \(C_r\).
+
+Aus der Definition einer harten Partition folgt, dass auch Objekte an der Grenze
+zwischen zwei Gruppen eindeutig genau einem Cluster zugeordnet werden müssen.
+
+
+\textbf{Fuzzy Clustering:} Beim Fuzzy Clustering wird diese harte Zuordnung aufgehoben. Ein Objekt kann gleichzeitig zu mehr als einem Cluster zugeordnet werden. Die Aufteilung des Objekts auf die Cluster wird dabei mit Zugehörigkeitsgraden beschrieben, welche zusammen $1$ ergeben müssen. Für ein Objekt $x_i$ und einen Cluster $C_j$ wird ein Zugehörigkeitswert $u_{ij}$ definiert. Es gilt also
+\begin{equation}
+\sum_{j=1}^{k} u_{ij} = 1
+\qquad \forall i.
+\end{equation}
+Ein hoher Wert bedeutet, dass das Objekt stark zu diesem Cluster gehört. Ein niedriger Wert beschreibt eine schwache Zugehörigkeit. Fuzzy Clustering erweitert somit das klassische Partitionierungsmodell um graduelle Clusterzugehörigkeiten.
+
+\paragraph{Hierarchische Clusteringverfahren.}
+Im Gegensatz zu partitionierenden Verfahren, die genau eine Partition des Datensatzes erzeugen, bilden hierarchische Clusteringverfahren eine verschachtelte Clusterstruktur. Sie lassen sich in agglomerative Bottom-up-Verfahren und divisive Top-down-Verfahren unterteilen \cite{Jain1999}.
+\begin{description}
+  \item[Agglomeratives Clustering:] Zu Beginn bildet jedes Objekt ein eigenes
+  Singleton-Cluster. Anschließend werden jeweils die ähnlichsten Cluster
+  schrittweise zusammengeführt, bis ein Abbruchkriterium erfüllt ist oder alle
+  Objekte in einem gemeinsamen Cluster liegen
+  \cite{Jain1999}.
+
+  \item[Divisives Clustering:] Das Verfahren startet mit einem Cluster, das alle
+  Objekte enthält. Dieses wird wiederholt anhand eines Kriteriums aufgeteilt,
+  bis ein Abbruchkriterium oder die gewünschte Granularität erreicht ist~\cite{Jain1999,Manning2008}.
+\end{description}
+\subsection{Constrained Clustering als kombinatorisches Optimierungsproblem}
+\label{sec:constrained_clustering}
+Constrained Clustering erweitert das klassische Clustering um explizite
+Nebenbedingungen. Neben der Optimierung von Ähnlichkeit oder Kompaktheit muss
+eine Clusterlösung zusätzliche Bedingungen erfüllen, die beispielsweise aus
+fachlichem Wissen oder physischen Restriktionen
+stammen. In der Literatur wird Constrained Clustering daher häufig als
+Verbindung zwischen datengetriebener Clusterbildung und wissensbasierter
+Modellierung beschrieben und lässt sich als Form des Semi-supervised Clustering
+einordnen \cite{Wagstaff2001,DaoVrain2024}.
+
+Die bekanntesten Nebenbedingungen sind \textbf{Must-Link- und
+Cannot-Link-Constraints}. Ein Must-Link zwischen zwei Objekten fordert, dass
+beide Objekte demselben Cluster zugeordnet werden. Ein Cannot-Link fordert
+entsprechend, dass zwei Objekte nicht im selben Cluster liegen dürfen
+\cite{Wagstaff2001}.
+
+\textbf{Cardinality Constraints} beschränken die
+Größe eines Clusters. Beispiele sind Mindest- und
+Maximalgrößen, eine begrenzte Anzahl bestimmter Objekttypen pro Cluster oder
+Vorgaben über die Anzahl von Clustern insgesamt. Im Gegensatz zu einfachen
+Must-Link- und Cannot-Link-Constraints wirken Cardinality Constraints damit auf
+die Gesamtstruktur eines Clusters und nicht nur auf einzelne Objektpaare
+\cite{dao2016,DaoVrain2024}.
+
+Eine weitere Klasse sind \textbf{Attribute Constraints}. Sie beziehen sich auf Eigenschaften der Objekte in einem Cluster. So kann für einen spezifischen Cluster bestimmt werden, dass alle Objekte in diesem Cluster eine bestimmte Eigenschaft besitzen müssen. Ein Beispiel aus dem Kontext dieser Arbeit wäre, dass alle Wirkflächen eines Clusters die Eigenschaft \glqq Metall\grqq{} besitzen müssen.
+Dabei können auch aggregierte Eigenschaften eines Clusters betrachtet werden. So kann beispielsweise gefordert werden, dass die geometrische Ausdehnung des Clusters innerhalb vorgegebener Grenzen liegt~\cite{dao2016,DaoVrain2024}.
+
+Die genannten Nebenbedingungen können unterschiedlich streng in den Clusterbildungsprozess eingebunden werden.
+Dabei wird zwischen harten und weichen Nebenbedingungen unterschieden. Bei harten Nebenbedingungen müssen alle Bedingungen erfüllt sein; andernfalls ist
+die Clusterlösung unzulässig. Bei weichen Nebenbedingungen können Verletzungen
+dagegen über Strafterme in der Zielfunktion berücksichtigt werden. Mit jeder
+zusätzlichen Bedingung wächst in der Regel die algorithmische Schwierigkeit des
+Problems \cite{DaoVrain2024}. Viele beschränkte Varianten
+lassen sich daher nicht mehr mit Standardverfahren in ihrer ursprünglichen Form
+behandeln, sondern erfordern modifizierte Heuristiken oder deklarative
+Modellierungsansätze. Zu diesen deklarativen
+Ansätzen zählen Verfahren der linearen und gemischt-ganzzahligen
+Optimierung, bei denen Zielfunktionen und Nebenbedingungen explizit als
+mathematisches Optimierungsmodell formuliert werden \cite{DaoVrain2024}.
+
+
+\subsection{Lineare und gemischt-ganzzahlige Optimierung}
+
+Die lineare Optimierung (Linear Programming, LP) betrachtet Optimierungsprobleme, bei denen sowohl die Zielfunktion als auch sämtliche Nebenbedingungen als lineare Funktionen der Entscheidungsvariablen formuliert werden können. Entscheidungsvariablen beschreiben dabei die durch die Optimierung zu bestimmenden Größen. Ziel ist es, eine Lösung zu finden, die den Wert der linearen Zielfunktion minimiert oder maximiert und gleichzeitig alle linearen Gleichungs- und Ungleichungsbedingungen erfüllt \cite{Nickel2022OR}.\newline
+Werden in einem linearen Optimierungsproblem zusätzlich Ganzzahligkeitsbedingungen für einen Teil der Entscheidungsvariablen eingeführt, spricht man von gemischt-ganzzahliger linearer Optimierung (Mixed Integer Linear Programming, MILP). Ein konkretes Modell dieser Klasse wird als Mixed Integer Linear Program bezeichnet. Enthält ein Modell ausschließlich ganzzahlige Entscheidungsvariablen, handelt es sich um ein ganzzahliges lineares Optimierungsproblem (Integer Linear Programming, ILP).
+
+Ganzzahligkeitsbedingungen führen zu einer diskreten Entscheidungsstruktur. Dadurch
+verändert sich die Lösungsmenge: Statt eines kontinuierlichen Wertebereichs wird für die betroffenen Entscheidungsvariablen nur noch eine diskrete Menge zulässiger Werte betrachtet. Diese
+Modellklasse ist schwieriger als lineare Optimierung ohne
+Ganzzahligkeitsbedingungen. Bereits klassische 0-1-Formulierungen und
+Überdeckungsprobleme gehören zu den NP-vollständigen kombinatorischen Problemen
+\cite{Karp1972}. Allgemeine IP- und MILP-Modelle werden daher in der Praxis
+nicht durch vollständige Enumeration aller ganzzahligen Kombinationen gelöst,
+sondern durch spezialisierte Verfahren wie Branch-and-Bound, Branch-and-Cut,
+gültige Ungleichungen, Presolve und Heuristiken
+\cite{Nickel2022OR}.
+
+LP-, MILP- und IP-Modelle besitzen aufgrund ihrer Flexibilität und ihrer breiten
+Anwendbarkeit eine große Bedeutung in Wissenschaft und Praxis. Zudem stehen für
+diese Modellklassen leistungsfähige Algorithmen und ausgereifte Solver zur
+Verfügung, wodurch sie in vielen Entscheidungs- und Planungsproblemen eingesetzt
+werden können.
+Das ermöglicht es, ein fachliches
+Entscheidungsproblem zunächst deklarativ als mathematisches Modell aus
+Entscheidungsvariablen, Zielfunktion und Nebenbedingungen zu formulieren und die
+algorithmische Lösung anschließend einem spezialisierten Optimierungssolver zu
+überlassen.
+
+Ein wichtiger Bestandteil moderner MILP-Verfahren ist die lineare Relaxation. Dabei werden die Ganzzahligkeitsbedingungen vorübergehend gelockert, sodass die betroffenen Entscheidungsvariablen kontinuierliche Werte annehmen dürfen. Dadurch entsteht ein lineares Optimierungsproblem, dessen Lösung bei Minimierungsproblemen eine untere Schranke für den Zielfunktionswert des betrachteten Teilproblems liefert. Auf dieser Grundlage arbeitet das Branch-and-Bound-Verfahren. Dabei wird das Optimierungsproblem schrittweise in kleinere Teilprobleme zerlegt und systematisch untersucht. Teilprobleme werden verworfen, wenn sie unzulässig sind oder nachweislich keine bessere ganzzahlige Lösung mehr enthalten können als bereits gefundene Lösungen. Moderne MILP-Solver kombinieren diesen Ansatz mit weiteren Verfahren wie Branch-and-Cut, Presolve-Techniken und Heuristiken, um die Suche zusätzlich zu beschleunigen \cite{Vielma2015}.
+
+Zur praktischen Umsetzung von LP- und MILP-Modellen stehen verschiedene etablierte kommerzielle Optimierungssolver zur Verfügung, beispielsweise Gurobi, IBM ILOG CPLEX, FICO Xpress und MOSEK. Diese Solver sind grundsätzlich alle für die vorliegende Arbeit geeignet. Für die Implementierung und Evaluierung wird Gurobi als Optimierungssolver eingesetzt \cite{gurobi2026}.
+
+
+\subsection{Gewichtete Bewertung und lexikographische Zielhierarchien}
+
+In vielen Optimierungsproblemen werden mehrere Ziele gleichzeitig betrachtet.
+Solche Probleme werden als multikriterielle Optimierungsprobleme beschrieben.
+Mehrere Ziele lassen sich bspw. durch eine gewichtete Summe oder durch
+eine lexikographische Ordnung kombinieren \cite{Nickel2022OR}. 
+
+Bei einer gewichteten Bewertung werden alle Ziele in eine gemeinsame
+skalare Zielfunktion überführt. Für Zielgrößen $f_1(x), \ldots, f_q(x)$ ergibt
+sich beispielsweise
+\begin{equation}
+\min \sum_{r=1}^{q} w_r f_r(x).
+\end{equation}
+Dabei beschreibt $w_r$ das Gewicht des jeweiligen Ziels. Die Gewichtung legt
+fest, wie stark Verbesserungen eines Ziels gegenüber Verschlechterungen anderer
+Ziele bewertet werden. Da unterschiedliche Zielgrößen verschiedene Einheiten und
+Größenordnungen besitzen können, müssen die Gewichte fachlich begründet und
+numerisch skaliert werden~\cite{Nickel2022OR}.
+
+Eine Alternative dazu ist eine lexikographische Bewertung. Dabei werden die
+Ziele in einer festen Prioritätsreihenfolge optimiert. Ein nachrangiges Ziel
+darf ein höherrangiges Ziel nur dann beeinflussen, wenn das höherrangige Ziel
+bereits optimal beziehungsweise innerhalb einer vorgegebenen Toleranz festgelegt
+ist~\cite{Nickel2022OR}.
+
+
+

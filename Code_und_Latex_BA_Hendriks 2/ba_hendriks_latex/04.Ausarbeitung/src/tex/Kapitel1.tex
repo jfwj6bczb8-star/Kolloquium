@@ -1,0 +1,43 @@
+\chapter{Einleitung}
+Die Komplexität der Produktentwicklung im Maschinenbau nimmt stetig zu. Getrieben wird diese Entwicklung durch die fortschreitende Digitalisierung und Funktionsintegration mechatronischer Systeme sowie die wachsende Interdisziplinarität zwischen Mechanik, Elektronik und Software.
+Um der Komplexität dieser interdisziplinären Vorgänge Struktur zu geben, wird im MBSE (Model-Based Systems Engineering) das Ziel verfolgt, ein Systemmodell zu kreieren, welches ganzheitlich alle relevanten Informationen, Zusammenhänge und Abhängigkeiten über den gesamten Entwicklungsprozess hinweg abbildet und konsistent verknüpft.
+In der modellbasierten Entwicklung mechatronischer Produkte hat sich der RFLP-Ansatz (Requirements, Functions, Logical Solutions, Product Structure) als weit verbreitete Methode etabliert. Dabei wird das System auf den Abstraktionsebenen Anforderungen, Funktionen, logische Lösungen und Produktstruktur beschrieben.
+
+ Die Anforderungen definieren die Zielvorgaben und Randbedingungen, die ein System erfüllen muss, und bilden somit die Grundlage für alle weiteren Entwicklungsschritte.
+
+ Funktionen beschreiben, welche Wirkung ein System hat, indem sie die Umwandlung von Eingaben in entsprechende Ausgaben beschreiben und somit das Verhalten des Systems modellieren. Mehrere Funktionen werden zu einer Funktionsstruktur verknüpft, die das Gesamtsystem in seiner Wirkweise und seinen Abhängigkeiten abbildet.
+
+ Logische Lösungen beschreiben, wie die definierten Funktionen durch konkrete Wirkprinzipien und physikalische Effekte umgesetzt werden, und bilden damit die Verbindung zwischen funktionaler Beschreibung und technischer Realisierung.
+
+ Abschließend beschreibt die Produktstruktur die konkrete physische Umsetzung des Systems in Form von Bauteilen und deren Zusammenwirken und bildet damit das Ergebnis des schrittweisen Entwicklungsprozesses von Anforderungen über Funktionen und logische Lösungen hin zum realen Produkt.
+
+ Diese Arbeit konzentriert sich auf den Übergang von der Lösungsstruktur zur Produktstruktur und adressiert die systematische Gruppierung von Wirkflächen. Wirkflächen leiten sich aus den logischen Lösungen als erste geometrische Elemente der Lösungsmodellierung ab und beschreiben die Kontakt- bzw. Wirkbereiche, über die Bauteile Energie, Stoff oder Information miteinander austauschen.
+\newpage
+Sobald die Wirkflächen eines Produkts definiert sind, müssen diese zu Bauteilen zusammengefasst werden. Als erster Schritt gilt es hierbei, Gruppen von Wirkflächen zu identifizieren, die gemeinsam in einem Bauteil realisiert werden sollen.
+
+Ein entsprechender Ansatz zur Aggregation von Wirkflächen zu Bauteilen wurde bereits 2024 von Sebastian Scholl entwickelt. Dabei basiert die Gruppierung auf einer Menge vordefinierter und als konstant angenommener Wirkflächeneigenschaften. Diese Annahme stellt jedoch eine Vereinfachung dar, da die Eigenschaften in dieser Phase der Produktentwicklung häufig noch nicht eindeutig festgelegt sind. So kann beispielsweise das Material einer Wirkfläche oftmals nicht eindeutig bestimmt werden, da dieselbe Funktion durch unterschiedliche Materialien realisiert werden kann.
+Ziel dieser Arbeit ist es, das Verfahren dahingehend zu erweitern, dass die Wirkflächeneigenschaften (Position und Material) nicht festgelegt, sondern aus einem Intervall bzw.\ aus Materialoptionen ausgewählt werden.
+Die Auswahl muss fertigungstechnisch umsetzbar sein. Gleichzeitig gilt es, die Zielsetzungen bestmöglich zu erfüllen: eine optimale Anzahl an Gruppen, möglichst ähnliche Wirkflächen innerhalb der Gruppen, die passende Materialwahl und eine geometrisch kompakte Bauweise.
+
+\section{Problemstellung}
+Das beschriebene Optimierungsproblem lässt sich formal wie folgt definieren:
+Gesucht ist eine Partition einer Menge von Wirkflächen in Cluster,
+die Wirkflächengruppen entsprechen.
+Diese Partition muss sowohl technische als auch fertigungstechnische Bedingungen erfüllen.
+Dazu zählen Must-Link- und Cannot-Link-Beziehungen,
+Mindestclustergrößen, geometrische Restriktionen sowie die optimierte Auswahl
+von Material insgesamt und die Position jeder Wirkfläche.
+Dafür wird der Anwendungskontext dieser Arbeit auf die frühe Gestaltung von
+WFGs für additive Fertigungsverfahren eingegrenzt.
+Additive Fertigung bezeichnet Herstellungsverfahren, bei denen ein Bauteil auf Grundlage eines digitalen Modells schichtweise aufgebaut wird, anstatt es aus einem größeren Rohteil herauszuarbeiten. Typische Beispiele hierfür sind 3D-Druckverfahren wie FDM (Fused Deposition Modeling) für Kunststoffe oder LPBF (Laser Powder Bed Fusion) für metallische Materialien.
+
+Aus Sicht der Informatik entsteht
+damit ein kombinatorisches Optimierungsproblem, weil Clusterzuordnung mit Nebenbedingungen,
+Materialwahl und Positionswahl gemeinsam bestimmt werden müssen.
+
+\section{Aufbau der Arbeit}
+Kapitel 2 vertieft die in der Einleitung eingeführten Grundlagen der modellbasierten Systementwicklung und stellt die für diese Arbeit relevanten Konzepte der Wirkflächenmodellierung, WFG-Bildung sowie des Clusterings und der Optimierung vor.
+Kapitel 3 formuliert die Forschungsfragen und grenzt die Arbeit von bestehenden Ansätzen ab. Kapitel 4 beschreibt den methodischen Lösungsansatz, während Kapitel 5 das entwickelte MILP-Modell mathematisch formuliert. Kapitel 6 evaluiert das Verfahren am Fallbeispiel „Dezentrale Hydraulik II“. Kapitel 7 fasst die Ergebnisse zusammen und gibt einen Ausblick auf zukünftige Erweiterungen.  
+
+
+

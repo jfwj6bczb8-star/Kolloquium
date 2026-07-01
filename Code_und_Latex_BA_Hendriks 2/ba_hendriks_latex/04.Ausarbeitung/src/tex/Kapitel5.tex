@@ -1,0 +1,470 @@
+\chapter{Mathematische Modellierung}
+\label{ch:entscheidungsweg}%
+
+In Kapitel~4 wurde der methodische Lösungsansatz dieser Arbeit hergeleitet. Basierend auf den Anforderungen an die Bildung von WFG-Kandidaten wurde die Wahl einer MILP-basierten Modellierung gegenüber einer Set-Partitioning-Formulierung mit Branch-and-Price sowie einer evolutionären Intervalloptimierung begründet. Darüber hinaus wurden die Optimierungspipeline und zentrale Modellierungsentscheidungen, wie beispielsweise die Wahl eines linearen Kompaktheitsmaßes und die Diskretisierung der Positionsintervalle, auf konzeptioneller Ebene festgelegt. Die formale mathematische Ausgestaltung dieses Ansatzes steht jedoch noch aus.
+
+Daran knüpft das vorliegende Kapitel an und überführt die konzeptionellen Entscheidungen in ein konkretes Optimierungsmodell, das die Aggregation von Wirkflächen zu WFGs als gemischt-ganzzahliges lineares Programm beschreibt. Ein Clusterindex repräsentiert im Modell eine potenzielle WFG. Das Modell entscheidet für jede Wirkfläche eine Clusterzuordnung, eine Position und ein gemeinsames Material des zugehörigen Clusters.
+
+Hierzu werden im Folgenden zunächst die Mengen, Parameter und Entscheidungsvariablen eingeführt. Anschließend werden die technischen Nebenbedingungen der Zuordnung, der Materialkompatibilität, der Mindestclustergröße sowie der Must-Link- und Cannot-Link-Beziehungen als lineare Restriktionen formuliert. Diese werden um symmetriebrechende sowie stärkende Ungleichungen ergänzt, bevor alle Bestandteile in einer Zielfunktion mit zugehöriger Zielhierarchie zusammengeführt werden. Die Formulierung folgt dabei etablierten Prinzipien der gemischt-ganzzahligen linearen Modellierung. Dazu gehören binäre Zuordnungsvariablen, Aktivierungsvariablen, lineare Kopplungsbedingungen, gültige Ungleichungen zur Stärkung der Relaxation sowie Big-M-Formulierungen für bedingte Restriktionen \cite{Vielma2015}.
+
+
+
+\section{Mengen, Positionsvarianten und Parameter}
+
+Die Menge der Wirkflächen wird mit $I$ bezeichnet. Die Menge $C$ enthält potenzielle Cluster. Die Materialmenge wird mit $M$ bezeichnet. Für jede Wirkfläche $i \in I$ existiert eine endliche Menge $P_i$ zulässiger Positionsvarianten. Die Raumdimensionen werden durch $D=\{x,y,z\}$ beschrieben.
+
+Die Positionsvarianten entstehen aus den im Modell betrachteten Positionsfreiheitsgraden. Kontinuierliche Freiheitsgrade werden vor der MILP-Formulierung in eine endliche Variantenmenge überführt. Jede Variante $p \in P_i$ legt für jede Raumrichtung $d \in D$ nicht nur einen Punkt, sondern die vollständige achsenparallele Ausdehnung der Wirkfläche an dieser Position fest. Hierzu dienen eine untere und eine obere Flächenkante $v^{\min}_{i,p,d}$ und $v^{\max}_{i,p,d}$. Eine reine Mittelpunktbewertung ist als Sonderfall $v^{\min}_{i,p,d} = v^{\max}_{i,p,d}$ enthalten; auf diesen fällt das Modell zurück, falls für eine Wirkfläche keine Ausdehnungsdaten vorliegen. Die Werte werden in der Vorverarbeitung aus Typ, Abmessungen und Orientierung der Wirkfläche bestimmt. Das MILP optimiert damit nicht über kontinuierliche Intervalle, sondern über die Auswahl einer diskreten Variante. Diese Diskretisierung ermöglicht es, die Material- und Positionsentscheidung gemeinsam in einem linearen, binären Auswahlmodell darzustellen. 
+
+Für jede Wirkfläche $i$ ist eine Menge $S_i \subseteq M$ zulässiger Materialien vorgegeben. Sie enthält alle Materialien, mit denen die Wirkfläche in einer gemeinsamen WFG realisiert werden darf. Der Parameter $\mu$ beschreibt die Mindestanzahl von Wirkflächen in einem aktiven Cluster. Im Modell wird $\mu=2$ verwendet. Die globale Koordinatenspanne je Dimension wird mit $W_d$ bezeichnet. Sie wird nach einer Verschiebung der Koordinaten um den globalen Minimalwert als Big-M-Schranke für die Bounding-Box-Modellierung genutzt.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm}X}
+\toprule
+Symbol & Bedeutung \\
+\midrule
+$I$ & Menge der Wirkflächen, die genau einem Cluster zugeordnet werden müssen. \\
+$C$ & Menge potenzieller Cluster; $|C|$ begrenzt die maximal nutzbare Clusteranzahl. \\
+$M$ & Menge verfügbarer Materialien. \\
+$P_i$ & Menge der zulässigen Positionsvarianten von Wirkfläche $i$. \\
+$D$ & Raumrichtungen $x$, $y$ und $z$. \\
+$S_i$ & Zulässige Materialien von Wirkfläche $i$. \\
+$v^{\min}_{i,p,d}$ & Untere Flächenkante (Minimalkoordinate) von Wirkfläche $i$ an Position $p$ in Dimension $d$. \\
+$v^{\max}_{i,p,d}$ & Obere Flächenkante (Maximalkoordinate) von Wirkfläche $i$ an Position $p$ in Dimension $d$. \\
+$\mu$ & Mindestanzahl von Wirkflächen pro aktivem Cluster. \\
+$W_d$ & Globale Koordinatenspanne in Dimension $d$ nach Normalisierung. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Wie in Abschnitt~\ref{subsec:einlesen_normalisierung} beschrieben, werden paarweise technische Beziehungen im Preprocessing in einer Relationsmatrix vorbereitet und anschließend als Mengen von Paarrelationen an das Optimierungsmodell übergeben. Für die formale Modellierung werden diese Beziehungen durch zwei Mengen beschrieben. Die Menge $ML \subseteq I \times I$ enthält Must-Link-Paare, die eine gemeinsame Clusterzuordnung erzwingen. Die Menge $CL \subseteq I \times I$ enthält Cannot-Link-Paare, die eine gemeinsame Clusterzuordnung ausschließen. Beide Relationstypen sind harte Bedingungen und werden nicht über Strafkosten approximiert.
+
+\section{Entscheidungsvariablen}
+\label{sec:entscheidungsvariablen}
+
+Die binäre Variable $a_c$ aktiviert Cluster $c$. Der Wert $a_c=1$ bedeutet, dass Cluster $c$ in der Lösung genutzt wird. Der Wert $a_c=0$ bedeutet, dass Cluster $c$ leer ist.
+
+Die binäre Variable $h_{c,m}$ weist Cluster $c$ das Material $m$ zu. Ein aktiver Cluster erhält genau ein Material. Die binäre Variable $z_m$ markiert, ob Material $m$ global im Katalog der Lösung verwendet wird. Diese globale Variable ermöglicht eine Bestrafung der Materialvielfalt in der Zielfunktion.
+
+Die binäre Variable $y_{i,c,p}$ beschreibt die gekoppelte Entscheidung aus Wirkfläche, Cluster und Positionsvariante. Es gilt $y_{i,c,p}=1$, wenn Wirkfläche $i$ dem Cluster $c$ zugeordnet wird und Positionsvariante $p$ nutzt. Die Variable $x_{i,c}$ beschreibt die reine Clusterzuordnung ohne Positionsinformation. Sie kann kontinuierlich auf $[0,1]$ modelliert werden, weil sie durch die Summe der binären $y$-Variablen definiert wird.
+
+Für die geometrische Bewertung werden je Cluster $c$ und Dimension $d$ drei kontinuierliche Variablen eingeführt. $L_{c,d}$ ist die untere Bounding-Box-Grenze, $U_{c,d}$ ist die obere Bounding-Box-Grenze, und $R_{c,d}$ ist die Ausdehnung. Alle drei Größen sind nichtnegativ. Die Koordinaten werden vor der Modellierung um den globalen Minimalwert der jeweiligen Dimension verschoben, damit die Werte im Intervall $[0,W_d]$ liegen.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.35cm}X}
+\toprule
+Variable & Bedeutung \\
+\midrule
+$z_m \in \{0,1\}$ & Material $m$ wird global verwendet. \\
+$a_c \in \{0,1\}$ & Cluster $c$ ist aktiv. \\
+$h_{c,m} \in \{0,1\}$ & Cluster $c$ besitzt Material $m$. \\
+$y_{i,c,p} \in \{0,1\}$ & Wirkfläche $i$ liegt in Cluster $c$ und nutzt Position $p$. \\
+$x_{i,c} \in [0,1]$ & Wirkfläche $i$ liegt in Cluster $c$; die Variable wird aus $y$ abgeleitet. \\
+$L_{c,d},U_{c,d},R_{c,d} \ge 0$ & Untere Grenze, obere Grenze und Ausdehnung der Bounding-Box. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Zuweisungs- und Aktivierungsmodell}
+\label{sec:zuweisung_aktivierung}
+
+Jede Wirkfläche wird genau einem Cluster und genau einer Positionsvariante zugeordnet. Die eindeutige Zuordnung wird über alle Cluster und alle zulässigen Positionsvarianten der jeweiligen Wirkfläche formuliert:
+\begin{equation}
+\sum_{c \in C}\sum_{p \in P_i} y_{i,c,p}=1 \qquad \forall i \in I.
+\end{equation}
+
+Die reine Clusterzuordnung wird aus den Positionsentscheidungen abgeleitet:
+\begin{equation}
+x_{i,c}=\sum_{p \in P_i} y_{i,c,p} \qquad \forall i \in I,\ c \in C.
+\end{equation}
+
+Durch diese Gleichung besitzt $x_{i,c}$ in jeder ganzzahligen Lösung den Wert $0$ oder $1$. Eine separate Binärdeklaration ist dafür nicht erforderlich. 
+Dies setzt voraus, dass die zugrunde liegenden Variablen \(y_{i,c,p}\) ganzzahlig (bzw. binär) modelliert sind. Ohne diese Ganzzahligkeitsbedingungen wären auch für \(x_{i,c}\) fraktionale Werte möglich.
+Die Modellierung reduziert die Anzahl der expliziten Binärvariablen und erhält die logische Kopplung zwischen Positionsauswahl und Clusterzuordnung.
+
+Um die Mindestgröße einer WFG durchzusetzen, wird im Modell definiert, dass jeder aktive Cluster mindestens $\mu$ Wirkflächen umfassen muss:
+
+\begin{equation}
+\sum_{i \in I} x_{i,c} \ge \mu a_c
+\qquad \forall c \in C
+\end{equation}
+
+Nimmt die Aktivierungsvariable $a_c$ den Wert $1$ an, erzwingt diese Restriktion die Zuordnung der geforderten Mindestanzahl an Wirkflächen. Dadurch wird ausgeschlossen, dass WFGs aus einer einzelnen Wirkfläche gebildet werden. Ist der Cluster hingegen inaktiv ($a_c = 0$), entfällt diese Mindestgrößenforderung. Dass solchen inaktiven Clustern weder Materialien noch räumliche Ausdehnungen zugeordnet werden, stellen nachfolgende Modellierungsbedingungen sicher (siehe Gleichung (5.5) in Abschnitt 5.4 und Gleichung (5.15) in Abschnitt 5.6).
+
+ Um eine logische Kopplung der Variablen sicherzustellen, wird eine obere Aktivierungsschranke definiert:
+
+\begin{equation}
+\sum_{i \in I} x_{i,c} \le |I| a_c
+\qquad \forall c \in C
+\end{equation}
+
+Diese Bedingung bewirkt, dass einem Cluster nur dann Wirkflächen zugeordnet werden können, wenn dieser aktiviert wurde ($a_c = 1$). Für inaktive Cluster ($a_c = 0$) wird die linke Seite der Ungleichung auf null beschränkt, sodass keine Zuordnungen möglich sind.
+
+\section{Materialmodellierung}
+
+Die Materialwahl eines Clusters ist an seine Aktivierung gekoppelt. Jeder aktive Cluster erhält genau ein Material. Ein inaktiver Cluster erhält kein Material:
+\begin{equation}
+\sum_{m \in M} h_{c,m}=a_c \qquad \forall c \in C.
+\end{equation}
+Wenn Cluster $c$ Material $m$ verwendet, muss dieses Material global als genutzt markiert werden:
+\begin{equation}
+h_{c,m}\le z_m \qquad \forall c \in C,\ m \in M.
+\end{equation}
+Die materialtechnische Zulässigkeit einer Clusterzuordnung wird über die Materialmengen der Wirkflächen abgebildet. Eine Wirkfläche darf nur in einem Cluster liegen, dessen Material für diese Wirkfläche zulässig ist:
+\begin{equation}
+x_{i,c}\le \sum_{m \in S_i} h_{c,m} \qquad \forall i \in I,\ c \in C.
+\end{equation}
+Diese Ungleichung schließt Materialkonflikte aus. 
+ Explizite Cannot-Link-Bedingungen für Wirkflächenpaare ohne gemeinsames Material sind daher für die Zulässigkeit nicht erforderlich. Sie können als Vorfilter oder Cut dennoch genutzt werden, wenn sie die lineare Relaxation stärken oder die Suche reduzieren.
+
+Die globale Materialvariable $z_m$ ist bei positivem Strafterm in der Zielfunktion ausreichend durch $h_{c,m}\le z_m$ gekoppelt. Da $z_m$ unabhängig von der Zielfunktion exakt die tatsächliche Nutzung repräsentiert, wird die Gegenrichtung ergänzt:
+\begin{equation}
+z_m \le \sum_{c \in C} h_{c,m} \qquad \forall m \in M.
+\end{equation}
+Diese Ergänzung verhindert globale Materialmarkierungen ohne nutzenden Cluster.
+\section{Must-Link- und Cannot-Link-Bedingungen}
+\label{sec:must_cannot_link}
+
+Must-Link-Paare erzwingen, dass zwei Wirkflächen in jedem Cluster denselben Zuordnungswert besitzen. Für jedes Paar $(i,j)\in ML$ gilt:
+\begin{equation}
+x_{i,c}=x_{j,c} \qquad \forall c \in C.
+\end{equation}
+Da jede Wirkfläche genau einem Cluster zugeordnet wird, folgt aus diesen Gleichungen eine gemeinsame Clusterzuordnung.
+
+Cannot-Link-Paare dürfen nicht gemeinsam in einem Cluster liegen. Für jedes Paar $(i,j)\in CL$ gilt:
+\begin{equation}
+x_{i,c}+x_{j,c}\le 1 \qquad \forall c \in C.
+\end{equation}
+
+\section{Positions- und Bounding-Box-Modellierung}
+\label{sec:bounding-box-modellierung}
+
+Die Positionswahl beeinflusst die räumliche Bewertung eines Clusters. Für jede gewählte Kombination aus Wirkfläche, Cluster und Positionsvariante muss die vollständige Ausdehnung der Wirkfläche innerhalb der Bounding-Box des Clusters liegen. Die Modellierung arbeitet mit normalisierten Flächenkanten
+\begin{equation}
+\tilde v^{\min}_{i,p,d}=v^{\min}_{i,p,d}-\min_d, \qquad
+\tilde v^{\max}_{i,p,d}=v^{\max}_{i,p,d}-\min_d,
+\end{equation}
+wobei $\min_d$ der globale Minimalwert aller unteren Flächenkanten in Dimension $d$ ist. Danach gilt $0\le \tilde v^{\min}_{i,p,d}\le \tilde v^{\max}_{i,p,d}\le W_d$.
+
+Die folgenden Implikationsbedingungen werden als lineare Big-M-Formulierungen
+modelliert. Der Wert $W_d$ wird dabei nicht als beliebig großer Konstantenwert
+gewählt, sondern aus der globalen Koordinatenspanne der Eingabedaten abgeleitet.
+Möglichst enge Big-M-Schranken sind für MILP-Modelle wichtig, weil übermäßig
+große Werte die lineare Relaxation schwächen und numerische Probleme verursachen
+können \cite{Vielma2015}.
+
+Die obere Bounding-Box-Grenze muss die obere Kante jeder zugeordneten Wirkfläche abdecken:
+\begin{equation}
+U_{c,d}\ge \sum_{p\in P_i} \tilde v^{\max}_{i,p,d}\, y_{i,c,p}
+\qquad \forall i\in I,\ c\in C,\ d\in D.
+\end{equation}
+Die untere Bounding-Box-Grenze darf höchstens die untere Kante jeder zugeordneten Wirkfläche annehmen:
+\begin{equation}
+L_{c,d}\le \sum_{p\in P_i} \tilde v^{\min}_{i,p,d}\, y_{i,c,p}+W_d(1-x_{i,c})
+\qquad \forall i\in I,\ c\in C,\ d\in D.
+\end{equation}
+Der Big-M-Term $W_d(1-x_{i,c})$ deaktiviert die untere Restriktion für Wirkflächen, die nicht in Cluster $c$ liegen. Bei $x_{i,c}=1$ verschwindet der Term, und $L_{c,d}$ ist an die untere Flächenkante der zugeordneten Wirkfläche gebunden. Die obere Restriktion benötigt keinen Big-M-Term, da nicht zugeordnete Wirkflächen wegen $y_{i,c,p}=0$ keinen Beitrag leisten und die normalisierten Koordinaten nichtnegativ sind. Auf diese Weise umschließt die Bounding-Box stets die vollständige achsenparallele Ausdehnung aller zugeordneten Wirkflächen.
+
+Die Ausdehnung der Bounding-Box ist mindestens die Differenz aus oberer und unterer Grenze:
+\begin{equation}
+R_{c,d}\ge U_{c,d}-L_{c,d} \qquad \forall c\in C,\ d\in D.
+\end{equation}
+
+Inaktive Cluster dürfen keine obere Boxgrenze ausbilden:
+\begin{equation}
+U_{c,d}\le W_d a_c \qquad \forall c\in C,\ d\in D.
+\end{equation}
+
+Optional können harte Maximalbreiten je Dimension ergänzt werden:
+\begin{equation}
+R_{c,d}\le R^{\max}_d a_c \qquad \forall c\in C,\ d\in D.
+\end{equation}
+
+Diese Schranke begrenzt die physische Ausdehnung eines Clusters.
+
+Im Kontext der additiven Bauteilgestaltung erhält diese geometrische Begrenzung zusätzlich eine konkrete praktische Funktion: Der minimale Hüllkörper (Bounding-Box) einer Bauteilgruppe wird als vereinfachte Geometrie des zukünftigen Bauteils interpretiert. Dieser Hüllkörper wird anschließend mit den verfügbaren Bauräumen der vorgesehenen Fertigungsanlagen abgeglichen. Hierfür werden die maximalen Bauvolumina realer 3D-Drucker als Obergrenzen herangezogen. Für die additive Fertigung von Kunststoffen liegt der Fokus dabei auf FDM-Anlagen (Fused Deposition Modeling), während für metallische Materialien LPBF-Systeme (Laser Powder Bed Fusion) betrachtet werden. Zur praxisnahen Abbildung dieser Restriktionen stützt sich die Arbeit auf die Spezifikationen der folgenden Anlagentypen:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Übersicht der betrachteten additiven Fertigungssysteme und der daraus abgeleiteten Modellgrenzen}
+\label{tab:maschinen_bauraeume}
+\begin{tabularx}{\textwidth}{
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+>{\centering\arraybackslash}X}
+\toprule
+\textbf{Modell} &
+\textbf{Verfahren} &
+\textbf{Herstellerangabe Bauraum} &
+\textbf{Modellgrenze $R^{\max}_x \times R^{\max}_y \times R^{\max}_z$ (mm)} \\
+\midrule
+AconityMIDI &
+LPBF &
+$\varnothing 170\,\mathrm{mm} \times H\,200\,\mathrm{mm}$ &
+$170 \times 170 \times 200$ \\
+
+AconityMIDI+ &
+LPBF &
+$\varnothing 250\,\mathrm{mm} \times H\,250\,\mathrm{mm}$ &
+$250 \times 250 \times 250$ \\
+
+Prusa\_MK4S &
+FDM &
+$250 \times 210 \times 220\,\mathrm{mm}$ &
+$250 \times 210 \times 220$ \\
+
+Prusa\_CORE\_One &
+FDM &
+$250 \times 220 \times 270\,\mathrm{mm}$ &
+$250 \times 220 \times 270$ \\
+
+Prusa\_CORE\_One\_L &
+FDM &
+$300 \times 300 \times 350\,\mathrm{mm}$ &
+$300 \times 300 \times 350$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Für zylindrische Bauräume, wie sie bei den betrachteten LPBF-Anlagen von Aconity
+vorliegen, stellt die quaderförmige Bounding-Box-Modellierung lediglich eine
+vereinfachte Approximation dar. Da der Bauraumdurchmesser hierbei nur als
+achsweise Obergrenze in die Modellierung eingeht, beispielsweise über
+\(R_{c,x}\leq 170\) und \(R_{c,y}\leq 170\), wird der tatsächliche
+kreisförmige Querschnitt nicht exakt abgebildet
+\cite{AconityMidi2026,AconityMidiPlus2026}. \newline
+Eine präzisere Bewertung müsste
+zusätzlich die radiale Ausdehnung in der \(x\)-\(y\)-Ebene berücksichtigen,
+etwa durch eine lineare Approximation des Kreisquerschnitts oder durch eine
+zusätzliche Restriktion der Bounding-Box-Diagonalen. Für quaderförmige
+Bauräume, wie sie bei den betrachteten FDM-Anlagen von Prusa vorliegen,
+entspricht die achsweise Bounding-Box-Beschränkung hingegen direkt den realen
+Maschinenrestriktionen, sofern die Bauteilorientierung als fest angenommen
+wird \cite{PrusaMk4s2026,PrusaCoreOne2026,PrusaCoreOneL2026}. \newpage
+
+Zusätzlich können konstruktiv zusammengehörige Wirkflächen zu
+Verschiebegruppen zusammengefasst werden. Sei \(\mathcal{G}\) die Menge
+dieser Verschiebegruppen, \(K_G\) die gemeinsame Menge ihrer
+Verschiebungsschlüssel, \(\operatorname{key}_i(p)\) der Schlüssel der
+Positionsvariante \(p \in P_i\) und \(r_G \in G\) eine Referenzwirkfläche.
+Dann wird für jede weitere Wirkfläche derselben Gruppe gefordert:
+\begin{equation}
+\sum_{c \in C}
+\sum_{\substack{p \in P_i\\ \operatorname{key}_i(p)=k}}
+y_{i,c,p}
+=
+\sum_{c \in C}
+\sum_{\substack{p \in P_{r_G}\\
+\operatorname{key}_{r_G}(p)=k}}
+y_{r_G,c,p}
+\quad
+\forall G \in \mathcal{G},\
+i \in G \setminus \{r_G\},\
+k \in K_G .
+\label{eq:gemeinsame-verschiebung}
+\end{equation}
+Da jede Wirkfläche nach Gleichung~(5.1) genau eine Positionsvariante
+wählt, erzwingt diese Bedingung innerhalb einer Verschiebegruppe denselben
+Verschiebungsschlüssel.
+
+Zusammenfassend erlaubt die vorgestellte Bounding-Box-Formulierung somit eine hocheffiziente, lineare Abbildung der geometrischen Bauraumgrenzen im Modell. Mit der vollständigen mathematischen Beschreibung aller fachlichen und physikalischen Restriktionen ist das mathematische Kernmodell formal komplett. Um dieses in der Praxis jedoch auch für größere Instanzen effizient lösbar zu machen, müssen im nächsten Schritt inhärente mathematische Ineffizienzen der Modellstruktur bereinigt werden.
+
+\section{Symmetriebrechung und stärkende Cuts}
+\label{sec:cuts_symmetrie}
+
+Während die vorangegangenen Abschnitte primär die fachlich-geometrischen Anforderungen des physikalischen Problems abbilden, fokussiert sich dieser Abschnitt auf die rechnerische Performance des aufgestellten MILP-Modells. Eine Herausforderung bei der deklarativen Formulierung von Clustering-Problemen liegt in der Natur der Clusterindizes: Das Modell ist vollständig invariant gegenüber Permutationen dieser Indizes. 
+
+Ohne eine zusätzliche Ordnungsstruktur führt jede zulässige Partition durch das einfache Vertauschen (Permutieren) der Cluster-Labels zu einer Vielzahl symmetrisch äquivalenter Lösungen, die alle denselben Zielfunktionswert aufweisen. Solche Symmetrien sind in ganzzahligen linearen Programmen problematisch, da sie dazu führen, dass der Branch-and-Bound-Suchbaum diese durch Permutation erzeugten, äquivalenten Teilräume mehrfach separat auswertet. Symmetriebrechende Nebenbedingungen wählen aus der Menge aller möglichen Permutationen eine eindeutige, repräsentative Indexdarstellung aus. Dadurch wird die Suche maßgeblich beschleunigt, ohne die fachlich zulässige Lösungsmenge einzuschränken \cite{Margot2010}.
+
+Um die rechnerischen Ineffizienzen durch identische Permutationen zu eliminieren, lassen sich verschiedene hierarchische Stufen der Symmetriebrechung implementieren. Eine erste, grundlegende Bedingung ordnet alle aktiven Cluster restriktionsfrei nach vorne an, sodass inaktive Cluster systematisch an das Ende der Indexmenge verschoben werden:
+
+\begin{equation}
+a_c \ge a_{c+1} \qquad \forall c=1,\ldots,|C|-1.
+\end{equation}
+
+Da diese reine Aktivitätsreihenfolge jedoch lediglich sicherstellt, dass aktive Cluster kleinere Indizes besitzen als inaktive, bleibt die konkrete Zuordnung der Wirkflächen innerhalb der Gruppe der aktiven Cluster weiterhin vollständig austauschbar. Um diesen verbleibenden Spielraum für äquivalente Permutationen mathematisch einzuschränken, muss eine zusätzliche Ordnung vorgegeben werden. Hierfür existieren zwei alternative Strategien:
+
+Einerseits kann eine Sortierung nach der Clustergröße formuliert werden:
+
+\begin{equation}
+\sum_{i\in I}x_{i,c}\ge \sum_{i\in I}x_{i,c+1} \qquad \forall c=1,\ldots,|C|-1.
+\end{equation}
+
+Diese Bedingung erzwingt eine Repräsentation, in der frühere Cluster mindestens so viele Wirkflächen enthalten wie spätere Cluster. Sie verändert nicht die fachliche Lösungsmenge der ungeordneten Partitionen, reduziert aber die Anzahl symmetrisch äquivalenter Indexdarstellungen.
+
+Alternativ zur Größenordnung kann das sogenannte \textbf{Representative Ordering} eingesetzt werden. Dieses Verfahren erzwingt eine eindeutige lexikographische Ordnung über die Elementindizes. Dabei wird sichergestellt, dass der kleinste Wirkflächenindex eines späteren Clusters niemals vor dem kleinsten Wirkflächenindex des vorangegangenen Clusters angeordnet werden darf. Da sich die Ordnung nach Kardinalität und die Ordnung nach dem minimalen Elementindex widersprechen können, dürfen diese beiden Prinzipien nicht unabhängig voneinander gleichzeitig als harte Nebenbedingungen erzwungen werden.
+
+Während all diese mathematischen Symmetriebrechungen darauf abzielen, redundante ganzzahlige Lösungen zu blockieren, dienen \textbf{stärkende Cuts} einem anderen Zweck: Sie setzen auf Ebene der kontinuierlichen Relaxation des Modells an. Als gültige Ungleichungen schließen sie keine zulässigen ganzzahligen Kombinationen aus, verschärfen jedoch die kontinuierlichen Schranken und verbessern so das Suchverhalten des Solvers \cite{Vielma2015}. Ein zentrales Beispiel hierfür ist die Materialabdeckung, die für jede Must-Link-Gruppe $G\subseteq I$ mit nichtleerer gemeinsamer Materialmenge wie folgt formuliert werden kann:
+
+\begin{equation}
+\sum_{m\in \bigcap_{i\in G}S_i} z_m\ge 1.
+\end{equation}
+
+Die Bedingung fordert, dass mindestens ein Material aus der gemeinsamen Materialmenge der Komponente global verfügbar ist. Ist die Schnittmenge leer, ist die Instanz bereits im Preprocessing unzulässig.
+
+Eine globale Materialuntergrenze kann aus einer Voranalyse der Materialmengen abgeleitet werden:
+\begin{equation}
+\sum_{m\in M} z_m \ge LB_M.
+\end{equation}
+
+Der Wert $LB_M$ ist eine sichere Untergrenze für die Anzahl benötigter Materialien. Er stammt aus der Voranalyse, die in Abschnitt~\ref{subsec:materialkompatibilitaet} beschrieben ist. Der Cut zwingt den Solver, bekannte Mindestanforderungen bereits in der linearen Relaxation zu berücksichtigen.
+
+Eine weitere Kopplung verbindet Clustermaterialien nur mit kompatiblen Wirkflächen:
+\begin{equation}
+\sum_{i\in I: m\in S_i} x_{i,c} \ge h_{c,m}
+\qquad \forall c\in C,\ m\in M.
+\end{equation}
+
+Wenn Cluster $c$ Material $m$ erhält, muss dort mindestens eine Wirkfläche liegen, die Material $m$ verwenden darf. Diese Bedingung ist bei aktiven Clustern durch die übrigen Constraints meist impliziert. Sie stärkt jedoch die Relaxation und verhindert schwache Zwischenlösungen mit Materialzuweisungen ohne passende Wirkflächen. 
+
+\section{Zielfunktion und Zielhierarchie}
+
+Die Zielfunktion überführt die in Abschnitt~\ref{sec:method_anforderungen} aufgestellten Anforderungen an die
+WFG-Kandidaten in ein gemeinsames Bewertungskriterium und bewertet ausschließlich
+zulässige Lösungen. Sie berücksichtigt drei Zielgrößen, die jeweils einen eigenen fachlichen
+Zweck verfolgen:
+\begin{itemize}
+    \item \textbf{Globale Materialvielfalt:} Eine geringe Anzahl global verwendeter Materialien
+    begünstigt Lösungen, in denen mehrere WFGs aus identischen Materialien realisiert
+    werden. Dies vereinfacht die Materialhandhabung und begünstigt eine sortenreine Trennung und
+    Wiederverwertung.
+    \item \textbf{Anzahl aktiver Cluster:} Eine geringe Clusteranzahl wirkt einer Fragmentierung
+    der Wirkflächenmenge entgegen und begünstigt Lösungen, in denen die Wirkflächen in wenigen
+    WFGs zusammengefasst werden. Damit wird die Anzahl separater Bauteile und der
+    zwischen ihnen erforderlichen Schnittstellen reduziert.
+    \item \textbf{Räumliche Ausdehnung der Cluster:} Die WFGs dienen als Ausgangspunkt
+    für eine additive Fertigung, deren Bauraum die maximale Bauteilgröße begrenzt. Räumlich
+    kompakte Cluster lassen sich daher zuverlässiger fertigen, während mit zunehmender Ausdehnung
+    die Anforderungen an die Fertigungseinrichtungen steigen und ein Cluster den verfügbaren
+    Bauraum überschreiten kann. Als Maß dient das in Abschnitt~\ref{subsec:bounding_box_kompaktheit} gewählte lineare
+    Kompaktheitskriterium auf Basis von Bounding-Boxen, dessen Grenzwerte sich an realen
+    additiven Bauräumen orientieren.
+\end{itemize}
+Diese drei Zielgrößen fasst die Zielfunktion in einer gewichteten Summe zusammen:
+
+\begin{equation}
+\min\; \sum_{m\in M}K_m\,z_m
++ w_C\sum_{c\in C}a_c
++ \beta\sum_{c\in C}\sum_{d\in D}R_{c,d}.
+\label{eq:zielfunktion}
+\end{equation}
+Die Binärvariable $z_m$ zeigt an, ob Material $m$ in der Gesamtlösung verwendet wird. Die Binärvariable $a_c$ gibt an, ob Cluster $c$ aktiv ist. Die Variable $R_{c,d}$ beschreibt die Ausdehnung des Clusters $c$ in Raumrichtung $d$. Der Koeffizient $K_m$ ist das materialindividuelle Gewicht des Materials $m$ und bewertet dessen Verwendung in der Gesamtlösung. Ein einheitlicher Materialkoeffizient $w_M$ ist dabei als Sonderfall $K_m \equiv w_M$ enthalten, bei dem ausschließlich die Anzahl verwendeter Materialien bewertet wird. Über materialindividuelle Gewichte lassen sich darüber hinaus bevorzugte von weniger bevorzugten Materialien unterscheiden; die konkrete Bestimmung der $K_m$ aus Materialkosten und Dichte erfolgt im Fallbeispiel (Kapitel~\ref{chap:fallbeispiel}). Die Koeffizienten $w_C$ und $\beta$ legen die relative Bedeutung der Cluster- und der Kompaktheitskomponente fest.
+
+Die Formulierung als gewichtete Summe entspricht einer Skalarisierung eines multikriteriellen Optimierungsproblems. Mehrere Zielgrößen werden dabei in eine einzelne Zielfunktion überführt, sodass ein Standardverfahren der gemischt-ganzzahligen Optimierung angewendet werden kann. Die Gewichte sollten möglichst technisch sinnvoll gewählt werden. Ihre Wahl bestimmt, welche Zielverbesserungen gegeneinander aufgerechnet werden können. Eine solche Gewichtung erfordert daher eine fachliche Begründung und eine geeignete Skalierung der Zielbestandteile \cite{Nickel2022OR}.
+
+Zusammengefasst lässt sich die Zielfunktion wie folgt anpassen:
+
+Der \textbf{Material-Term} $\sum_{m\in M}K_m\,z_m$ bewertet die global verwendeten Materialien. Bei einheitlichen Gewichten reduziert er die Anzahl benötigter Materialien und begünstigt Lösungen, in denen mehrere WFGs mit identischen Materialien realisiert werden. Über materialindividuelle Gewichte $K_m$ können zusätzlich bevorzugte von weniger bevorzugten Materialien unterschieden werden.
+
+Der \textbf{Cluster-Term} $\sum_{c\in C}a_c$ reduziert die Anzahl aktiver WFGs. Der Term erzwingt somit Lösungen, bei denen Wirkflächen in weniger WFGs zusammengefasst werden, ohne die Zulässigkeit der Material- und Zuordnungsbedingungen zu verletzen.
+
+Der \textbf{Bounding-Box-Term} $\sum_{c\in C}\sum_{d\in D}R_{c,d}$ bewertet die räumliche Ausdehnung der aktiven Cluster. Er dient als Kompaktheitskriterium und bevorzugt Zuordnungen, bei denen die zu einem Cluster gehörenden Elemente räumlich näher beieinander liegen.
+
+Die Gewichtung kann indirekt genutzt werden, um eine Priorisierung der Zielgrößen abzubilden. Werden beispielsweise $w_C=1000$, materialindividuelle Gewichte $K_m$ in der Größenordnung von $100$ und $\beta=0{,}5$ gewählt, erhält die Reduktion der aktiven Cluster das höchste Gewicht. Eine Verringerung der Clusteranzahl um eins reduziert den Zielfunktionswert dann deutlich stärker als eine einzelne Änderung der Materialanzahl oder eine moderate Veränderung der Bounding-Box-Ausdehnung.
+Da sich die Bounding-Box-Ausdehnungen über alle Cluster und Raumrichtungen
+aufsummieren, wird \(\beta\) deutlich kleiner gewählt. Auf diese Weise dient
+das Kompaktheitsmaß vor allem dazu, feine Unterschiede zwischen strukturell
+ähnlichen Lösungen zu bewerten und nicht die übergeordneten Entscheidungen zur
+Cluster- oder Materialanzahl zu dominieren.
+Das Modell bevorzugt dadurch zunächst Lösungen mit weniger aktiven Clustern. Erst bei gleicher oder vergleichbarer Clusteranzahl wirken die Materialvielfalt und anschließend die räumliche Kompaktheit stärker differenzierend.
+
+Eine solche Gewichtung erzeugt keine echte lexikographische Ordnung, sondern nur eine pseudo-lexikographische Priorisierung. Die Zielgrößen bleiben in einer gemeinsamen skalaren Zielfunktion miteinander verrechenbar. Eine nachrangige Zielgröße kann eine höherrangige Zielgröße weiterhin übersteuern, wenn ihr Beitrag zur Zielfunktion ausreichend groß wird. Eine strenge lexikographische Ordnung liegt dann vor, wenn die Gewichte durch obere Schranken der nachrangigen Zielbestandteile so abgesichert sind, dass eine Verbesserung eines höherrangigen Ziels durch keine Kombination nachrangiger Verschlechterungen kompensiert werden kann~\cite{Nickel2022OR}.
+
+Im Solver wäre eine explizite hierarchische Mehrzieloptimierung theoretisch möglich. Dafür müssen die Zielgrößen als getrennte Objectives mit Prioritäten modelliert werden. Gurobi unterstützt diese mehrstufigen Mehrzielmodelle mit Prioritäten und Gewichten~\cite{gurobi2026}. Eine strikt lexikographische Modellierung wurde aber nicht implementiert.
+\section{Modellgröße und Lösungsinterpretation}
+\label{sec:modellgroesse}
+
+Die Modellgröße wächst maßgeblich mit der Anzahl der Wirkflächen, der Clusterobergrenze, den Positionsvarianten und den verfügbaren Materialien. Diese Parameter bestimmen die Dimensionierung der Entscheidungsvariablen, über welche die Freiheitsgrade des Problems an den Solver übergeben werden. Den Kern des Modells bildet dabei die Variable $y_{i,c,p}$, welche die konkrete Zuordnung einer Wirkfläche zu einem Cluster unter Auswahl einer bestimmten Positionsvariante beschreibt. Daraus wird die Variable $x_{i,c}$ als rein binärer Indikator abgeleitet, der unabhängig von der räumlichen Lage angibt, ob die Wirkfläche überhaupt in diesem Cluster liegt. Ergänzt wird dieser Lösungsraum durch die Variablen $h_{c,m}$ und $z_m$ für die lokale sowie globale Materialwahl, $a_c$ für die Clusteraktivierung und die kontinuierlichen Variablen $L_{c,d}$, $U_{c,d}$ und $R_{c,d}$ zur Abbildung der geometrischen Bounding-Box-Grenzen.
+
+Die Anzahl der $y$-Variablen beträgt:
+\begin{equation}
+\sum_{i\in I}|C|\,|P_i|.
+\end{equation}
+
+Die Anzahl der $x$-Variablen beträgt $|I|\,|C|$. Die Materialvariablen $h_{c,m}$ umfassen $|C|\,|M|$ Binärvariablen. Die globalen Materialvariablen umfassen $|M|$ Binärvariablen. Die Aktivierungsvariablen umfassen $|C|$ Binärvariablen. Für die Bounding-Boxen entstehen $3|C||D|$ kontinuierliche Variablen.
+
+Auch die Anzahl der Nebenbedingungen hängt von $|I|$, $|C|$, $|M|$ und den Paarrelationen ab. Must-Link und Cannot-Link erzeugen jeweils Bedingungen pro Paar und Cluster. Die Bounding-Box-Kopplung erzeugt Bedingungen pro Wirkfläche, Cluster und Dimension. Die Positionsvarianten erhöhen die Anzahl der $y$-Variablen und die Koeffizientenanzahl in den Zuweisungs- und Bounding-Box-Nebenbedingungen.
+
+Zur Einordnung wird im Folgenden eine exemplarische Berechnung der Modellgröße mit $|I|=1000$
+Wirkflächen, $|M|=3$ Materialien, $|P_i|=5$ Positionsvarianten je
+Wirkfläche und $\mu=2$ betrachtet. Daraus ergibt sich eine
+Worst-Case-Clusterobergrenze von $|C|=500$. Die Gesamtzahl der Variablen
+ergibt sich aus
+\begin{equation}
+N_{\mathrm{var}}
+=
+\underbrace{\sum_{i\in I}|C|\,|P_i|}_{y_{i,c,p}}
++
+\underbrace{|I|\,|C|}_{x_{i,c}}
++
+\underbrace{|C|\,|M|}_{h_{c,m}}
++
+\underbrace{|C|}_{a_c}
++
+\underbrace{|M|}_{z_m}
++
+\underbrace{3|C|\,|D|}_{L_{c,d},\,U_{c,d},\,R_{c,d}}.
+\end{equation}
+Für die genannte Beispielinstanz ergibt sich damit
+\begin{equation}
+N_{\mathrm{var}}
+=
+1000\cdot 500\cdot 5
++
+1000\cdot 500
++
+500\cdot 3
++
+500
++
+3
++
+3\cdot 500\cdot 3
+=
+3\,006\,503.
+\end{equation}
+Davon sind:
+\begin{equation}
+N_{\mathrm{bin}}
+=
+\underbrace{\sum_{i\in I}|C|\,|P_i|}_{y_{i,c,p}}
++
+\underbrace{|C|\,|M|}_{h_{c,m}}
++
+\underbrace{|C|}_{a_c}
++
+\underbrace{|M|}_{z_m}
+=
+2\,502\,003
+\end{equation}
+binäre Variablen.\newline
+Sobald der Solver den Optimierungslauf für eine solche Instanz erfolgreich abgeschlossen hat, müssen die rein mathematischen Ergebniswerte wieder in einen realen Kontext übersetzt werden. Dieser Übergang erfolgt im Postprocessing, indem die optimalen Werte der Entscheidungsvariablen ausgelesen und als konkrete WFG-Struktur interpretiert werden: Gilt $y_{i,c,p} = 1$, dann liegt Wirkfläche $i$ in Cluster $c$ und nutzt Positionsvariante $p$. Gilt $h_{c,m} = 1$, dann besitzt Cluster $c$ das Material $m$. Gilt $a_c = 1$, dann ist Cluster $c$ aktiv. Die Variablen $R_{c,d}$ liefern schließlich die geometrische Bewertung der resultierenden Cluster.
+
+
+Das Ergebnis eines einzelnen Optimierungslaufs ist damit eine materialkompatible Partition der
+Wirkflächen mit expliziter Positionswahl, bei der jeder aktive Cluster einem
+WFG-Kandidaten entspricht. Das Modell stellt sicher, dass alle Wirkflächen genau einmal
+verarbeitet werden, dass Materialkonflikte ausgeschlossen sind und dass technische
+Paarbeziehungen eingehalten werden. Die Bounding-Box-Terme liefern eine lineare Bewertung der
+räumlichen Kompaktheit und verbinden die Strukturentscheidung mit den Positionsfreiheitsgraden.
+
+Für einen gegebenen Parametersatz liefert der Solver dabei genau eine Lösung, nämlich eine
+bezüglich der Zielfunktion beste gefundene
+Partition. Diese Lösung ist jedoch nicht notwendigerweise eindeutig: Es können mehrere Partitionen
+mit identischem Zielfunktionswert existieren (alternative Optima), von denen der Solver eine
+zurückgibt. Die in Abschnitt~\ref{sec:cuts_symmetrie} eingeführte Symmetriebrechung beseitigt dabei lediglich
+label-äquivalente Mehrfachdarstellungen derselben Partition, nicht jedoch strukturell
+verschiedene Lösungen gleichen Zielwertes. Darüber hinaus bilden die Wirkflächendaten zusammen
+mit der vereinfachten Zielfunktion die konstruktive Aufgabe nur unvollständig ab. Das Verfahren ist daher nicht darauf ausgelegt, eine einzelne Lösung zu bestimmen, sondern durch Variation der Gewichte und Parameter eine Menge
+plausibler WFGs zu erzeugen. Dies wird im Fallbeispiel
+(Kapitel~\ref{chap:fallbeispiel}) gezielt genutzt, indem über eine Parameterstudie mehrere
+zulässige Varianten erzeugt und einander gegenübergestellt werden.
+
+
+\clearpage

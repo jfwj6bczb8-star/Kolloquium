@@ -1,0 +1,89 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1280" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="60" y="58" font-size="29" font-weight="700" fill="#111111">Deklarativer Ansatz statt Suchheuristik</text>
+  <rect x="60" y="74" width="1160" height="3" fill="#00549f"/>
+
+  <!-- LEFT: Heuristisch (Kontrast, gedimmt) -->
+  <g>
+    <rect x="60" y="98" width="300" height="392" rx="10" fill="#f4f6f8" stroke="#c3ccd4"/>
+    <text x="80" y="130" font-size="18" font-weight="700" fill="#8a97a3">Heuristisch</text>
+    <text x="80" y="162" font-size="14" fill="#555">Der Algorithmus beschreibt die</text>
+    <text x="80" y="182" font-size="14" fill="#555">Suchschritte: bewerten, auswählen,</text>
+    <text x="80" y="202" font-size="14" fill="#555">aktualisieren.</text>
+    <text x="80" y="238" font-size="14" fill="#555">Gut erklärbar – aber Kopplungen</text>
+    <text x="80" y="258" font-size="14" fill="#555">müssen gezielt im Ablauf</text>
+    <text x="80" y="278" font-size="14" fill="#555">behandelt werden.</text>
+    <text x="80" y="470" font-size="13" font-style="italic" fill="#8a97a3">Ablauf im Fokus</text>
+  </g>
+
+  <!-- RIGHT: Deklarativ -->
+  <g>
+    <rect x="378" y="98" width="842" height="392" rx="10" fill="#f7fbff" stroke="#9cc2e6"/>
+    <text x="398" y="130" font-size="18" font-weight="700" fill="#00549f">Deklarativ</text>
+    <text x="398" y="156" font-size="14" fill="#333">Ich beschreibe, <tspan font-weight="700">was</tspan> eine gültige &amp; gute Lösung ist – der Solver entscheidet, <tspan font-weight="700">wie</tspan>.</text>
+
+    <!-- Entscheidungen -->
+    <text x="398" y="190" font-size="14" font-weight="700" fill="#111">Entscheidungen</text>
+    <g font-size="13" fill="#00549f">
+      <rect x="530" y="176" width="92" height="24" rx="12" fill="#eef5fc" stroke="#c9ddf1"/><text x="576" y="192" text-anchor="middle">Cluster</text>
+      <rect x="632" y="176" width="96" height="24" rx="12" fill="#eef5fc" stroke="#c9ddf1"/><text x="680" y="192" text-anchor="middle">Material</text>
+      <rect x="738" y="176" width="96" height="24" rx="12" fill="#eef5fc" stroke="#c9ddf1"/><text x="786" y="192" text-anchor="middle">Position</text>
+    </g>
+
+    <!-- Harte Regeln = Restriktions-Raster (integriert) -->
+    <text x="398" y="228" font-size="14" font-weight="700" fill="#111">Harte Regeln</text>
+    <g>
+      <!-- Karte 1: ML/CL -->
+      <rect x="398" y="238" width="196" height="96" rx="9" fill="#ffffff" stroke="#9cc2e6"/>
+      <circle cx="426" cy="266" r="16" fill="#00549f"/><text x="426" y="271" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">ML/CL</text>
+      <text x="452" y="264" font-size="14.5" font-weight="700" fill="#111">Must-/Cannot-Link</text>
+      <text x="416" y="300" font-size="12.5" fill="#555">Paare gemeinsam</text>
+      <text x="416" y="318" font-size="12.5" fill="#555">bzw. getrennt</text>
+      <!-- Karte 2: mu -->
+      <rect x="606" y="238" width="196" height="96" rx="9" fill="#ffffff" stroke="#9cc2e6"/>
+      <circle cx="634" cy="266" r="16" fill="#00549f"/><text x="634" y="271" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">μ</text>
+      <text x="660" y="264" font-size="14.5" font-weight="700" fill="#111">Mindestgröße</text>
+      <text x="624" y="300" font-size="12.5" fill="#555">≥ 2 Wirkflächen</text>
+      <text x="624" y="318" font-size="12.5" fill="#555">je WFG</text>
+      <!-- Karte 3: M -->
+      <rect x="814" y="238" width="196" height="96" rx="9" fill="#ffffff" stroke="#9cc2e6"/>
+      <circle cx="842" cy="266" r="16" fill="#00549f"/><text x="842" y="271" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">M</text>
+      <text x="868" y="264" font-size="14.5" font-weight="700" fill="#111">Material</text>
+      <text x="832" y="300" font-size="12.5" fill="#555">gemeinsames</text>
+      <text x="832" y="318" font-size="12.5" fill="#555">Material je WFG</text>
+      <!-- Karte 4: BB -->
+      <rect x="1022" y="238" width="176" height="96" rx="9" fill="#ffffff" stroke="#9cc2e6"/>
+      <circle cx="1050" cy="266" r="16" fill="#00549f"/><text x="1050" y="271" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">BB</text>
+      <text x="1076" y="264" font-size="14.5" font-weight="700" fill="#111">Bauraum</text>
+      <text x="1040" y="300" font-size="12.5" fill="#555">WFG passt in</text>
+      <text x="1040" y="318" font-size="12.5" fill="#555">Bounding-Box</text>
+    </g>
+
+    <!-- Zielfunktion -->
+    <text x="398" y="368" font-size="14" font-weight="700" fill="#111">Zielfunktion</text>
+    <g font-size="12.5" fill="#8a5a00">
+      <rect x="510" y="354" width="150" height="24" rx="12" fill="#fdf6ea" stroke="#ead9bd"/><text x="585" y="370" text-anchor="middle">wenige Materialien</text>
+      <rect x="668" y="354" width="140" height="24" rx="12" fill="#fdf6ea" stroke="#ead9bd"/><text x="738" y="370" text-anchor="middle">wenige Cluster</text>
+      <rect x="816" y="354" width="180" height="24" rx="12" fill="#fdf6ea" stroke="#ead9bd"/><text x="906" y="370" text-anchor="middle">kompakte Bounding-Box</text>
+    </g>
+
+    <!-- Solver-Zeile -->
+    <text x="398" y="418" font-size="14" font-weight="700" fill="#111">Solver</text>
+    <text x="510" y="418" font-size="13.5" fill="#555">Gurobi sucht eine zulässige, beste Lösung im Modellraum.</text>
+
+    <!-- Brückenfrage -->
+    <rect x="398" y="440" width="800" height="36" rx="8" fill="#00549f"/>
+    <text x="418" y="464" font-size="16" font-weight="700" fill="#ffffff">Wie lassen sich diese Bedingungen mathematisch modellieren?</text>
+  </g>
+
+  <!-- Takeaway -->
+  <rect x="60" y="516" width="1160" height="2" fill="#00549f"/>
+  <text x="60" y="550" font-size="18" font-weight="700" fill="#111">Der deklarative Ansatz beschreibt den Lösungsraum – die Regeln werden im Modell erzwungen, nicht nachträglich gefiltert.</text>
+
+  <!-- Footer -->
+  <rect x="60" y="672" width="1160" height="2" fill="#d3dae1"/>
+  <text x="60" y="694" font-size="12" fill="#8a97a3">Integration: Restriktions-Übersicht in „Deklarativer Ansatz" · Mockup</text>
+  <text x="1220" y="694" font-size="12" fill="#8a97a3" text-anchor="end">Lehrstuhl für Software Engineering · RWTH Aachen</text>
+</svg>

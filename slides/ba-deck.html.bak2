@@ -1,0 +1,1285 @@
+<section class="template-slide ba-slide" data-title="Motivation - Von RFLP zu Wirkflächengruppen" data-phase="1">
+    <div class="template-content ba-story-content">
+        <figure class="ba-story-rflp-card">
+            <img src="/assets/images/ba/ohne-struktur-set.png" alt="RFLP-Kontext ohne Structure Set mit Requirements, Functions, Solutions und Product" />
+            <figcaption>
+                <strong>RFLP-Kontext</strong>
+                <span>Wirkflächen als geometrienahe Elemente der Solution-Ebene</span>
+                <small>aktueller MOTEGO-Stand: ohne Structure Set</small>
+            </figcaption>
+        </figure>
+
+        <div class="ba-story-question-card fragment fade-up" data-fragment-index="1">
+            <strong>Motivation</strong>
+            <span>Aus denselben Wirkflächen entstehen mehrere plausible Bauteilstrukturen.</span>
+            <em>Welche Gruppierung ist technisch zulässig und strukturell sinnvoll?</em>
+        </div>
+
+        <svg class="ba-story-flow fragment fade-up" data-fragment-index="2" viewBox="0 0 1180 276" role="img" aria-label="Von Wirkflächen mit Material und Position zu Wirkflächengruppen und Bauteilstruktur">
+            <defs>
+                <marker id="ba-story-flow-arrow" markerHeight="10" markerWidth="12" orient="auto" refX="11" refY="5">
+                    <path d="M0,0 L12,5 L0,10 Z"></path>
+                </marker>
+            </defs>
+
+            <text class="ba-story-flow-title" x="118" y="28">Wirkflächen</text>
+            <text class="ba-story-flow-subtitle" x="118" y="52">Form · Größe · Material · Position</text>
+            <g class="ba-story-input-shapes">
+                <circle class="ba-story-material-al" cx="62" cy="96" r="22"></circle>
+                <polygon class="ba-story-material-al" points="64,202 95,178 126,202 114,236 76,236"></polygon>
+                <polygon class="ba-story-material-abs" points="128,145 160,92 192,145"></polygon>
+                <rect class="ba-story-material-abs" x="166" y="204" width="66" height="28" rx="14"></rect>
+                <circle class="ba-story-material-pc" cx="228" cy="158" r="24"></circle>
+            </g>
+
+            <g class="ba-story-legend">
+                <rect class="ba-story-material-al" x="24" y="252" width="13" height="13" rx="2"></rect>
+                <text x="43" y="263">Alu</text>
+                <rect class="ba-story-material-abs" x="94" y="252" width="13" height="13" rx="2"></rect>
+                <text x="113" y="263">ABS</text>
+                <rect class="ba-story-material-pc" x="170" y="252" width="13" height="13" rx="2"></rect>
+                <text x="189" y="263">PC</text>
+            </g>
+
+            <path class="ba-story-flow-arrow" d="M282 138 H370"></path>
+            <polygon class="ba-story-question-chevron" points="386,84 504,84 538,138 504,192 386,192 420,138"></polygon>
+            <text class="ba-story-question-symbol" x="466" y="154">?</text>
+            <text class="ba-story-flow-subtitle" x="462" y="218">Optimierung</text>
+
+            <path class="ba-story-flow-arrow" d="M558 138 H632"></path>
+
+            <text class="ba-story-flow-title" x="790" y="28">Wirkflächengruppen</text>
+            <g class="ba-story-wfg-boxes">
+                <rect class="ba-story-wfg-row" x="652" y="56" width="180" height="58" rx="5"></rect>
+                <rect class="ba-story-wfg-row" x="652" y="128" width="180" height="58" rx="5"></rect>
+                <rect class="ba-story-wfg-row" x="652" y="200" width="180" height="46" rx="5"></rect>
+
+                <circle class="ba-story-material-al" cx="704" cy="85" r="15"></circle>
+                <polygon class="ba-story-material-al" points="743,86 764,70 785,86 777,104 751,104"></polygon>
+
+                <polygon class="ba-story-material-abs" points="683,175 704,139 725,175"></polygon>
+                <rect class="ba-story-material-abs" x="743" y="150" width="50" height="26" rx="13"></rect>
+
+                <circle class="ba-story-material-pc" cx="704" cy="223" r="17"></circle>
+            </g>
+
+            <path class="ba-story-flow-arrow" d="M854 138 H1018"></path>
+
+            <text class="ba-story-flow-title" x="1092" y="28">Bauteilstruktur</text>
+            <g class="ba-story-part">
+                <path class="ba-story-part-link ba-story-part-link-al" d="M1079 85 H1102"></path>
+                <circle class="ba-story-material-al" cx="1064" cy="85" r="13"></circle>
+                <polygon class="ba-story-material-al" points="1104,86 1121,73 1138,86 1131,101 1111,101"></polygon>
+                <text x="1104" y="121">Bauteil 1</text>
+
+                <path class="ba-story-part-link ba-story-part-link-abs" d="M1081 157 H1104"></path>
+                <polygon class="ba-story-material-abs" points="1047,175 1064,146 1081,175"></polygon>
+                <rect class="ba-story-material-abs" x="1106" y="146" width="40" height="22" rx="11"></rect>
+                <text x="1104" y="193">Bauteil 2</text>
+
+                <circle class="ba-story-material-pc" cx="1104" cy="223" r="15"></circle>
+                <text x="1104" y="260">Bauteil 3</text>
+            </g>
+        </svg>
+
+        <p class="ba-takeaway">
+            Motivation: Aus RFLP-Wirkflächen wird die Entscheidungsfrage, welche Wirkflächen gemeinsame Bauteile bilden.
+        </p>
+    </div>
+</section>
+
+<section class="template-slide ba-slide" data-title="Ausgangspunkt Scholl - Ähnlichkeitswerte" data-phase="1">
+    <div class="template-content">
+        <div class="ba-scholl-problem-layout">
+            <div class="ba-scholl-source">
+                <span>Ausgangspunkt</span>
+                <strong>Masterarbeit Scholl</strong>
+                <p>Scholl bestimmt paarweise Ähnlichkeiten zwischen Wirkflächen und nutzt diese Werte anschließend für die iterative WFG-Bildung.</p>
+                <p class="ba-scholl-source-note">Material und Position liegen dabei als <strong>feste Merkmalswerte</strong> der Wirkflächen vor.</p>
+            </div>
+            <div class="ba-scholl-sim-list">
+                <div class="ba-scholl-sim-card fragment">
+                    <strong>\(S_{\mathrm{Mat}}\) Materialähnlichkeit</strong>
+                    <span>Absolutes Kriterium: Zwei Wirkflächen sind entweder materialkompatibel oder ausgeschlossen.</span>
+                    <div class="ba-scholl-equation">
+                        \(S_{\mathrm{Mat}}(WF_i,WF_j)\in\{0,1\}\)
+                    </div>
+                    <div class="ba-scholl-value-row">
+                        <b>1</b><span>materialkompatibel</span>
+                        <b>0</b><span>nicht materialkompatibel</span>
+                    </div>
+                </div>
+                <div class="ba-scholl-sim-card fragment">
+                    <strong>\(S_{\mathrm{Pos}}\) Positionsähnlichkeit</strong>
+                    <span>Optimierungskriterium: Je kleiner der räumliche Abstand, desto höher die Ähnlichkeit.</span>
+                    <div class="ba-scholl-equation">
+                        \(S_{\mathrm{Pos}}(p_i,p_j)=1-\frac{D(p_i,p_j)}{\Delta p_{\max}-\Delta p_{\min}}\)
+                    </div>
+                    <div class="ba-scholl-value-row ba-scholl-value-row-wide">
+                        <b>\(D\)</b><span>euklidische Distanz der Schwerpunktpositionen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="ba-takeaway">
+            Scholls Ähnlichkeitswerte entstehen aus festen Merkmalswerten; diese Arbeit macht Material- und Positionsentscheidungen im Optimierungsmodell variabel.
+        </p>
+    </div>
+</section>
+
+<section>
+    <section class="template-slide ba-slide" data-title="Scholl-Methode – Matrixmodell" data-phase="1">
+        <!-- Quellen: BA Kapitel 2.1.2 (Abb. 2.3, 2.4, 2.6); vgl. Kapitel 5 -->
+        <div class="template-content">
+            <div class="ba4-mx-grid">
+                <div class="ba4-mc fragment spotlight spotlight-left" data-fragment-index="1">
+                    <h4>Absolutes Kriterium (z.&nbsp;B. Material)</h4>
+                    <p class="sub">binär: 1 = zulässig, 0 = ausgeschlossen</p>
+                    <img class="ba4-mx-img" src="/assets/images/ba/matrix-material.png" alt="Materialkompatibilitätsmatrix: binär, 1 zulässig (blau), 0 ausgeschlossen (rosa)" />
+                    <p class="ba4-rule">Mehrere absolute Matrizen werden <strong>elementweise multipliziert</strong>: \(M_{\mathrm{abs}}=\prod_{k} M_k\). Eine einzige 0 schließt das Paar aus.</p>
+                </div>
+                <div class="ba4-mc fragment spotlight spotlight-right" data-fragment-index="2">
+                    <h4>Optimierungskriterium (z.&nbsp;B. Position)</h4>
+                    <p class="sub">Ähnlichkeit zwischen 0 und 1</p>
+                    <img class="ba4-mx-img" src="/assets/images/ba/matrix-position.png" alt="Positions-Ähnlichkeitsmatrix: Werte 0–1 als Blau-Verlauf, Beispielzelle hervorgehoben" />
+                    <p class="ba4-rule">Optimierungsmatrizen werden <strong>gewichtet addiert</strong>: \(M_{\mathrm{opt}}=\sum_{k}\alpha_k M_k\). Beispiel: \(0{,}5\cdot0{,}8+0{,}3\cdot0{,}6+0{,}2\cdot1{,}0=0{,}78\).</p>
+                </div>
+            </div>
+            <div class="ba4-overview ba4-overview-with-figure fragment" data-fragment-index="3">
+                <div class="ba4-overview-text">
+                    <strong>Zusammenführung zur Gesamtmatrix:</strong>
+                    \(M_{\mathrm{ges}} = \underbrace{(M_{\mathrm{WFP}}\odot M_{\mathrm{abs}})}_{\text{hart: 0 schließt aus}} \;\odot\; \underbrace{M_{\mathrm{opt}}}_{\text{gewichtete Ähnlichkeit}}\)
+                    <div class="note">Eine 0 aus Wirkflächenpaar- oder absoluter Matrix schlägt durch – der Eintrag in \(M_{\mathrm{ges}}\) wird 0.</div>
+                </div>
+                <figure class="ba4-overview-figure">
+                    <img src="/assets/images/ba/matrixmodell-pipeline.jpg" alt="Matrixmodell nach Scholl: absolute und Optimierungskriterien werden zur Gesamtmatrix zusammengeführt" />
+                    <span class="fragment zoom-trigger" data-fragment-index="4" aria-hidden="true"></span>
+                </figure>
+            </div>
+            <p class="ba-takeaway">
+                Absolute Kriterien schließen aus, Optimierungskriterien bewerten – beide fließen in eine Gesamtmatrix zusammen.
+            </p>
+        </div>
+    </section>
+
+    <section class="template-slide ba-slide ba-backup" data-title="Backup – Scholl-Methode: iteratives Merging" data-phase="1">
+        <!-- Quellen: BA Kapitel 2.1.3, 2.1.3.2; Abbildung 06_iteratives_merging_clustering.png -->
+        <div class="template-content ba-two-panel ba-scholl-layout">
+            <div class="ba-process-stack">
+                <div class="ba-process-item fragment">1. Ähnlichkeitsanalyse zwischen Wirkflächen</div>
+                <div class="ba-process-item fragment">2. Aufbau der Gesamtmatrix \(M_{\mathrm{ges}}\)</div>
+                <div class="ba-process-item fragment">3. Höchster zulässiger Ähnlichkeitswert</div>
+                <div class="ba-process-item fragment">4. Zusammenfassung zweier Wirkflächen/WFGs</div>
+                <div class="ba-process-item fragment">5. Matrixaktualisierung und Wiederholung</div>
+            </div>
+            <figure class="ba-figure ba-scholl-image">
+                <img src="/assets/images/ba/scholl-merging.png" alt="Iteratives Matrix-Merging nach Scholl" />
+                <figcaption>BA-Abbildung: Aktualisierung der Gesamtmatrix nach Zusammenfassung zweier Wirkflächen.</figcaption>
+            </figure>
+            <div class="ba-scholl-takeover fragment">
+                <strong>Übernommen:</strong> nicht die Matrix als feste Rechenvorschrift, sondern ihr Informationsgehalt: Paarbeziehungen, Ähnlichkeit und Ausschlüsse werden in das MILP übersetzt.
+            </div>
+            <p class="ba-takeaway">
+                Scholl liefert die fachliche Grundlage; die Arbeit überführt diese Informationen in ein optimierbares Modell.
+            </p>
+        </div>
+    </section>
+</section>
+
+<section class="template-slide ba-slide" data-title="Verlauf der Präsentation" data-phase="1">
+    <div class="template-content">
+        <svg class="ba-thesis-map" viewBox="0 0 1206 404" role="img" aria-label="Verlauf der Präsentation in fünf Schritten">
+            <rect x="0" y="0" width="1206" height="404" fill="#ffffff"></rect>
+
+            <!-- 1 Motivation -->
+            <rect x="23" y="95" width="180" height="196" rx="10" fill="#ffffff" stroke="#c4ccd4" stroke-width="1.5"></rect>
+            <circle cx="55" cy="126" r="16" fill="#00549f"></circle>
+            <text x="55" y="132" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">1</text>
+            <text x="41" y="184" fill="#111111" font-size="18" font-weight="700">Motivation</text>
+            <text x="41" y="236" fill="#555555" font-size="14">MBSE-Wirkflächen</text>
+
+            <!-- 2 Stand der Technik -->
+            <rect x="268" y="95" width="180" height="196" rx="10" fill="#ffffff" stroke="#c4ccd4" stroke-width="1.5"></rect>
+            <circle cx="300" cy="126" r="16" fill="#00549f"></circle>
+            <text x="300" y="132" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">2</text>
+            <text x="286" y="172" fill="#111111" font-size="18" font-weight="700">Stand der</text>
+            <text x="286" y="194" fill="#111111" font-size="18" font-weight="700">Technik</text>
+            <text x="286" y="236" fill="#555555" font-size="14">Scholl-Methode</text>
+
+            <!-- 3 Problem abstrahieren -->
+            <rect x="513" y="95" width="180" height="196" rx="10" fill="#eef4fa" stroke="#00549f" stroke-width="3"></rect>
+            <circle cx="545" cy="126" r="16" fill="#00549f"></circle>
+            <text x="545" y="132" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">3</text>
+            <text x="531" y="172" fill="#111111" font-size="18" font-weight="700">Erweiterte</text>
+            <text x="531" y="194" fill="#111111" font-size="18" font-weight="700">Problemstellung</text>
+            <text x="531" y="222" fill="#555555" font-size="9.5">– Modellierungsentscheidungen</text>
+            <text x="531" y="242" fill="#555555" font-size="9.5">– Material- &amp; Positionsauswahl</text>
+            <text x="531" y="262" fill="#555555" font-size="9.5">– Komplexität</text>
+
+            <!-- 4 Lösungsverfahren -->
+            <rect x="758" y="95" width="180" height="196" rx="10" fill="#eef4fa" stroke="#00549f" stroke-width="3"></rect>
+            <circle cx="790" cy="126" r="16" fill="#00549f"></circle>
+            <text x="790" y="132" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">4</text>
+            <text x="776" y="184" fill="#111111" font-size="18" font-weight="700">Lösungsverfahren</text>
+            <text x="776" y="236" fill="#555555" font-size="14">MILP-Formulierung</text>
+
+            <!-- 5 Auswerten -->
+            <rect x="1003" y="95" width="180" height="196" rx="10" fill="#ffffff" stroke="#c4ccd4" stroke-width="1.5"></rect>
+            <circle cx="1035" cy="126" r="16" fill="#00549f"></circle>
+            <text x="1035" y="132" fill="#ffffff" font-size="17" font-weight="700" text-anchor="middle">5</text>
+            <text x="1021" y="184" fill="#111111" font-size="18" font-weight="700">Auswerten</text>
+            <text x="1021" y="236" fill="#555555" font-size="14">Hydraulik II · A/B</text>
+
+            <!-- Ablaufpfeile -->
+            <path d="M228 119 L236 126 L228 133" fill="none" stroke="#00549f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M473 119 L481 126 L473 133" fill="none" stroke="#00549f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M718 119 L726 126 L718 133" fill="none" stroke="#00549f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M963 119 L971 126 L963 133" fill="none" stroke="#00549f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+            <!-- Kern dieser Arbeit -->
+            <path d="M513 305 L513 311 L938 311 L938 305" fill="none" stroke="#00549f" stroke-width="2"></path>
+            <text x="725" y="332" fill="#00549f" font-size="14.5" font-weight="700" text-anchor="middle">Kern dieser Arbeit: Problem abstrahieren und als Lösungsverfahren formulieren</text>
+        </svg>
+        <p class="ba-takeaway">
+            Kernidee: variable Material- und Positionswahl direkt in die Gruppierung der Wirkflächen integrieren – formuliert als ein Optimierungsmodell.
+        </p>
+    </div>
+</section>
+
+<section class="template-slide ba-slide" data-title="Problemerklärung II - Warum Gruppierung nicht beliebig ist" data-phase="2">
+    <!-- Quellen: BA Kapitel 1.1, Kapitel 3, Kapitel 4.2.1 -->
+    <div class="template-content ba-two-panel">
+        <div class="ba-sketch-card">
+            <svg class="ba-constraint-sketch" viewBox="0 0 480 320" role="img" aria-label="Wirkflächen mit Restriktionen">
+                <rect class="ba-build-volume" x="58" y="34" width="350" height="235" rx="6"></rect>
+                <line class="ba-must" x1="145" y1="105" x2="255" y2="92"></line>
+                <line class="ba-cannot" x1="255" y1="92" x2="325" y2="210"></line>
+                <line class="ba-position-axis" x1="95" y1="246" x2="190" y2="246"></line>
+                <line class="ba-position-axis" x1="95" y1="246" x2="95" y2="174"></line>
+                <circle class="ba-wf-point" cx="145" cy="105" r="14"></circle>
+                <circle class="ba-wf-point" cx="255" cy="92" r="14"></circle>
+                <circle class="ba-wf-point" cx="325" cy="210" r="14"></circle>
+                <circle class="ba-wf-point" cx="184" cy="206" r="14"></circle>
+                <text x="214" y="72">Must-Link</text>
+                <text x="300" y="146">Cannot-Link</text>
+                <text x="58" y="294">Bauraum / Positionsgrenzen</text>
+            </svg>
+        </div>
+        <div class="ba-card-grid ba-card-grid-constraints">
+            <div class="ba-constraint-card fragment">
+                <strong>Must-Link</strong>
+                <span>Wirkflächen desselben Structure-Elements müssen gemeinsam gruppiert werden.</span>
+            </div>
+            <div class="ba-constraint-card fragment">
+                <strong>Cannot-Link</strong>
+                <span>Wirkflächenpaare dürfen nicht derselben WFG angehören.</span>
+            </div>
+            <div class="ba-constraint-card fragment">
+                <strong>Mindestgröße</strong>
+                <span>Aktive Cluster enthalten mindestens zwei Wirkflächen.</span>
+            </div>
+            <div class="ba-constraint-card fragment">
+                <strong>Material</strong>
+                <span>Eine WFG benötigt ein gemeinsames zulässiges Material.</span>
+            </div>
+            <div class="ba-constraint-card fragment">
+                <strong>Bauraum</strong>
+                <span>Die räumliche Ausdehnung muss in den Bauraum passen.</span>
+            </div>
+        </div>
+        <p class="ba-takeaway">
+            Die Gruppierung ist eine technische Entscheidungsaufgabe mit harten Nebenbedingungen.
+        </p>
+    </div>
+</section>
+
+<section class="template-slide ba-slide" data-title="Problem mit Scholl - feste Werte" data-phase="2">
+    <!-- Quellen: BA Kapitel 3 -->
+    <div class="template-content">
+        <div class="ba7-lead">
+            Scholls Ähnlichkeitsanalyse setzt je Wirkfläche <strong>genau ein festes Material und eine feste Position</strong> voraus (\(S_{\mathrm{Mat}}\), \(S_{\mathrm{Pos}}\)). In der frühen Entwicklung stehen diese Werte aber noch nicht fest – dieselbe Funktion lässt sich durch verschiedene Materialien realisieren.
+        </div>
+
+        <div class="ba7-example-switch">
+            <div class="ba7-example ba7-example-material fragment fade-out" data-fragment-index="1">
+                <p class="ba7-example-title">Beispiel: zwei Wirkflächen mit mehreren zulässigen Materialien</p>
+                <div class="ba7-wf-row">
+                    <div class="ba7-wf">
+                        <h4>Wirkfläche 1</h4>
+                        <div class="ba7-mats"><span>Stahl</span><span class="hit">Aluminium</span></div>
+                    </div>
+                    <div class="ba7-wf">
+                        <h4>Wirkfläche 2</h4>
+                        <div class="ba7-mats"><span class="hit">Aluminium</span><span>Kunststoff</span></div>
+                    </div>
+                </div>
+                <div class="ba7-intersect">
+                    Gemeinsam möglich ist nur \(M(\mathrm{WF_1})\cap M(\mathrm{WF_2})=\{\text{Aluminium}\}\)
+                </div>
+                <div class="ba7-cases">
+                    <div class="ba7-case ok"><span class="mark">&#10003;</span><span>Wahl <strong>Aluminium</strong>: WF&nbsp;1 und WF&nbsp;2 dürfen eine gemeinsame Wirkflächengruppe bilden.</span></div>
+                    <div class="ba7-case no"><span class="mark">&#10007;</span><span>Wahl <strong>Stahl</strong> (WF&nbsp;1) oder <strong>Kunststoff</strong> (WF&nbsp;2): keine gemeinsame Gruppe – je separat aber mit anderen Wirkflächen kombinierbar.</span></div>
+                </div>
+            </div>
+
+            <div class="ba7-example ba7-example-position fragment fade-in" data-fragment-index="1">
+                <p class="ba7-example-title">Beispiel: Positionsintervalle verändern die Ähnlichkeit</p>
+                <div class="ba7-position-grid">
+                    <figure class="ba7-position-case">
+                        <figcaption>Realisation A: WF&nbsp;1 nahe WF&nbsp;2</figcaption>
+                        <svg viewBox="0 0 430 210" role="img" aria-label="Koordinatensystem mit drei Wirkflächen; WF 1 liegt nahe WF 2">
+                            <g class="ba7-axis">
+                                <path d="M44 172 H392"></path>
+                                <path d="M58 184 V28"></path>
+                                <text x="394" y="176">x</text>
+                                <text x="52" y="24">y</text>
+                            </g>
+                            <g class="ba7-intervals">
+                                <rect x="95" y="103" width="80" height="46"></rect>
+                                <rect x="218" y="93" width="78" height="46"></rect>
+                                <rect x="320" y="41" width="64" height="82"></rect>
+                            </g>
+                            <path class="ba7-near ba7-blue" d="M175 121 H218"></path>
+                            <circle class="ba7-point ba7-wf1" cx="175" cy="121" r="9"></circle>
+                            <circle class="ba7-point ba7-wf2" cx="218" cy="121" r="9"></circle>
+                            <circle class="ba7-point ba7-wf3" cx="342" cy="82" r="9"></circle>
+                            <text class="ba7-label" x="148" y="103">WF 2</text>
+                            <text class="ba7-label" x="223" y="145">WF 1</text>
+                            <text class="ba7-label" x="349" y="80">WF 3</text>
+                        </svg>
+                        <p>\(S_{\mathrm{Pos}}(WF_1,WF_2)\) hoch</p>
+                    </figure>
+                    <figure class="ba7-position-case">
+                        <figcaption>Realisation B: WF&nbsp;1 nahe WF&nbsp;3</figcaption>
+                        <svg viewBox="0 0 430 210" role="img" aria-label="Koordinatensystem mit drei Wirkflächen; WF 1 liegt nahe WF 3">
+                            <g class="ba7-axis">
+                                <path d="M44 172 H392"></path>
+                                <path d="M58 184 V28"></path>
+                                <text x="394" y="176">x</text>
+                                <text x="52" y="24">y</text>
+                            </g>
+                            <g class="ba7-intervals">
+                                <rect x="95" y="103" width="80" height="46"></rect>
+                                <rect x="218" y="93" width="78" height="46"></rect>
+                                <rect x="320" y="41" width="64" height="82"></rect>
+                            </g>
+                            <path class="ba7-near ba7-purple" d="M296 110 H320"></path>
+                            <circle class="ba7-point ba7-wf1" cx="177" cy="110" r="9"></circle>
+                            <circle class="ba7-point ba7-wf2" cx="296" cy="110" r="9"></circle>
+                            <circle class="ba7-point ba7-wf3" cx="320" cy="110" r="9"></circle>
+                            <text class="ba7-label" x="146" y="101">WF 2</text>
+                            <text class="ba7-label" x="267" y="136">WF 1</text>
+                            <text class="ba7-label" x="326" y="99">WF 3</text>
+                        </svg>
+                        <p>\(S_{\mathrm{Pos}}(WF_1,WF_3)\) hoch</p>
+                    </figure>
+                </div>
+                <div class="ba7-position-note">
+                    Gleiche Positionsintervalle, andere Realisation: Die paarweise Ähnlichkeit ist keine feste Zahl mehr.
+                </div>
+            </div>
+        </div>
+
+        <p class="ba-takeaway">
+            Die Gruppierbarkeit hängt von der Material- und Positionswahl ab – eine feste Vorabwahl schließt gültige Varianten aus, bevor sie bewertet werden können.
+        </p>
+    </div>
+</section>
+
+<section class="template-slide ba-slide" data-title="Komplexität - Kombinatorische Optimierung" data-phase="2">
+    <!-- Quellen: BA Kapitel 2.2.2, Kapitel 3, Kapitel 4.2.1 -->
+    <div class="template-content ba-growth-complexity">
+        <div class="ba-growth-chain">
+            <div class="ba-growth-step">
+                <span class="ba-growth-index">1</span>
+                <strong>Clusterzuordnung</strong>
+                <small>Welche Wirkflächen bilden eine WFG?</small>
+            </div>
+            <div class="ba-growth-step">
+                <span class="ba-growth-index">2</span>
+                <strong>Materialwahl</strong>
+                <small>Welches gemeinsame Material ist zulässig?</small>
+            </div>
+            <div class="ba-growth-step">
+                <span class="ba-growth-index">3</span>
+                <strong>Positionswahl</strong>
+                <small>Welche Variante verändert Kompaktheit und Bounding-Box?</small>
+            </div>
+            <div class="ba-growth-relation">
+                Aus fester Paarbewertung wird eine zustandsabhängige Beziehung:
+                <b>S<sub>ij</sub>(θ,m) = f(Merkmale<sub>i</sub>, Merkmale<sub>j</sub>)</b>
+            </div>
+        </div>
+        <div class="ba-growth-examples">
+            <div class="ba-complexity-example-card">
+                <strong>1. Clustering</strong>
+                <span>Schon reine Clusterzuordnung wächst kombinatorisch.</span>
+                <div class="ba-complexity-mini-formula">B<sub>n</sub> = Summe aller Partitionen S(n,k)</div>
+                <b>S(20,5) = 749 206 090 500</b>
+                <small>Partitionen für nur 20 Objekte und 5 Cluster</small>
+            </div>
+            <div class="ba-complexity-example-card">
+                <strong>2. Gekoppelte Realisierung</strong>
+                <span>Jede WFG trägt zusätzlich Material- und Positionsentscheidungen.</span>
+                <div class="ba-complexity-mini-formula">Kandidaten ≈ Auswahl(n,s) · m · p<sup>s</sup></div>
+                <div class="ba-complexity-symbols">
+                    <span><b>n</b>: Wirkflächen</span>
+                    <span><b>s</b>: Gruppengröße</span>
+                    <span><b>m</b>: Materialien</span>
+                    <span><b>p<sup>s</sup></b>: Positionskombinationen</span>
+                </div>
+                <b>Auswahl(100,5) · 3 · 5<sup>5</sup> ≈ 7,06 · 10<sup>11</sup></b>
+                <small>mögliche WFG-Kandidaten der Größe 5</small>
+            </div>
+        </div>
+        <div class="ba-complexity-equation ba-growth-search-space">
+            <span>Lösungsraum</span>
+            <strong>Clusterzuordnung × Materialwahl × Positionswahl × technische Restriktionen</strong>
+        </div>
+        <p class="ba-takeaway">
+            Die Entscheidungen hängen zusammen; der Suchraum wächst von Partitionen zu realisierten WFG-Varianten.
+        </p>
+    </div>
+</section>
+
+<section class="template-slide ba-slide" data-title="Deklarativer Ansatz statt Suchheuristik" data-phase="3">
+    <!-- Quellen: BA Kapitel 4.2 -->
+    <div class="template-content">
+        <div class="ba-decl2-layout">
+            <!-- Heuristisch: Stichpunkte -->
+            <div class="ba-decl2-heur">
+                <h3>Heuristisch</h3>
+                <ul>
+                    <li>beschreibt die Suchschritte: bewerten, auswählen, aktualisieren</li>
+                    <li>gut nachvollziehbar</li>
+                    <li>Kopplungen müssen im Ablauf von Hand behandelt werden</li>
+                </ul>
+                <p class="ba-decl2-heur-foot">Fokus: der Ablauf (das <em>Wie</em>)</p>
+            </div>
+            <!-- Deklarativ -->
+            <div class="ba-decl2-panel">
+                <h3>Deklarativ</h3>
+                <p class="ba-decl2-intro">Ich beschreibe, <strong>was</strong> eine gültige &amp; gute Lösung ist – der Solver entscheidet, <strong>wie</strong>.</p>
+
+                <div class="ba-decl2-line">
+                    <span class="ba-decl2-key">Entscheidungen</span>
+                    <span class="ba-decl2-chip">Cluster</span>
+                    <span class="ba-decl2-chip">Material</span>
+                    <span class="ba-decl2-chip">Position</span>
+                </div>
+
+                <div class="ba-decl2-rules-label">Harte Regeln</div>
+                <div class="ba-decl2-rules">
+                    <div class="ba-decl2-rule fragment">
+                        <span class="ba-decl2-badge">ML/CL</span>
+                        <strong>Must-/Cannot-Link</strong>
+                        <small>Paare gemeinsam bzw. getrennt</small>
+                        <small class="ba-decl2-why">Warum: konstruktiv Zusammengehöriges muss in ein Bauteil, Trennflächen dürfen nicht gemeinsam.</small>
+                    </div>
+                    <div class="ba-decl2-rule fragment">
+                        <span class="ba-decl2-badge">\(\mu\)</span>
+                        <strong>Mindestgröße</strong>
+                        <small>≥ 2 Wirkflächen je WFG</small>
+                        <small class="ba-decl2-why">Warum: verhindert unsinnige Ein-Flächen-WFGs (bei Scholl möglich).</small>
+                    </div>
+                    <div class="ba-decl2-rule fragment">
+                        <span class="ba-decl2-badge">M</span>
+                        <strong>Material</strong>
+                        <small>gemeinsames Material je WFG</small>
+                        <small class="ba-decl2-why">Warum: ein Bauteil wird aus einem Material gefertigt.</small>
+                    </div>
+                    <div class="ba-decl2-rule fragment">
+                        <span class="ba-decl2-badge">BB</span>
+                        <strong>Bauraum</strong>
+                        <small>WFG passt in die Bounding-Box</small>
+                        <small class="ba-decl2-why">Warum: begrenzter Bauraum der additiven Fertigung (FDM/LPBF).</small>
+                    </div>
+                </div>
+
+                <div class="ba-decl2-line">
+                    <span class="ba-decl2-key">Zielfunktion</span>
+                    <span class="ba-decl2-chip ba-decl2-chip-obj">wenige/gute Materialien</span>
+                    <span class="ba-decl2-chip ba-decl2-chip-obj">wenige Cluster</span>
+                    <span class="ba-decl2-chip ba-decl2-chip-obj">kompakte Bounding-Box</span>
+                </div>
+
+                <div class="ba-decl2-line">
+                    <span class="ba-decl2-key">Solver</span>
+                    <span class="ba-decl2-solver">Gurobi sucht eine zulässige, beste Lösung im Modellraum.</span>
+                </div>
+
+                <div class="ba-decl2-question fragment">Wie lassen sich diese Bedingungen mathematisch modellieren?</div>
+            </div>
+        </div>
+        <p class="ba-takeaway">
+            Der deklarative Ansatz beschreibt den Lösungsraum – die Regeln werden im Modell erzwungen, nicht nachträglich gefiltert.
+        </p>
+    </div>
+</section>
+
+<section class="template-slide ba-slide" data-title="Was ist LP / MILP?" data-phase="3">
+    <!-- Quellen: BA Kapitel 2.2.5 -->
+    <div class="template-content">
+        <div class="ba10-grid">
+            <div>
+                <div class="ba10-def fragment">
+                    <h3>LP – Lineare Optimierung</h3>
+                    <p>Zielfunktion und alle Nebenbedingungen sind <strong>lineare</strong> Funktionen der Variablen. Gesucht ist die Lösung, die ein <strong>lineares Gleichungs- und Ungleichungssystem</strong> erfüllt und die Zielfunktion optimiert. Die Variablen sind dabei kontinuierlich.</p>
+                </div>
+                <div class="ba10-def emph fragment">
+                    <h3>MILP – gemischt-ganzzahlig</h3>
+                    <p>Ein LP, bei dem <strong>einzelne Variablen ganzzahlig</strong> sein müssen – oft binär \(x_i \in \{0,1\}\). Das macht <strong>diskrete Entscheidungen</strong> wie Zuordnung, Auswahl und Aktivierung modellierbar.</p>
+                </div>
+            </div>
+            <div class="ba10-board fragment">
+                <p class="ba10-board-title">Aufbau eines (MI)LP-Modells</p>
+                <div class="ba10-item">
+                    <div class="lbl">Variablen</div>
+                    \(x_1,\dots,x_n\) – die zu bestimmenden Entscheidungen
+                </div>
+                <div class="ba10-item">
+                    <div class="lbl">Zielfunktion (linear)</div>
+                    \(\min\ \sum_{r} w_r\, f_r(x)\)
+                </div>
+                <div class="ba10-item">
+                    <div class="lbl">Nebenbedingungen – lineares Gleichungs-/Ungleichungssystem</div>
+                    <div class="ba10-sys">
+                        <div>\(a_{11}x_1 + \dots + a_{1n}x_n = b_1\)</div>
+                        <div>\(a_{21}x_1 + \dots + a_{2n}x_n \le b_2\)</div>
+                        <div>\(\qquad\vdots\)</div>
+                    </div>
+                </div>
+                <div class="ba10-item">
+                    <div class="lbl">Solver</div>
+                    Gurobi löst das Modell (Branch-and-Bound)
+                </div>
+            </div>
+        </div>
+        <p class="ba-takeaway">
+            Ein (MI)LP beschreibt die fachlichen Regeln als lineares Gleichungs-/Ungleichungssystem mit Zielfunktion – das Lösen übernimmt der Solver.
+        </p>
+    </div>
+</section>
+
+<section>
+    <section class="template-slide ba-slide" data-title="Beispiel LP / MILP" data-phase="3">
+        <!-- Quellen: BA Kapitel 5.5 -->
+        <div class="template-content ba-rule-to-formula">
+            <div class="ba-rule-card fragment">
+                <strong>Fachliche Regel</strong>
+                <p>Cannot-Link-Paare dürfen nicht gemeinsam in einem Cluster liegen.</p>
+            </div>
+            <div class="ba-arrow-large fragment">wird zu</div>
+            <div class="ba-formula-card ba-large-formula fragment">
+                \[
+                    x_{k,c}+x_{j,c}\le 1
+                    \qquad \forall (k,j)\in CL,\ c\in C
+                \]
+                <table class="ba-formula-symbols">
+                    <tbody>
+                        <tr>
+                            <th>\(x_{i,c}\in\{0,1\}\)</th>
+                            <td>1, wenn Wirkfläche \(i\) in Cluster \(c\) liegt, sonst 0.</td>
+                        </tr>
+                        <tr>
+                            <th>\(CL\)</th>
+                            <td>Menge der Cannot-Link-Paare</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ba-rule-card fragment">
+                <strong>Fachliche Regel</strong>
+                <p>Must-Link-Paare müssen gemeinsam in derselben Wirkflächengruppe liegen.</p>
+            </div>
+            <div class="ba-arrow-large fragment">wird zu</div>
+            <div class="ba-formula-card ba-large-formula fragment">
+                \[
+                    x_{k,c}=x_{j,c}
+                    \qquad \forall (k,j)\in ML,\ c\in C
+                \]
+                <table class="ba-formula-symbols">
+                    <tbody>
+                        <tr>
+                            <th>\(x_{i,c}\in\{0,1\}\)</th>
+                            <td>1, wenn Wirkfläche \(i\) in Cluster \(c\) liegt, sonst 0.</td>
+                        </tr>
+                        <tr>
+                            <th>\(ML\)</th>
+                            <td>Menge der Must-Link-Paare</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="ba-takeaway">
+                Fachliche Bedingungen werden zu linearen Restriktionen.
+            </p>
+        </div>
+    </section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - weitere Kernrestriktionen" data-phase="3">
+        <!-- Quellen: BA Kapitel 5.3 bis 5.6 -->
+        <div class="template-content">
+            <div class="ba-formula-grid">
+                <div>
+                    <h3>Eindeutige Zuordnung</h3>
+                    \[
+                        \sum_{c \in C}\sum_{p \in P_i} y_{i,c,p}=1
+                        \qquad \forall i\in I
+                    \]
+                </div>
+                <div>
+                    <h3>Must-Link</h3>
+                    \[
+                        x_{i,c}=x_{j,c}
+                        \qquad \forall (i,j)\in ML,\ c\in C
+                    \]
+                </div>
+                <div>
+                    <h3>Mindestgröße</h3>
+                    \[
+                        \sum_{i \in I}x_{i,c}\ge \mu a_c
+                        \qquad \forall c\in C
+                    \]
+                </div>
+                <div>
+                    <h3>Materialzulässigkeit</h3>
+                    \[
+                        x_{i,c}\le \sum_{m\in S_i}h_{c,m}
+                        \qquad \forall i,c
+                    \]
+                </div>
+            </div>
+            <p class="ba-takeaway">
+                Backup für Nachfragen zur formalen Abbildung der harten Regeln.
+            </p>
+        </div>
+    </section>
+</section>
+
+<section class="template-slide ba-slide" data-title="Übergang zu unserem Problem" data-phase="4">
+    <!-- Quellen: BA Kapitel 3 und Kapitel 5.2 -->
+    <div class="template-content">
+        <div class="ba11-grid">
+            <!-- Block 1: Entscheidungsvariablen -->
+            <div class="ba11-col fragment">
+                <div class="ba11-head">1 · Entscheidungsvariablen</div>
+                <div class="ba11-body">
+                    <div class="ba11-row ba11-tint-core">
+                        <span class="ba11-tag ba11-tag-core">Kern</span>
+                        <div class="ba11-var">\(y_{i,c,p}\in\{0,1\}\)</div>
+                        <div class="ba11-desc">Wirkfläche i in Cluster c mit Position p</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-neutral">
+                        <div class="ba11-var">\(x_{i,c}\in[0,1]\)</div>
+                        <div class="ba11-desc">gibt an, ob Wirkfläche i in Cluster c liegt</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-neutral">
+                        <div class="ba11-var">\(a_c\in\{0,1\}\)</div>
+                        <div class="ba11-desc">Cluster aktiv / genutzt</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-neutral">
+                        <div class="ba11-var">\(h_{c,m},\ z_m\in\{0,1\}\)</div>
+                        <div class="ba11-desc">Material je Cluster / global verwendet</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-neutral">
+                        <div class="ba11-var">\(L_{c,d},\,U_{c,d},\,R_{c,d}\ge 0\)</div>
+                        <div class="ba11-desc">Bounding-Box: Grenzen &amp; Ausdehnung</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Block 2: Zuweisung & Aktivierung -->
+            <div class="ba11-col fragment">
+                <div class="ba11-head">2 · Zuweisung &amp; Aktivierung</div>
+                <div class="ba11-body">
+                    <div class="ba11-row ba11-tint-neutral">
+                        <div class="ba11-var">\(\sum_{c,p} y_{i,c,p}=1\)</div>
+                        <div class="ba11-desc">jede Wirkfläche genau einer WFG + Position</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-neutral">
+                        <div class="ba11-var">\(x_{i,c}=\sum_{p} y_{i,c,p}\)</div>
+                        <div class="ba11-desc">Kopplung Zuordnung ↔ Positionswahl</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-neutral">
+                        <div class="ba11-var">\(\sum_{i} x_{i,c}\ge \mu\,a_c\)</div>
+                        <div class="ba11-desc">Mindestgröße einer WFG (μ = 2)</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-neutral">
+                        <div class="ba11-var">\(\sum_{i} x_{i,c}\le |I|\,a_c\)</div>
+                        <div class="ba11-desc">Zuordnung nur in aktive Cluster</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Block 3: Technische Nebenbedingungen -->
+            <div class="ba11-col fragment">
+                <div class="ba11-head">3 · Technische Nebenbedingungen</div>
+                <div class="ba11-body">
+                    <div class="ba11-row ba11-tint-mat">
+                        <span class="ba11-tag ba11-tag-mat">Material</span>
+                        <div class="ba11-var">\(\sum_{m} h_{c,m}=a_c\)</div>
+                        <div class="ba11-desc">genau ein Material je aktivem Cluster</div>
+                        <div class="ba11-var">\(x_{i,c}\le \sum_{m\in S_i} h_{c,m}\)</div>
+                        <div class="ba11-desc">nur zulässige Materialien je WFG</div>
+                        <div class="ba11-var">\(h_{c,m}\le z_m,\ \ z_m\le \sum_{c} h_{c,m}\)</div>
+                        <div class="ba11-desc">Kopplung lokal ↔ global verwendet</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-pair">
+                        <span class="ba11-tag ba11-tag-pair">Paare</span>
+                        <div class="ba11-var">\(x_{i,c}=x_{j,c}\ ,\ \ x_{i,c}+x_{j,c}\le 1\)</div>
+                        <div class="ba11-desc">Must-Link / Cannot-Link</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-geo">
+                        <span class="ba11-tag ba11-tag-geo">Geometrie / Bauraum</span>
+                        <div class="ba11-var">\(R_{c,d}\le R^{\max}_d\,a_c\)</div>
+                        <div class="ba11-desc">Bounding-Box passt in den Bauraum</div>
+                    </div>
+                    <div class="ba11-row ba11-tint-str">
+                        <span class="ba11-tag ba11-tag-str">Modellstärkung</span>
+                        <div class="ba11-desc">Symmetriebrechung &amp; gültige Cuts (Performance)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="ba11-note fragment">
+            Bewertung der zulässigen Lösungen – die <strong>Zielfunktion</strong> – folgt als eigener Schritt.
+        </div>
+        <p class="ba-takeaway">
+            Ein einziges Modell koppelt Zuordnung, Material und Position – kompakt in Variablen und harten Nebenbedingungen.
+        </p>
+    </div>
+</section>
+
+<section>
+    <section class="template-slide ba-slide" data-title="Zielfunktion – drei gewichtete Ziele" data-phase="4">
+        <!-- Quellen: BA Kapitel 5.8, 6.3 -->
+        <div class="template-content">
+            <div class="ba12-formula">
+                \(\min\; \sum_{m\in M}K_m z_m + w_C\sum_{c\in C}a_c + \beta\sum_{c\in C}\sum_{d\in D}R_{c,d}\)
+            </div>
+            <div class="ba12-terms">
+                <div class="ba12-term ba12-mat fragment">
+                    <div class="ba12-term-head">
+                        <span class="ba12-num">1 · Material</span>
+                        <span class="ba12-weight">Gewicht \(K_m\)</span>
+                    </div>
+                    <div class="ba12-goal">→ wenige / gute Materialien</div>
+                    <div class="ba12-sub">jedes Material eigen gewichtbar</div>
+                    <div class="ba12-sub">z.&nbsp;B. über Kosten &amp; Dichte</div>
+                    <div class="ba12-sub">→ günstige / dichte bevorzugt</div>
+                </div>
+                <div class="ba12-term ba12-clu fragment">
+                    <div class="ba12-term-head">
+                        <span class="ba12-num">2 · Anzahl Cluster</span>
+                        <span class="ba12-weight">Gewicht \(w_C\)</span>
+                    </div>
+                    <div class="ba12-goal">→ wenige aktive WFGs</div>
+                    <div class="ba12-sub">weniger separate Bauteile</div>
+                    <div class="ba12-sub">und Schnittstellen</div>
+                </div>
+                <div class="ba12-term ba12-comp fragment">
+                    <div class="ba12-term-head">
+                        <span class="ba12-num">3 · Kompaktheit</span>
+                        <span class="ba12-weight">Gewicht \(\beta\)</span>
+                    </div>
+                    <div class="ba12-goal">→ kompakte Bounding-Box</div>
+                    <div class="ba12-sub">fertigbar im begrenzten</div>
+                    <div class="ba12-sub">Bauraum (FDM / LPBF)</div>
+                </div>
+            </div>
+            <div class="ba12-weighting fragment">
+                <div class="ba12-weighting-title">Die Gewichte steuern den Schwerpunkt – nur die Verhältnisse zählen</div>
+                <div class="ba12-ratios">
+                    <div class="ba12-ratio ba12-r-gamma">
+                        <div class="ba12-ratio-f">\(\gamma = w_C / \beta\)</div>
+                        <div class="ba12-ratio-d">Cluster ↔ Kompaktheit · groß: wenige, größere Gruppen</div>
+                    </div>
+                    <div class="ba12-ratio ba12-r-eta">
+                        <div class="ba12-ratio-f">\(\eta = w_M / w_C\)</div>
+                        <div class="ba12-ratio-d">Material ↔ Cluster · groß: wenige/günstige Materialien</div>
+                    </div>
+                    <div class="ba12-ratio ba12-r-prio">
+                        <div class="ba12-ratio-f">\(w_C \gg w_M \gg \beta\)</div>
+                        <div class="ba12-ratio-d">Priorität: erst Cluster, dann Material, dann Kompaktheit</div>
+                    </div>
+                </div>
+            </div>
+            <p class="ba-takeaway">
+                Andere Verhältnisse γ, η → anderer Schwerpunkt → andere Lösungsvariante. Die Bewertungslogik steuert, nicht der Zufall.
+            </p>
+        </div>
+    </section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Entscheidungsvariablen" data-phase="4">
+        <!-- Quellen: BA Kapitel 5.2 -->
+        <div class="template-content">
+            <table class="ba-compact-table ba-variable-table">
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Bedeutung</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>\(z_m\)</td><td>Material \(m\) wird global verwendet.</td></tr>
+                    <tr><td>\(a_c\)</td><td>Cluster \(c\) ist aktiv.</td></tr>
+                    <tr><td>\(h_{c,m}\)</td><td>Cluster \(c\) besitzt Material \(m\).</td></tr>
+                    <tr><td>\(y_{i,c,p}\)</td><td>Wirkfläche \(i\) liegt in Cluster \(c\) und nutzt Position \(p\).</td></tr>
+                    <tr><td>\(x_{i,c}\)</td><td>Wirkfläche \(i\) liegt in Cluster \(c\), abgeleitet aus \(y\).</td></tr>
+                    <tr><td>\(L,U,R\)</td><td>Untere Grenze, obere Grenze und Ausdehnung der Bounding-Box.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Einfaches Modellierungsbeispiel" data-phase="4">
+        <div class="template-content">
+            <div class="ba-simple-model">
+                <div class="ba-simple-scenario">
+                    <h3>Beispiel: 3 Wirkflächen, 2 Materialien</h3>
+                    <div class="ba-simple-wf-row">
+                        <span>WF 1<br /><small>Alu, ABS</small></span>
+                        <span>WF 2<br /><small>Alu</small></span>
+                        <span>WF 3<br /><small>ABS</small></span>
+                    </div>
+                </div>
+                <div class="ba-simple-formulas">
+                    <div class="ba-formula-card fragment">
+                        \[
+                            x_{i,c}\in\{0,1\}
+                        \]
+                        <p>Wirkfläche \(i\) liegt in Cluster \(c\).</p>
+                    </div>
+                    <div class="ba-formula-card fragment">
+                        \[
+                            h_{c,m}\in\{0,1\}
+                        \]
+                        <p>Cluster \(c\) verwendet Material \(m\).</p>
+                    </div>
+                    <div class="ba-formula-card fragment">
+                        \[
+                            x_{i,c}\le \sum_{m\in S_i}h_{c,m}
+                        \]
+                        <p>Ein Cluster ist nur zulässig, wenn alle enthaltenen Wirkflächen ein gemeinsames Material besitzen.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="ba-takeaway">
+                Exemplarisch für Material: dieselbe Modellierungslogik wird für weitere Merkmalsentscheidungen genutzt.
+            </p>
+        </div>
+    </section>
+</section>
+
+<section>
+    <section class="template-slide ba-slide" data-title="Bounding Box als Lösung für Bauraum / Positionsintervalle" data-phase="4">
+        <!-- Quellen: BA Kapitel 4.3.2 und Kapitel 5.6; Abbildung bb_kompaktheitsvarianten_minimal_xy.png -->
+        <div class="template-content ba-bbox-layout">
+            <svg class="ba-bbox-sketch" viewBox="0 0 760 360" role="img" aria-label="Bounding-Box-Modellierung">
+                <rect class="ba-outer-box" x="64" y="42" width="610" height="270" rx="10"></rect>
+                <rect class="ba-bbox" x="160" y="98" width="305" height="150" rx="4"></rect>
+                <circle class="ba-wf-dot" cx="188" cy="126" r="12"></circle>
+                <circle class="ba-wf-dot" cx="440" cy="132" r="12"></circle>
+                <circle class="ba-wf-dot" cx="288" cy="226" r="12"></circle>
+                <path class="ba-shift-arrow fragment" d="M510 210 h72"></path>
+                <circle class="ba-wf-dot fragment" cx="592" cy="210" r="12"></circle>
+                <text x="67" y="335">Bauraumgrenze</text>
+                <text x="188" y="84">Bounding-Box je Cluster</text>
+                <text x="500" y="198">Positionsvariante</text>
+            </svg>
+            <div class="ba-bbox-text">
+                <div class="ba-formula-card">
+                    \[
+                        s_d=
+                        \max_i v^{\max}_{i,d}-
+                        \min_i v^{\min}_{i,d}
+                    \]
+                </div>
+                <div class="ba-formula-card">
+                    \[
+                        \mathrm{Raumkosten}=s_x+s_y+s_z
+                    \]
+                </div>
+            </div>
+            <p class="ba-takeaway">
+                Die Bounding-Box ist der Kompromiss zwischen geometrischer Aussagekraft und linearer Lösbarkeit.
+            </p>
+        </div>
+    </section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Positionswahl im Fallbeispiel" data-phase="4">
+        <!-- Quellen: BA Kapitel 6.5.2; Abbildung position_original.png / position_optimiert.png -->
+        <div class="template-content">
+            <div class="ba-image-pair">
+                <figure>
+                    <img src="/assets/images/ba/position-original.png" alt="Ausgangspositionen Cluster 2" />
+                    <figcaption>Ausgangspositionen: Bounding-Box-Summe 598,8 mm.</figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/images/ba/position-optimiert.png" alt="Optimierte Positionen Cluster 2" />
+                    <figcaption>Gewählte Positionen: Bounding-Box-Summe 378,8 mm.</figcaption>
+                </figure>
+            </div>
+            <p class="ba-takeaway">
+                Die Positionswahl reduziert im betrachteten Cluster die Bounding-Box-Summe um rund 37 %.
+            </p>
+        </div>
+    </section>
+</section>
+
+<section class="template-slide ba-slide" data-title="Überblick Lösungspipeline und Variantenbildung" data-phase="5">
+    <!-- Quellen: BA Kapitel 4.3, Kapitel 6.3; Abbildung optimierungspipeline.png -->
+    <div class="template-content">
+        <div class="ba-pipeline">
+            <div class="fragment">Input</div>
+            <div class="fragment">Preprocessing</div>
+            <div class="fragment">MILP-Modellbau</div>
+            <div class="fragment">Gurobi</div>
+            <div class="fragment">Postprocessing</div>
+            <div class="fragment">Visualisierung</div>
+        </div>
+        <figure class="ba-figure ba-pipeline-image">
+            <img src="/assets/images/ba/optimierungspipeline.png" alt="Optimierungspipeline aus der Bachelorarbeit" />
+            <figcaption>BA-Abbildung 4.1: implementierte Optimierungspipeline.</figcaption>
+        </figure>
+        <div class="ba-algorithm-note fragment">
+            <strong>Materialauswahl im Algorithmus:</strong>
+            zulässige Materiallisten je Wirkfläche werden zu Clustermaterialien verdichtet; Dichte-/Preiswerte gehen über Materialkosten \(K_m\) in die Bewertung ein.
+        </div>
+        <p class="ba-takeaway">
+            Aus Eingabedaten wird eine berechnete, visualisierbare WFG-Variante.
+        </p>
+    </div>
+</section>
+
+<section class="template-slide ba-slide" data-title="Fallbeispiel - Dezentrale Hydraulik II" data-phase="5">
+    <!-- Quellen: BA Kapitel 6, BA_Code/Input/data.json; Abbildung baugruppe-uebersicht.png -->
+    <div class="template-content ba-case-study-layout">
+        <figure class="ba-case-image">
+            <img src="/assets/images/ba/baugruppe-uebersicht.png" alt="Baugruppe Dezentrale Hydraulik II" />
+            <figcaption>Ausgangsmodell des Fallbeispiels: Dezentrale Hydraulik II.</figcaption>
+        </figure>
+        <div class="ba-case-facts">
+            <div class="fragment">
+                <strong>94</strong>
+                <span>Wirkflächen</span>
+            </div>
+            <div class="fragment">
+                <strong>22</strong>
+                <span>Materialoptionen</span>
+            </div>
+            <div class="fragment">
+                <strong>229</strong>
+                <span>Paarbeziehungen</span>
+            </div>
+        </div>
+        <div class="ba-case-note fragment">
+            <strong>Warum dieses Beispiel?</strong>
+            <span>Es verbindet reale Wirkflächen, Materialeinschränkungen und Positionsvarianten in einem gemeinsamen Optimierungsfall.</span>
+        </div>
+        <div class="ba-case-material-mini fragment">
+            <strong>Materiallisten</strong>
+            <span>WF_19: PP, PA, ABS, PC</span>
+            <span>WF_1: Alu, Stahl, Titan</span>
+        </div>
+        <p class="ba-takeaway">
+            Das Fallbeispiel macht die Modellentscheidung an realen Eingabedaten prüfbar.
+        </p>
+    </div>
+</section>
+
+<section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Materialliste / Materialrestriktionen" data-phase="5">
+        <!-- Quellen: BA Kapitel 5.4, 6.3.4 und 6.5.1 -->
+        <div class="template-content ba-material-layout">
+            <table class="ba-material-matrix">
+                <thead>
+                    <tr>
+                        <th>Wirkfläche</th>
+                        <th>Mögliche Materialien</th>
+                        <th>Typische Interpretation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="fragment"><td>WF_19</td><td>PP, PA, ABS, PC</td><td>Kunststoffauswahl</td></tr>
+                    <tr class="fragment"><td>WF_43</td><td>PP, PA, ABS, PC, PETG</td><td>erweiterte Kunststoffliste</td></tr>
+                    <tr class="fragment"><td>WF_1</td><td>Aluminium, Stahl, Titan</td><td>metallische Optionen</td></tr>
+                </tbody>
+            </table>
+            <div class="ba-material-rule fragment">
+                \[
+                    x_{i,c}\le \sum_{m\in S_i}h_{c,m}
+                \]
+                <p>Eine Wirkfläche darf nur in einem Cluster liegen, dessen Material für diese Wirkfläche zulässig ist.</p>
+                <div class="ba-listener-note">
+                    Listenerzeugung: Masterarbeit Kartik.
+                </div>
+            </div>
+            <p class="ba-takeaway">
+                Die Materialliste ist eine Eingabe je Wirkfläche; im Modell wird daraus ein gemeinsames Clustermaterial gewählt.
+            </p>
+        </div>
+    </section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Materialmodellierung" data-phase="5">
+        <!-- Quellen: BA Kapitel 6.5.1 -->
+        <div class="template-content">
+            <div class="ba-backup-columns">
+                <div class="ba-info-box">
+                    <h3>Beobachtung im Fallbeispiel</h3>
+                    <p>In nahezu allen ausgewerteten Läufen wählte das Verfahren genau zwei Materialien: ABS und ENAW1200.</p>
+                </div>
+                <div class="ba-info-box">
+                    <h3>Einordnung</h3>
+                    <p>Die Materialbewertung bleibt rudimentär, weil ein Material unabhängig von Menge oder Bauteilvolumen bewertet wird.</p>
+                </div>
+            </div>
+            <p class="ba-takeaway">
+                Materialvielfalt wird global bewertet; eine mengenabhängige Materialbewertung bleibt Ausblick.
+            </p>
+        </div>
+    </section>
+</section>
+
+<section class="template-slide ba-slide" data-title="GUI / Workflow" data-phase="5">
+    <!-- Quellen: BA_Code README, GUI-Code testing_ui.py, BA Kapitel 4.3 und 4.5 -->
+    <div class="template-content">
+        <div class="ba-gui-slide">
+            <figure class="ba-gui-shot">
+                <img src="/assets/images/ba/gui-screenshot.png" alt="Screenshot der ME Solver GUI" />
+            </figure>
+            <div class="ba-gui-callouts">
+                <div class="fragment">
+                    <strong>1</strong>
+                    <span>Parameter setzen</span>
+                </div>
+                <div class="fragment">
+                    <strong>2</strong>
+                    <span>Solve starten</span>
+                </div>
+                <div class="fragment">
+                    <strong>3</strong>
+                    <span>Gurobi ausführen</span>
+                </div>
+                <div class="fragment">
+                    <strong>4</strong>
+                    <span>Visualisierung öffnen</span>
+                </div>
+                <div class="fragment">
+                    <strong>5</strong>
+                    <span>Ergebnis auswerten</span>
+                </div>
+            </div>
+        </div>
+        <p class="ba-takeaway">
+            Aus dem MILP wird ein bedienbarer Workflow: Parameter setzen, Solver starten, Ergebnis visualisieren.
+        </p>
+    </div>
+</section>
+
+<section>
+    <section class="template-slide ba-slide" data-title="Materialauswahlliste und Varianten A/B" data-phase="6">
+        <!-- Quellen: BA Kapitel 6.4; Abbildungen Variante A und B -->
+        <div class="template-content">
+            <div class="ba-variant-layout">
+                <figure>
+                    <img src="/assets/images/ba/variante-a-uebersicht.png" alt="Lösungsvariante A" />
+                    <figcaption>Variante A: Kurz-Liste, 7 aktive Cluster.</figcaption>
+                </figure>
+                <figure class="fragment">
+                    <img src="/assets/images/ba/variante-b-detail.png" alt="Detailansicht Variante B" />
+                    <figcaption>Variante B: Maximal-Liste, 6 aktive Cluster.</figcaption>
+                </figure>
+            </div>
+            <table class="ba-variant-table fragment">
+                <thead>
+                    <tr>
+                        <th>Kriterium</th>
+                        <th>Variante A</th>
+                        <th>Variante B</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Materialliste</td>
+                        <td>eingeschränkt</td>
+                        <td>erweitert</td>
+                    </tr>
+                    <tr>
+                        <td>aktive Cluster</td>
+                        <td>7</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <td>Bounding-Box-Summe</td>
+                        <td>2473,73 mm</td>
+                        <td>2270,92 mm</td>
+                    </tr>
+                    <tr>
+                        <td>Interpretation</td>
+                        <td>referenznahere Struktur</td>
+                        <td>zusätzliche Zusammenführung möglich</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="ba-takeaway">
+                Erweiterte Materialoptionen verändern nicht nur das Material, sondern auch die mögliche Bauteilstruktur.
+            </p>
+        </div>
+    </section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Variante A und B im Detail" data-phase="6">
+        <!-- Quellen: BA Kapitel 6.4.1 und 6.4.2 -->
+        <div class="template-content">
+            <div class="ba-image-pair ba-detail-pair">
+                <figure>
+                    <img src="/assets/images/ba/variante-a-detail.png" alt="Detailansicht Variante A" />
+                    <figcaption>Variante A: referenznahe Gruppierung mit Funktionsintegration.</figcaption>
+                </figure>
+                <figure>
+                    <img src="/assets/images/ba/variante-b-detail.png" alt="Detailansicht Variante B" />
+                    <figcaption>Variante B: Zusammenfassung von Cluster 3 und 0 durch erweiterte Materialoptionen.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+</section>
+
+<section>
+    <section class="template-slide ba-slide" data-title="Ergebnisüberleitung - Was wurde erreicht?" data-phase="6">
+        <!-- Quellen: BA Kapitel 7.1, Kapitel 6.6 -->
+        <div class="template-content">
+            <div class="ba-result-chain">
+                <div class="fragment">
+                    <strong>Scholl</strong>
+                    <span>feste Material- und Positionswerte</span>
+                </div>
+                <div class="fragment">
+                    <strong>Erweiterung</strong>
+                    <span>variable Material- und Positionsoptionen</span>
+                </div>
+                <div class="fragment">
+                    <strong>Varianten</strong>
+                    <span>plausible WFG-Lösungen am realen Fallbeispiel</span>
+                </div>
+            </div>
+            <div class="ba-achievement-grid">
+                <div class="fragment">gekoppelte Entscheidungen</div>
+                <div class="fragment">harte Nebenbedingungen</div>
+                <div class="fragment">plausible Varianten</div>
+            </div>
+            <p class="ba-takeaway">
+                Das Verfahren macht aus festen Annahmen systematisch berechenbare Varianten.
+            </p>
+        </div>
+    </section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Vergleich mit Scholl" data-phase="6">
+        <!-- Quellen: BA Kapitel 6.6 -->
+        <div class="template-content ba-scholl-backup">
+            <figure>
+                <img src="/assets/images/ba/scholl-clustering.png" alt="Clusterergebnis nach Scholl" />
+                <figcaption>Scholl-Ergebnis: eine große Trennfläche wird einzeln gruppiert; Mindestgröße wird nicht erfüllt.</figcaption>
+            </figure>
+            <div class="ba-info-box">
+                <p>Das entwickelte Verfahren wählt Materialien dynamisch aus und fordert mindestens zwei Wirkflächen je aktiver WFG.</p>
+            </div>
+        </div>
+    </section>
+</section>
+
+<section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Was ist Gurobi?" data-phase="6">
+        <div class="template-content">
+            <div class="ba-gurobi-backup">
+                <div class="ba-info-box">
+                    <h3>Rolle im Projekt</h3>
+                    <p>Gurobi löst das MILP: Variablen, lineare Restriktionen und Zielfunktion werden als Optimierungsmodell übergeben.</p>
+                </div>
+                <pre><code>{
+  "wfList": ["WF_1", "WF_2", "..."],
+  "possibleMaterials": ["ABS", "ENAW1200"],
+  "pairRelations": ["mustLink", "cannotLink"]
+}</code></pre>
+                <div class="ba-info-box">
+                    <h3>Ausgabe</h3>
+                    <p>Clusterzuordnung, gewählte Materialien, Positionsvarianten und Bewertungswerte.</p>
+                </div>
+            </div>
+            <p class="ba-takeaway">
+                Der Solver ist das Rechenwerkzeug; die Forschungsleistung liegt in der Modellierung des Entscheidungsproblems.
+            </p>
+        </div>
+    </section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Cameo / Austauschformat" data-phase="6">
+        <div class="template-content">
+            <div class="ba-qa-grid">
+                <div class="ba-info-box">
+                    <h3>Einordnung</h3>
+                    <p>Der Algorithmus war die Hauptsache, nicht die Programmierung einer Cameo-Oberfläche.</p>
+                </div>
+                <div class="ba-info-box">
+                    <h3>Schnittstelle</h3>
+                    <p>Austauschformate und Anforderungsverband sind dokumentiert und vorab festgelegt.</p>
+                </div>
+                <div class="ba-info-box">
+                    <h3>Abgrenzung</h3>
+                    <p>Export/Import ist Infrastruktur, nicht der Forschungsbeitrag dieser Bachelorarbeit.</p>
+                </div>
+                <div class="ba-info-box">
+                    <h3>Cameo-Einbau</h3>
+                    <p>Die Liste wird als Austauschformat dargestellt, aber nicht direkt in Cameo programmiert.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="template-slide ba-slide ba-backup" data-title="Backup - Top-30 / Solution Pool" data-phase="6">
+        <div class="template-content">
+            <div class="ba-qa-grid">
+                <div class="ba-info-box">
+                    <h3>Beobachtung</h3>
+                    <p>Top-Lösungen unterscheiden sich häufig in Positionsentscheidungen, nicht zwingend in der Clusterzuordnung.</p>
+                </div>
+                <div class="ba-info-box">
+                    <h3>Konsequenz</h3>
+                    <p>Ein Solution Pool allein erzeugt nicht automatisch fachlich unterschiedliche Bauteilstrukturvarianten.</p>
+                </div>
+                <div class="ba-info-box">
+                    <h3>Stärkere Variantenbildung</h3>
+                    <p>Gewichte variieren, Zusatzrestriktionen setzen oder bereits gefundene Strukturmuster ausschließen.</p>
+                </div>
+                <div class="ba-info-box">
+                    <h3>Kernantwort</h3>
+                    <p>Varianten sollten gezielt über Bewertung und Restriktionen erzeugt werden, nicht nur über die nächsten besten Solverlösungen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+
+<section class="template-slide ba-slide" data-title="Ausblick" data-phase="6">
+    <!-- Quellen: BA Kapitel 7.2 -->
+    <div class="template-content">
+        <div class="ba-outlook-grid">
+            <div class="ba-outlook-card fragment">
+                <strong>Materialbewertung</strong>
+                <span>Kopplung von Clustergröße, Bauteilvolumen und Materialkosten.</span>
+            </div>
+            <div class="ba-outlook-card fragment">
+                <strong>Trennflächen</strong>
+                <span>Automatische Berücksichtigung unzulässiger Gruppierungen.</span>
+            </div>
+            <div class="ba-outlook-card fragment">
+                <strong>Validierung</strong>
+                <span>Weitere reale Datensätze aus verschiedenen Maschinenbaubereichen.</span>
+            </div>
+            <div class="ba-outlook-card fragment">
+                <strong>Bewertungskriterien</strong>
+                <span>Direkte und indirekte Symmetrien über Pattern-Matching einbeziehen.</span>
+            </div>
+            <div class="ba-outlook-card fragment">
+                <strong>Entwicklungsprozess</strong>
+                <span>Einsatz während eines laufenden Produktentwicklungsprozesses.</span>
+            </div>
+            <div class="ba-outlook-card fragment">
+                <strong>WFG-Ausgestaltung</strong>
+                <span>Konkrete geometrische Ausgestaltung der Wirkflächengruppen als laufende Masterarbeit Friedrich Brunthe.</span>
+            </div>
+        </div>
+        <p class="ba-takeaway">
+            Das MILP bietet eine erweiterbare Grundlage für weitere Variantenbildung und Bauteilstrukturierung.
+        </p>
+    </div>
+</section>

@@ -1,0 +1,107 @@
+\chapter{Forschungsfragen und Abgrenzung}
+% chktex-file 24
+\label{chap:problemdefinition}%
+Dieses Kapitel stellt die Zielsetzung der Arbeit, die daraus abgeleiteten Forschungsfragen sowie die Abgrenzung zur Vorarbeit von Sebastian Scholl dar. Die Masterarbeit von Scholl bildet die methodische Ausgangsgrundlage dieser Arbeit und wurde in Kapitel 2 eingeführt.
+
+Scholl nutzt dabei folgende Ähnlichkeitsfunktionen bezüglich Material:
+\begin{equation}
+S_{\mathrm{Mat}}(WF_i,WF_j)
+=
+\begin{cases}
+1, & \text{wenn beide Wirkflächen materialkompatibel sind,}\\
+0, & \text{wenn beide Wirkflächen nicht materialkompatibel sind.}
+\end{cases}
+\end{equation}
+und Position:
+\begin{equation}
+S_{\mathrm{Pos}}(p_i,p_j)
+=
+1 -
+\frac{D(p_i,p_j)-\Delta p_{\min}}
+{\Delta p_{\max}-\Delta p_{\min}}.
+\end{equation}
+Das setzt voraus, dass für jede Wirkfläche genau eine Material- und Positionsausprägung festgelegt ist. In der frühen Produktentwicklung ist dies jedoch häufig nicht der Fall. Unterschiedliche Materialien können grundsätzlich zur Erfüllung derselben Funktion geeignet sein, unterscheiden sich jedoch beispielsweise hinsichtlich Fertigbarkeit, Gewicht, Kosten oder mechanischer Eigenschaften. Ebenso können verschiedene Positionen einer Wirkfläche innerhalb konstruktiv zulässiger Grenzen zur gleichen Funktionserfüllung beitragen.
+
+Der Unterschied zur Vorarbeit besteht daher darin, dass die Eigenschaften Material und Position einer Wirkfläche nicht mehr ausschließlich durch feste Werte beschrieben werden. Stattdessen werden mehrere zulässige Materialoptionen sowie mehrere mögliche Positionen innerhalb eines vorgegebenen Toleranzbereichs berücksichtigt.
+
+
+
+
+
+ Werden Material und Position jedoch als Auswahlmöglichkeiten modelliert, hängt die Bewertung der Ähnlichkeit von der jeweils gewählten Kombination ab. Zwei Wirkflächen können beispielsweise bei einer Materialwahl kompatibel sein, bei einer anderen Materialwahl jedoch nicht gemeinsam einer WFG zugeordnet werden dürfen. Ebenso kann die räumliche Nähe zweier Wirkflächen von der gewählten Positionsvariante abhängen.
+
+Ein einfaches Beispiel verdeutlicht diesen Zusammenhang. Seien zwei Wirkflächen
+$\mathrm{WF}_1$ und $\mathrm{WF}_2$ gegeben. Für $\mathrm{WF}_1$ seien die
+Materialien Stahl und Aluminium zulässig, während für $\mathrm{WF}_2$
+Aluminium und Kunststoff zulässig sind:
+\begin{equation}
+\begin{aligned}
+M(\mathrm{WF}_1) &= \{\text{Stahl}, \text{Aluminium}\}, &
+M(\mathrm{WF}_2) &= \{\text{Aluminium}, \text{Kunststoff}\}
+\end{aligned}
+\end{equation}
+Werden beide Wirkflächen in einer gemeinsamen WFG zusammengefasst, muss ein Material gewählt werden, das für beide Wirkflächen zulässig ist. In diesem Beispiel ist dies nur Aluminium:
+\begin{equation}
+M(WF_1) \cap M(WF_2) = \{\text{Aluminium}\}
+\end{equation}
+Bei der Wahl von Aluminium sind die beiden Wirkflächen somit materialkompatibel. Wird für \(WF_1\) hingegen Stahl oder für \(WF_2\) Kunststoff gewählt, ist keine gemeinsame Materialwahl für beide Wirkflächen möglich. In diesem Fall können die beiden Wirkflächen nicht gemeinsam in derselben WFG realisiert werden. Unabhängig voneinander kann jedoch jede von ihnen gegebenenfalls mit einer weiteren Wirkfläche zu einer WFG kombiniert werden.
+Eine feste Vorabwahl von Material
+und Position würde daher mögliche Lösungsvarianten ausschließen, bevor deren
+Eignung im Gesamtsystem bewertet werden könnte.
+
+
+Das Verfahren nach Scholl ist auf diesen erweiterten Fall nicht übertragbar, da es voraussetzt, die Ähnlichkeit zwischen zwei Wirkflächen auf Grundlage fest vorliegender Material- und Positionswerte eindeutig bewerten zu können.
+
+Daraus ergibt sich die erste Forschungsfrage:
+\begin{quote}
+\textbf{F1:} Wie können variable Material- und Positionsoptionen einer Wirkfläche so modelliert werden, dass sie in einem Gruppierungsverfahren berücksichtigt werden können?
+\end{quote}
+Da Material- und Positionswahl die Gruppierung beeinflussen, können die Gruppierung und Auswahlentscheidungen nicht unabhängig voneinander betrachtet werden. 
+Aus einer festen Paarbewertung
+\begin{equation}
+S_{ij}=f(\text{Merkmale}_i,\text{Merkmale}_j)
+\end{equation}
+wird eine zustandsabhängige Beziehung,
+\begin{equation}
+S_{ij}(\theta,m)=f(\text{Merkmale}_i(\theta_i,m),\text{Merkmale}_j(\theta_j,m)),
+\end{equation}
+die von einer späteren Positionswahl $\theta$ und von der gemeinsamen Materialentscheidung $m$ abhängt.
+
+Die gesuchte Lösung ist also nicht nur eine Menge von Clustern, sondern ein Tupel aus Struktur- und Realisierungsentscheidungen:
+\begin{equation}
+  \mathcal{L}=\left(\mathcal{P}, {(m_\ell)}_{\ell=1}^{k}, {(p_i)}_{i=1}^{n}\right).
+\end{equation}
+
+Dabei bezeichnet \(\mathcal{P}\) die Partition der Wirkflächen in \(k\)
+WFG. Der Term \(m_\ell\) beschreibt die Materialentscheidung für die
+WFG \(\ell\), während \(p_i\) die gewählte Positionsvariante der
+Wirkfläche \(i\) angibt.
+Daraus folgt die zweite Forschungsfrage:
+
+\begin{quote}
+\textbf{F2:} Wie lässt sich die gemeinsame Zuordnung von Wirkflächen zu Wirkflächengruppen sowie die Auswahl von Material und Position in einem einheitlichen Optimierungsmodell formulieren?
+\end{quote}
+
+
+
+Zusätzlich müssen technische Nebenbedingungen berücksichtigt werden.
+Scholls Fallbeispiel zeigt, dass ohne zusätzliche Nebenbedingungen
+Gruppierungen entstehen können, die beispielsweise die Mindestgröße von zwei
+Wirkflächen pro WFG nicht erfüllen.
+
+Dazu gehören paarweise Bedingungen wie Must-Link- und Cannot-Link-Beziehungen zwischen Wirkflächen sowie globale Bedingungen wie die Mindestgröße einer WFG, also ein Cardinality Constraint. Hinzu kommt ein Attribute Constraint, nämlich die Abmessung der gesamten Größe einer WFG.
+Solche Bedingungen sollten nicht erst nachträglich geprüft werden, sondern müssen bereits während der Lösungsfindung in das Verfahren integriert sein.
+
+Daraus ergibt sich die dritte Forschungsfrage:
+
+\begin{quote}
+\textbf{F3:} Wie können globale technische Nebenbedingungen in die Bildung von Wirkflächengruppen integriert werden?
+\end{quote}
+
+Das betrachtete Problem lässt sich damit als kombinatorisches Optimierungsproblem mit Zuordnungs- und Clusteringstruktur klassifizieren. 
+
+
+
+Ziel dieser Arbeit ist es, ein Verfahren für die Lösung dieses erweiterten Problems zu entwickeln. Das Verfahren soll Wirkflächen nicht nur zu Wirkflächengruppen aggregieren, sondern gleichzeitig zulässige Material- und Positionsentscheidungen treffen. Dabei sollen technische Randbedingungen eingehalten und hinsichtlich der definierten Optimierungskriterien möglichst gute Lösungen erzeugt werden. Da in der frühen Produktentwicklung selten eine eindeutig richtige Gruppierung existiert, soll das Verfahren nicht nur eine einzelne Lösung, sondern mehrere plausible Gruppierungsvarianten als alternative Ausgangspunkte für die spätere Bauteilgestaltung liefern. Da reale Baugruppen einen Umfang von bis zu etwa 1000 Wirkflächen erreichen können, wird darüber hinaus angestrebt, dass das Verfahren trotz der damit verbundenen kombinatorischen Komplexität auch für Instanzen dieser Größenordnung in vertretbarer Rechenzeit lösbar bleibt.
+Die vorliegende Arbeit beschränkt sich hinsichtlich der Fertigung auf den Anwendungsfall der additiven Fertigung. Betrachtet werden insbesondere
+FDM-Verfahren für Kunststoffe sowie LPBF-Verfahren für metallische Materialien.

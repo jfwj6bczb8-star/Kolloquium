@@ -1,0 +1,42 @@
+\vspace*{2cm}
+{\bf\Large Aufgabenstellung}
+
+Im Maschinenbau nimmt bei der Entwicklung mechatronischer Produkte aufgrund der Größe und Komplexität der Bauteile die Anzahl der zu verarbeitenden Parameter stetig zu.
+Für eine konsistente Produktentwicklung ist es dabei notwendig,
+Bauteilstrukturen nicht vom individuellen Erfahrungswissen einzelner Personen abhängig zu machen,
+sondern aus klar definierten, regelbasierten Methoden abzuleiten. Die modellbasierte
+Systementwicklung (MBSE) etabliert einen konsistenten, regelbasierten Ansatz zur Ableitung von
+Produktstrukturen aus funktionalen Anforderungen. Ein Schritt ist hierbei, auf Basis einer
+Anforderungsanalyse eine Prinziplösung zu erstellen, die nur notwendige Wirkflächen betrachtet.
+
+Die Masterarbeit von Sebastian Scholl liefert ein Verfahren zur Aggregation von Wirkflächen zu
+Bauteilskeletten. Dieses Verfahren nutzt einen Clustering-Algorithmus, der basierend auf
+definierten Ähnlichkeitskriterien die Wirkflächen gruppiert. Auf diesem etablierten
+algorithmischen Kern soll nun aufgebaut werden.
+Das bestehende Verfahren erzeugt aktuell Ergebnisse für festgesetzte Parameterwerte und erlaubt
+keine Untersuchung von Intervalldomänen, obwohl in der Realität die zugrunde liegenden Kriterien entsprechende
+Spielräume bieten. Ziel dieser Bachelorarbeit ist es daher, den Algorithmus so zu
+erweitern, dass Parameterbereiche berücksichtigt werden und unterschiedliche Varianten
+der Gruppierung systematisch analysierbar sind.
+Da ein einzelner Berechnungslauf derzeit bereits Rechenzeit im einstelligen Minutenbereich beansprucht, ist eine vollständige
+Erzeugung aller Variationen aufgrund der hohen Anzahl möglicher Parameterkombinationen nicht
+praktikabel. Daher wird das Verfahren von Scholl sowohl hinsichtlich
+seiner algorithmischen Effizienz optimiert als auch um eine Methodik zur intervallbasierten
+Parametervariation und Variantenbildung von Bauteilskeletten erweitert.
+
+Im Stand der Technik basiert der Algorithmus nach Scholl auf einer globalen Ähnlichkeitsmatrix, in der die relevanten Wirkflächeneigenschaften zusammengeführt werden. Das Verfahren zeigt konzeptuelle Nähe zu dichtebasierten Ansätzen wie DBSCAN, nutzt jedoch eine eigene Startlogik über den jeweils höchsten Ähnlichkeitswert und erweitert mehrere Bauteilskelette parallel. In der Symmetriebetrachtung werden bereits Optimierungen umgesetzt, indem direkte Symmetrien über abgestufte Ähnlichkeitswerte bewertet werden, während komplexere Symmetrien bislang nur konzeptionell berücksichtigt sind.
+
+Zu Beginn wird eine detaillierte Analyse der algorithmischen Komplexität des bestehenden
+Clustering-Algorithmus durchgeführt, um laufzeitkritische Komponenten zu
+identifizieren. Darauf aufbauend werden geeignete Optimierungsstrategien konzipiert, bewertet
+und implementiert, die eine signifikante Reduktion der Rechenzeit und eine Verbesserung der
+Gesamtperformance ermöglichen.
+Um eine effiziente Methodik zur Parameterexploration entwickeln zu können, muss ein Verfahren konzipiert werden, das die definierten Parameterintervalle systematisch analysiert. Dadurch wird ebenfalls ein Variantenbildungsverfahren erzeugt. Hierzu werden Ansätze untersucht wie z. B. statistische Versuchsplanung (Design of Experiments), Sensitivitätsanalysen
+oder Approximationsverfahren, um diese potenziell in einen Algorithmus zu überführen.
+
+Dann wird die optimierte und erweiterte Methodik am Fallbeispiel \glqq Dezentrale Hydraulik~II\grqq{}
+angewendet werden, um mehrere Bauteilskelettvarianten zu generieren und vergleichend zu bewerten.
+
+Abschließend werden eine Zusammenfassung und eine Handlungsempfehlung zum weiteren Vorgehen gegeben.
+
+\cleardoublepage

@@ -1,0 +1,8 @@
+{
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "files.autoSave": "afterDelay",
+    "editor.minimap.enabled": false,
+    "editor.tabSize": 4,
+    "editor.wordWrap": "on"
+}

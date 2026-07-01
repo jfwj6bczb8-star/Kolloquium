@@ -1,0 +1,25 @@
+\vspace*{2cm}
+% Abstract
+{\bf\Large Kurzfassung} \\ [1em]
+In der modellbasierten Systementwicklung (MBSE) werden Wirkflächen als erste geometrische
+Elemente der Lösungsmodellierung beschrieben. Ihre Zusammenfassung zu Wirkflächengruppen (WFGs) erfolgt
+bislang überwiegend erfahrungsbasiert. Aufbauend auf dem Verfahren von Scholl, das diese
+Gruppierung über eine Ähnlichkeitsanalyse bei fest angenommenen Wirkflächeneigenschaften
+bestimmt, erweitert diese Arbeit den Ansatz um variable Eigenschaften: Material und Position
+werden nicht mehr als fest vorgegeben, sondern als Auswahl aus mehreren Materialoptionen
+beziehungsweise aus diskretisierten Positionsintervallen behandelt. Die gekoppelte Entscheidung
+über Clusterzuordnung, Materialwahl und Positionswahl wird als gemischt-ganzzahliges lineares
+Optimierungsmodell (MILP) formuliert. Harte technische Nebenbedingungen wie Must-Link, Cannot-Link,
+Mindestclustergröße, Materialkompatibilität und Bauraumgrenzen werden direkt im Modell
+erzwungen, während Materialvielfalt, Clusteranzahl und räumliche Kompaktheit gewichtet in die
+Zielfunktion eingehen. Das Modell wird mit dem Solver Gurobi gelöst und an einem realen
+Fallbeispiel (Dezentrale Hydraulik~II) erprobt. Die Ergebnisse zeigen, dass das Verfahren
+plausible, fertigungsgerechte WFG-Varianten erzeugen kann.
+
+\vspace{10ex}
+{\bf\Large Abstract} \\ [1em]
+In model-based systems engineering (MBSE), working surfaces are described as the first geometric elements of solution modeling. Their aggregation into working surface groups (WSGs) has so far been performed largely based on engineering experience. Building on the approach proposed by Scholl, which determines such groupings through a similarity analysis assuming fixed working surface properties, this thesis extends the method by introducing variable properties: material and position are no longer treated as fixed inputs but as selections from multiple material options and discretized position intervals, respectively.
+The coupled decision of cluster assignment, material selection, and position selection is formulated as a mixed-integer linear programming (MILP) model. Hard technical constraints, such as must-link and cannot-link relations, minimum cluster size, material compatibility, and build-volume limitations, are enforced directly within the model, while material diversity, the number of clusters, and spatial compactness are incorporated into the objective function as weighted optimization criteria.
+The model is solved using the Gurobi optimizer and evaluated on a real-world case study (Dezentrale Hydraulik~II). The results demonstrate that the proposed approach is capable of generating plausible and manufacturable WSG variants.
+
+\cleardoublepage

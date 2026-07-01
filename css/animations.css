@@ -1,0 +1,96 @@
+.reveal .fade-in {
+    animation: fade-in 0.7s ease both;
+}
+
+.reveal .zoom-in {
+    animation: zoom-in 0.6s ease both;
+}
+
+.reveal .slide-up {
+    animation: slide-up 0.6s ease both;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes zoom-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Folie 5 – wandernder Spotlight: aktuelles Element groß & hell, Rest gedimmt */
+.reveal .slides section .spotlight {
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease,
+        filter 0.3s ease;
+}
+
+.reveal .slides section .spotlight.visible {
+    opacity: 0.5;
+    transform: scale(0.98);
+    filter: saturate(0.6);
+}
+
+.reveal .slides section .spotlight.current-fragment {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: none;
+}
+
+/* Skalierungsursprung, damit die Spalten sich nicht überlappen */
+.reveal .slides section .spotlight-left {
+    transform-origin: left center;
+}
+
+.reveal .slides section .spotlight-right {
+    transform-origin: right center;
+}
+
+/* Folie 5 – Übersichtsbild: Schritt 1 klein & unten rechts */
+.reveal .slides section .ba4-overview-figure img {
+    position: relative;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+    transform-origin: center center;
+    z-index: 1;
+}
+
+/* Schritt 2 (zweiter Klick): Bild groß und in der Folienmitte zentriert, über allem */
+.reveal .slides section .ba4-overview-figure:has(.zoom-trigger.visible) img {
+    background: #ffffff;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.32);
+    left: 50%;
+    position: absolute;
+    right: auto;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1.96);
+    z-index: 30;
+}

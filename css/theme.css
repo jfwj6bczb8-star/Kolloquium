@@ -1,0 +1,82 @@
+:root {
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-text: #000000;
+    --color-muted: #000000;
+    --color-primary: #00549f;
+    --color-secondary: #006165;
+    --color-accent: #0098a1;
+    --color-border: #a6a6a6;
+    --template-line-dark: #000000;
+    --template-line-light: #a6a6a6;
+    --font-body: Arial, Helvetica, sans-serif;
+    --font-mono:
+        "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono",
+        monospace;
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--color-bg);
+}
+
+.reveal {
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 18.67px;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal p,
+.reveal ul,
+.reveal ol,
+.reveal pre {
+    margin-top: 0;
+}
+
+.reveal p,
+.reveal li {
+    color: var(--color-text);
+    line-height: 1.22;
+}
+
+.reveal strong {
+    color: var(--color-text);
+}
+
+.reveal a {
+    color: #00549f;
+}
+
+.reveal code {
+    font-family: var(--font-mono);
+}
+
+.reveal pre code {
+    border-radius: 6px;
+    font-size: 16px;
+    line-height: 1.45;
+    max-height: 370px;
+    padding: 16px;
+}
+
+.reveal .progress {
+    color: var(--color-primary);
+}
+
+.reveal .controls {
+    color: var(--color-primary);
+}
