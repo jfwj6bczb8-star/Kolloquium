@@ -41,8 +41,8 @@ moveSlideToBackup(
     "Ausblick"
 );
 
-// ALLE Backup-Folien unter "Ausblick" sammeln -> im Hauptdurchlauf tauchen keine Backups auf
-collectBackupsUnder(slideContainer, "Ausblick");
+// ALLE Backup-Folien unter der Danke-Folie sammeln -> im Hauptdurchlauf tauchen keine Backups auf
+collectBackupsUnder(slideContainer, "Vielen Dank");
 
 configureSlidesForExport(slideContainer);
 applyTemplateChrome(slideContainer);
@@ -52,11 +52,19 @@ const deckSize = {
     height: 720
 };
 
+function isSpeakerNotesReceiver() {
+    return new window.URLSearchParams(window.location.search).has("receiver");
+}
+
 function alignDeckToTop() {
     const reveal = document.querySelector(".reveal");
     const deck = document.querySelector(".reveal .slides");
 
     if (!reveal || !deck) {
+        return;
+    }
+
+    if (isSpeakerNotesReceiver()) {
         return;
     }
 
@@ -66,12 +74,38 @@ function alignDeckToTop() {
         reveal.clientHeight / deckSize.height
     );
 
-    deck.style.width = `${deckSize.width}px`;
-    deck.style.height = `${deckSize.height}px`;
-    deck.style.left = `${(reveal.clientWidth - deckSize.width * scale) / 2}px`;
-    deck.style.top = "0";
-    deck.style.transform = `scale(${scale})`;
-    deck.style.transformOrigin = "0 0";
+    // Nur schreiben, wenn sich etwas geändert hat – sonst löst der
+    // MutationObserver (Selbstheilung gegen Reveals layout()) eine Endlosschleife aus.
+    const desired = {
+        width: `${deckSize.width}px`,
+        height: `${deckSize.height}px`,
+        left: `${(reveal.clientWidth - deckSize.width * scale) / 2}px`,
+        top: "0px",
+        transform: `scale(${scale})`,
+        transformOrigin: "0px 0px"
+    };
+
+    Object.entries(desired).forEach(([prop, value]) => {
+        if (deck.style[prop] !== value) {
+            deck.style[prop] = value;
+        }
+    });
+}
+
+// Reveal ruft intern layout() auf (z. B. wenn iframes/Videos fertig laden) und
+// überschreibt dabei unsere Deck-Transform -> Folie "springt" nach oben links.
+// Der Observer setzt die Ausrichtung sofort wieder zurück.
+function keepDeckAligned() {
+    const deck = document.querySelector(".reveal .slides");
+
+    if (!deck || !window.MutationObserver || isSpeakerNotesReceiver()) {
+        return;
+    }
+
+    new window.MutationObserver(scheduleDeckAlignment).observe(deck, {
+        attributes: true,
+        attributeFilter: ["style"]
+    });
 }
 
 function scheduleDeckAlignment() {
@@ -174,9 +208,13 @@ function applyAssetBase(container) {
         return;
     }
     container
-        .querySelectorAll('[src^="/assets/"], [href^="/assets/"]')
+        .querySelectorAll('[src^="/assets/"], [href^="/assets/"], [data-src^="/assets/"]')
         .forEach((el) => {
-            const attr = el.hasAttribute("src") ? "src" : "href";
+            const attr = el.hasAttribute("src")
+                ? "src"
+                : el.hasAttribute("data-src")
+                  ? "data-src"
+                  : "href";
             el.setAttribute(attr, base + el.getAttribute(attr));
         });
 }
@@ -199,7 +237,10 @@ Reveal.initialize({
     }
 });
 
-Reveal.on("ready", scheduleDeckAlignment);
+Reveal.on("ready", () => {
+    scheduleDeckAlignment();
+    keepDeckAligned();
+});
 Reveal.on("resize", scheduleDeckAlignment);
 Reveal.on("slidechanged", scheduleDeckAlignment);
 window.addEventListener("resize", scheduleDeckAlignment);

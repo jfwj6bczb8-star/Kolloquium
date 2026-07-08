@@ -1109,6 +1109,37 @@
     grid-template-columns: 0.42fr 0.58fr;
 }
 
+/* Folie 4: Matrizen rechts in den Ähnlichkeits-Kästen, Karten volle Breite */
+.ba-scholl-problem-layout {
+    display: block;
+}
+
+.ba-scholl-sim-card {
+    align-items: center;
+    display: flex;
+    gap: 20px;
+}
+
+.ba-scholl-sim-body {
+    flex: 1 1 auto;
+}
+
+.ba-scholl-sim-body > strong,
+.ba-scholl-sim-body > span {
+    display: block;
+}
+
+.reveal .slides section.template-slide.ba-slide .ba-scholl-sim-matrix {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    flex: 0 0 auto;
+    margin-left: auto;
+    max-height: 185px;
+    max-width: 38%;
+    width: auto;
+}
+
 .ba-scholl-source {
     border: 1px solid #b7c0ca;
     border-left: 6px solid #00549f;
@@ -2346,12 +2377,12 @@
 
 .ba-complexity-equation span {
     color: #006165;
-    font-size: 18px;
+    font-size: 22px;
     font-weight: 700;
 }
 
 .ba-complexity-equation strong {
-    font-size: 24px;
+    font-size: 29px;
     line-height: 1.12;
 }
 
@@ -2382,12 +2413,12 @@
 }
 
 .ba-complexity-example-card strong {
-    font-size: 21px;
-    margin-bottom: 6px;
+    font-size: 25px;
+    margin-bottom: 8px;
 }
 
 .ba-complexity-example-card span {
-    font-size: 15px;
+    font-size: 18px;
     line-height: 1.18;
 }
 
@@ -2399,14 +2430,14 @@
 }
 
 .ba-complexity-example-card b {
-    font-size: 18px;
+    font-size: 24px;
     line-height: 1.12;
 }
 
 .ba-complexity-example-card small {
-    font-size: 13px;
-    line-height: 1.15;
-    margin-top: 5px;
+    font-size: 16px;
+    line-height: 1.2;
+    margin-top: 7px;
 }
 
 .ba-combined-declarative {
@@ -2459,8 +2490,8 @@
     border: 1px solid #b7c0ca;
     box-sizing: border-box;
     display: grid;
-    gap: 10px;
-    grid-template-columns: 44px 175px 1fr;
+    gap: 12px;
+    grid-template-columns: 50px 215px 1fr;
     min-height: 72px;
     padding: 10px 14px;
 }
@@ -2470,20 +2501,20 @@
     background: #00549f;
     color: #ffffff;
     display: flex;
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
-    height: 34px;
+    height: 40px;
     justify-content: center;
-    width: 34px;
+    width: 40px;
 }
 
 .ba-growth-step strong {
-    font-size: 20px;
+    font-size: 24px;
 }
 
 .ba-growth-step small {
-    font-size: 14px;
-    line-height: 1.15;
+    font-size: 17px;
+    line-height: 1.25;
 }
 
 .ba-growth-relation {
@@ -2744,8 +2775,18 @@
 }
 
 .ba-rule-card {
+    align-items: center;
     box-sizing: border-box;
+    display: flex;
+    justify-content: center;
     min-height: 178px;
+    text-align: center;
+}
+
+.ba-rule-card p {
+    font-size: 21px;
+    line-height: 1.35;
+    margin: 0;
 }
 
 .ba-rule-card strong {
@@ -3459,13 +3500,22 @@
 .ba-gui-shot {
     border: 1px solid #b7c0ca;
     box-sizing: border-box;
+    overflow: hidden;
     padding: 8px;
 }
 
-.ba-gui-shot img {
+.ba-gui-shot img,
+.ba-gui-shot video {
     height: 390px;
     object-fit: contain;
     width: 100%;
+}
+
+/* GUI-Video: solange die GUI gezeigt wird, leicht reingezoomt (siehe ontimeupdate am <video>).
+   Ursprung unten-mittig, damit die Bedienelemente sichtbar bleiben */
+.ba-gui-shot video {
+    transform-origin: 50% 100%;
+    transition: transform 0.9s ease;
 }
 
 .ba-gui-callouts {
@@ -3522,29 +3572,66 @@
 }
 
 .ba-variant-table {
-    border-collapse: collapse;
-    font-size: 15px;
-    line-height: 1.12;
-    margin-top: 12px;
-    width: 100%;
+    border: 1px solid #9cc2e6;
+    border-collapse: separate;
+    border-radius: 10px;
+    border-spacing: 0;
+    font-size: 15.5px;
+    line-height: 1.15;
+    margin: 134px auto 0;
+    width: min(880px, 96%);
 }
 
 .ba-variant-table th,
 .ba-variant-table td {
-    border-bottom: 1px solid #c8cfd6;
-    padding: 8px 11px;
+    border-bottom: 1px solid #dde6ef;
+    padding: 6px 16px;
     text-align: left;
     vertical-align: top;
 }
 
 .ba-variant-table th {
-    background: #f2f5f7;
+    background: #eef5fc;
+    color: #00549f;
     font-weight: 700;
 }
 
+.ba-variant-table thead th:nth-child(2) {
+    color: #8a5a00;
+}
+
+.ba-variant-table thead th:nth-child(3) {
+    color: #2f6b34;
+}
+
+.ba-variant-table thead th:first-child {
+    border-top-left-radius: 9px;
+}
+
+.ba-variant-table thead th:last-child {
+    border-top-right-radius: 9px;
+}
+
+.ba-variant-table tbody tr:nth-child(even) td {
+    background: #f7fafd;
+}
+
+.ba-variant-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ba-variant-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 9px;
+}
+
+.ba-variant-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 9px;
+}
+
 .ba-variant-table td:first-child {
+    color: #333333;
     font-weight: 700;
-    width: 180px;
+    width: 200px;
 }
 
 .ba-detail-pair img {
@@ -3652,8 +3739,8 @@
 
 .ba-outlook-grid {
     display: grid;
-    gap: 16px;
-    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    grid-template-columns: repeat(2, 1fr);
     margin-top: 14px;
 }
 
@@ -3662,12 +3749,12 @@
 }
 
 .ba-outlook-card strong {
-    font-size: 18px;
+    font-size: 21px;
 }
 
 .ba-outlook-card span {
-    font-size: 14px;
-    line-height: 1.18;
+    font-size: 17px;
+    line-height: 1.25;
 }
 
 .ba-backup .ba-takeaway {
@@ -4238,7 +4325,7 @@
 
 .ba11-tag {
     display: block;
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.04em;
     margin-bottom: 1px;
@@ -4272,7 +4359,7 @@
 
 .ba11-desc {
     color: #555555;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.2;
 }
 
@@ -4290,8 +4377,8 @@
 .ba-decl2-layout {
     align-items: stretch;
     display: grid;
-    gap: 14px;
-    grid-template-columns: 320px 1fr;
+    gap: 16px;
+    grid-template-columns: 340px 1fr;
 }
 
 .ba-decl2-heur {
@@ -4300,12 +4387,12 @@
     border-radius: 10px;
     display: flex;
     flex-direction: column;
-    padding: 12px 16px;
+    padding: 12px 18px;
 }
 
 .ba-slide .ba-decl2-heur h3 {
     color: #8a97a3;
-    font-size: 20px;
+    font-size: 24px;
     margin: 0 0 8px;
 }
 
@@ -4316,9 +4403,9 @@
 
 .ba-decl2-heur li {
     color: #444444;
-    font-size: 14px;
-    line-height: 1.3;
-    margin-bottom: 8px;
+    font-size: 17px;
+    line-height: 1.35;
+    margin-bottom: 12px;
 }
 
 .ba-decl2-heur-foot {
@@ -4334,18 +4421,18 @@
     border-radius: 10px;
     display: flex;
     flex-direction: column;
-    padding: 12px 18px;
+    padding: 12px 22px;
 }
 
 .ba-slide .ba-decl2-panel h3 {
     color: #00549f;
-    font-size: 20px;
+    font-size: 24px;
     margin: 0 0 6px;
 }
 
 .ba-decl2-intro {
     color: #333333;
-    font-size: 14.5px;
+    font-size: 18px;
     margin: 0 0 9px;
 }
 
@@ -4353,25 +4440,25 @@
     align-items: center;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin: 7px 0;
 }
 
 .ba-decl2-key {
     color: #111111;
     flex: none;
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 700;
-    width: 108px;
+    width: 132px;
 }
 
 .ba-decl2-chip {
     background: #eef5fc;
     border: 1px solid #c9ddf1;
-    border-radius: 13px;
+    border-radius: 15px;
     color: #00549f;
-    font-size: 13px;
-    padding: 4px 13px;
+    font-size: 16px;
+    padding: 5px 16px;
 }
 
 .ba-decl2-chip-obj {
@@ -4382,9 +4469,9 @@
 
 .ba-decl2-rules-label {
     color: #111111;
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 700;
-    margin: 9px 0 6px;
+    margin: 8px 0 6px;
 }
 
 .ba-decl2-rules {
@@ -4397,7 +4484,7 @@
     background: #ffffff;
     border: 1px solid #9cc2e6;
     border-radius: 9px;
-    padding: 8px 11px;
+    padding: 9px 14px;
 }
 
 .ba-decl2-badge {
@@ -4405,7 +4492,7 @@
     border-radius: 12px;
     color: #ffffff;
     display: inline-block;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     margin-bottom: 4px;
     padding: 2px 9px;
@@ -4414,15 +4501,15 @@
 .ba-decl2-rule strong {
     color: #111111;
     display: block;
-    font-size: 14px;
+    font-size: 17px;
 }
 
 .ba-decl2-rule small {
     color: #555555;
     display: block;
-    font-size: 12px;
-    line-height: 1.22;
-    margin-top: 2px;
+    font-size: 14.5px;
+    line-height: 1.3;
+    margin-top: 4px;
 }
 
 .ba-decl2-solver {
@@ -4434,10 +4521,10 @@
     background: #00549f;
     border-radius: 8px;
     color: #ffffff;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 700;
-    margin-top: 9px;
-    padding: 9px 15px;
+    margin-top: 10px;
+    padding: 10px 18px;
 }
 
 /* Begründung je harter Regel */
@@ -4486,7 +4573,7 @@
     margin-bottom: 8px;
 }
 
-.ba12-num { font-size: 16px; font-weight: 700; }
+.ba12-num { font-size: 18px; font-weight: 700; }
 .ba12-mat .ba12-num { color: #8a5a00; }
 .ba12-clu .ba12-num { color: #00549f; }
 .ba12-comp .ba12-num { color: #2f6b34; }
@@ -4495,7 +4582,7 @@
     background: #ffffff;
     border: 1px solid #c9ccd0;
     border-radius: 12px;
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 700;
     padding: 2px 10px;
 }
@@ -4503,8 +4590,8 @@
 .ba12-clu .ba12-weight { border-color: #9cc2e6; color: #00549f; }
 .ba12-comp .ba12-weight { border-color: #cfe3d0; color: #2f6b34; }
 
-.ba12-goal { color: #111111; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-.ba12-sub { color: #555555; font-size: 12.5px; line-height: 1.3; }
+.ba12-goal { color: #111111; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.ba12-sub { color: #555555; font-size: 15px; line-height: 1.3; }
 
 .ba12-weighting {
     border: 1px solid #9cc2e6;
@@ -4514,7 +4601,7 @@
     padding: 10px 14px;
 }
 
-.ba12-weighting-title { color: #111111; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.ba12-weighting-title { color: #111111; font-size: 17px; font-weight: 700; margin-bottom: 8px; }
 
 .ba12-ratios {
     display: grid;
@@ -4527,9 +4614,9 @@
 .ba12-r-eta { background: #fdf6ea; border-color: #ead9bd; }
 .ba12-r-prio { background: #eef5fc; border-color: #9cc2e6; }
 
-.reveal .slides section.template-slide.ba-slide .ba12-ratio-f { color: #111111; font-size: 16px; margin-bottom: 4px; }
+.reveal .slides section.template-slide.ba-slide .ba12-ratio-f { color: #111111; font-size: 18px; margin-bottom: 4px; }
 .ba12-r-prio .ba12-ratio-f { color: #00549f; font-weight: 700; }
-.ba12-ratio-d { color: #555555; font-size: 12px; line-height: 1.25; }
+.ba12-ratio-d { color: #555555; font-size: 14.5px; line-height: 1.25; }
 
 /* ===== Folie „Übergang" – Bounding-Box: rote Umrandung (Klick 4) + Popup (Klick 5) ===== */
 /* Klick 4: BB-Zeilen rot umranden, sobald der Trigger sichtbar ist */
@@ -4605,7 +4692,7 @@
 .ba11-bb-lbl {
     color: #8a5a00;
     display: block;
-    font-size: 12px;
+    font-size: 13.5px;
     font-weight: 700;
     margin-bottom: 2px;
 }
@@ -4726,13 +4813,14 @@
 }
 
 .ba-var2-stage {
-    height: 372px;
+    height: 420px;
     position: relative;
 }
 
 .va-fig {
     inset: 0;
     margin: 0;
+    overflow: hidden;
     position: absolute;
     text-align: center;
     transition: opacity 0.35s ease;
@@ -4743,13 +4831,36 @@
     border: 1px solid #e3e9ef;
     border-radius: 8px;
     display: block;
-    height: 344px;
+    height: 392px;
     width: 100%;
+}
+
+.screenshot-export .reveal .slides section.template-slide.ba-slide .va-fig iframe {
+    display: none;
+}
+
+.screenshot-export .reveal .slides section.template-slide.ba-slide .va-fig::before {
+    background: #ffffff center / contain no-repeat;
+    border: 1px solid #e3e9ef;
+    border-radius: 8px;
+    box-sizing: border-box;
+    content: "";
+    display: block;
+    height: 392px;
+    width: 100%;
+}
+
+.screenshot-export .reveal .slides section.template-slide.ba-slide .va-a::before {
+    background-image: url("/assets/images/ba/variante-a-uebersicht.png");
+}
+
+.screenshot-export .reveal .slides section.template-slide.ba-slide .va-b::before {
+    background-image: url("/assets/images/ba/variante-b-detail.png");
 }
 
 .va-fig figcaption {
     color: #555555;
-    font-size: 12.5px;
+    font-size: 14px;
     margin-top: 5px;
 }
 
@@ -4775,7 +4886,7 @@
     z-index: auto;
 }
 .reveal .slides section.template-slide.ba-slide .ba-var2:has(.v-t2.visible) .va-fig iframe {
-    height: 196px;
+    height: 236px;
 }
 .ba-var2:has(.v-t2.visible) .ba-variant-table.va-table {
     display: table;
@@ -4785,3 +4896,832 @@
 .v-t2 {
     display: none;
 }
+
+/* Fallbeispiel: Bagger etwas kleiner */
+.reveal .slides section.template-slide.ba-slide .ba-fall-context img {
+    max-height: 230px;
+}
+
+/* Fallbeispiel: Gegenüberstellung beim Highlight groß aufziehen (Overlay) */
+.ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 10px;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    inset: 0;
+    justify-content: center;
+    padding: 10px 22px;
+    position: absolute;
+    z-index: 40;
+}
+
+.ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare-head {
+    font-size: 18px;
+    text-align: center;
+}
+
+.ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare-row {
+    gap: 26px;
+}
+
+.ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare-row figure {
+    flex: 1;
+}
+
+.reveal .slides section.template-slide.ba-slide .ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare-row img {
+    height: auto;
+    max-height: 460px;
+    width: 100%;
+}
+
+.ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare-row figcaption {
+    font-size: 14px;
+}
+
+/* Highlight-Overlay: ganze Folie nutzen, Fotos maximal groß */
+.ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare {
+    top: -130px;
+    left: -40px;
+    width: 1280px;
+    height: 720px;
+    padding: 10px 18px;
+    gap: 6px;
+}
+
+.ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare-head {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare-row {
+    align-items: center;
+    gap: 18px;
+}
+
+.reveal .slides section.template-slide.ba-slide .ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare-row img {
+    height: auto;
+    max-height: 580px;
+    width: 100%;
+}
+
+.ba-fall-layout:has(.v-comp-big.visible) .ba-fall-compare-row figcaption {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* ===== Fallbeispiel – Bühne: Bagger groß → rauszoomen → reales Bild → links + Abstraktion ===== */
+.ff-stage {
+    height: 460px;
+    position: relative;
+}
+
+.ff-stage .ff-bagger,
+.ff-stage .ff-img {
+    left: 50%;
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition:
+        transform 0.5s ease,
+        opacity 0.5s ease,
+        left 0.5s ease;
+}
+
+.reveal .slides section.template-slide.ba-slide .ff-bagger {
+    display: block;
+    height: auto;
+    max-height: 440px;
+    max-width: 90%;
+    width: auto;
+}
+
+.reveal .slides section.template-slide.ba-slide .ff-img img {
+    border: 1px solid #e3e9ef;
+    border-radius: 8px;
+    display: block;
+    height: auto;
+    max-height: 420px;
+    max-width: 100%;
+    width: auto;
+}
+
+.ff-img figcaption {
+    color: #555555;
+    font-size: 13px;
+    margin-top: 6px;
+    text-align: center;
+}
+
+/* Start: Bagger groß, WF-Bilder verborgen */
+.ff-real,
+.ff-abs {
+    opacity: 0;
+}
+
+/* Klick 1: Bagger rauszoomen */
+.ba-fall2:has(.ff-s1.visible) .ff-bagger {
+    transform: translate(-50%, -50%) scale(0.55);
+}
+
+/* Klick 2: Bagger weg, reales Bild groß mittig */
+.ba-fall2:has(.ff-s2.visible) .ff-bagger {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+}
+.ba-fall2:has(.ff-s2.visible) .ff-real {
+    opacity: 1;
+}
+
+/* Klick 3: reales Bild nach links, Abstraktion groß rechts */
+.ba-fall2:has(.ff-s3.visible) .ff-real {
+    left: 25%;
+}
+.ba-fall2:has(.ff-s3.visible) .ff-abs {
+    left: 75%;
+    opacity: 1;
+}
+.reveal .slides section.template-slide.ba-slide .ba-fall2:has(.ff-s3.visible) .ff-img img {
+    max-height: 285px;
+}
+
+.ff-s1,
+.ff-s2,
+.ff-s3 {
+    display: none;
+}
+
+/* Folie 9 – Sprechblase (Beispiel-Entscheidung) */
+.ba10-bubble {
+    background: #eef5fc;
+    border: 1px solid #9cc2e6;
+    border-radius: 10px;
+    color: #14324f;
+    font-size: 13px;
+    line-height: 1.3;
+    margin-top: 14px;
+    padding: 9px 13px;
+    position: relative;
+}
+
+.ba10-bubble::before {
+    border: 10px solid transparent;
+    border-bottom-color: #9cc2e6;
+    border-top: 0;
+    content: "";
+    left: 22px;
+    position: absolute;
+    top: -10px;
+}
+
+.ba10-bubble::after {
+    border: 9px solid transparent;
+    border-bottom-color: #eef5fc;
+    border-top: 0;
+    content: "";
+    left: 23px;
+    position: absolute;
+    top: -8px;
+}
+
+/* Fallbeispiel – Fakten (Start versteckt) */
+.ff-facts {
+    bottom: 4px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    left: 50%;
+    opacity: 0;
+    position: absolute;
+    transform: translateX(-50%);
+    transition: opacity 0.5s ease;
+    width: 92%;
+}
+.ff-facts div {
+    background: #eef5fc;
+    border: 1px solid #c9ddf1;
+    border-radius: 8px;
+    flex: 0 0 auto;
+    padding: 5px 16px;
+    text-align: center;
+}
+.ff-facts strong { color: #00549f; display: block; font-size: 20px; line-height: 1.1; }
+.ff-facts span { color: #555555; font-size: 11px; }
+
+/* Klick 4: Übersicht mit allem (Bagger + beide Bilder + Zahlen) */
+.ba-fall2:has(.ff-s4.visible) .ff-bagger {
+    left: 13%;
+    opacity: 1;
+    top: 33%;
+    transform: translate(-50%, -50%);
+}
+.reveal .slides section.template-slide.ba-slide .ba-fall2:has(.ff-s4.visible) .ff-bagger {
+    max-height: 185px;
+}
+.ba-fall2:has(.ff-s4.visible) .ff-bagger figcaption {
+    font-size: 12px;
+    margin: 4px auto 0;
+    max-width: 220px;
+}
+.ba-fall2:has(.ff-s4.visible) .ff-real {
+    left: 48%;
+    opacity: 1;
+    top: 33%;
+}
+.ba-fall2:has(.ff-s4.visible) .ff-abs {
+    left: 80%;
+    opacity: 1;
+    top: 33%;
+}
+.reveal .slides section.template-slide.ba-slide .ba-fall2:has(.ff-s4.visible) .ff-img img {
+    max-height: 200px;
+}
+.ba-fall2:has(.ff-s4.visible) .ff-facts {
+    opacity: 1;
+}
+
+/* Folie 2 – Lupe auf dem Pfeil Solution Element → Structure Element */
+.ba-story-rflp-img {
+    display: block;
+    position: relative;
+}
+.ba-story-lupe {
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+    height: 52px;
+    left: 58%;
+    position: absolute;
+    top: 76%;
+    transform: translate(-50%, -50%);
+    width: 52px;
+    z-index: 3;
+}
+
+/* Folie 12 neu: statisch, drei Zoomstufen mit Pfeilen (Feedback Generalprobe) */
+.ff2-row {
+    align-items: center;
+    display: flex;
+    gap: 14px;
+    height: 360px;
+    justify-content: center;
+}
+
+.ff2-item {
+    margin: 0;
+    text-align: center;
+}
+
+.reveal .slides section.template-slide.ba-slide .ff2-item img {
+    border: 1px solid #e3e9ef;
+    border-radius: 8px;
+    max-height: 310px;
+    max-width: 100%;
+    width: auto;
+}
+
+.ff2-arrow {
+    color: #00549f;
+    flex: 0 0 auto;
+    font-size: 46px;
+    font-weight: 700;
+}
+
+.ff2-chips {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.ff2-chip {
+    background: #eef5fc;
+    border: 1px solid #c9ddf1;
+    border-radius: 8px;
+    padding: 5px 20px;
+    text-align: center;
+}
+
+.ff2-chip strong {
+    color: #00549f;
+    display: block;
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.ff2-chip-mat strong {
+    color: #d1332e;
+}
+
+.ff2-chip span {
+    color: #555555;
+    font-size: 13px;
+}
+
+.ff2-mat-note {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.ff2-mat-note-box {
+    background: #fdf6ea;
+    border: 1px solid #e2c992;
+    border-radius: 8px;
+    color: #333333;
+    font-size: 15px;
+    padding: 7px 18px;
+    position: relative;
+}
+
+/* Sprechblasen-Spitze, zeigt auf den ?-Kasten */
+.ff2-mat-note-box::before {
+    border: 9px solid transparent;
+    border-bottom-color: #e2c992;
+    border-top: 0;
+    content: "";
+    left: 50%;
+    position: absolute;
+    top: -9px;
+    transform: translateX(-50%);
+}
+
+.ff2-mat-note-box::after {
+    border: 8px solid transparent;
+    border-bottom-color: #fdf6ea;
+    border-top: 0;
+    content: "";
+    left: 50%;
+    position: absolute;
+    top: -7.5px;
+    transform: translateX(-50%);
+}
+
+/* Folie 12: Abstraktion kommt per Klick aus dem EHA-Bild heraus */
+.ff2-t1 {
+    display: none;
+}
+
+.ff2-emerge {
+    opacity: 0;
+    transform: translateX(-62%) scale(0.45);
+    transform-origin: left center;
+    transition:
+        opacity 0.55s ease,
+        transform 0.55s ease;
+}
+
+.ff2-row:has(.ff2-t1.visible) .ff2-emerge {
+    opacity: 1;
+    transform: none;
+}
+
+/* Fallbeispiel – Bagger als Figur mit Bildunterschrift */
+.ff-bagger {
+    margin: 0;
+    text-align: center;
+}
+.reveal .slides section.template-slide.ba-slide .ff-bagger img {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    max-height: 400px;
+    max-width: 90%;
+    width: auto;
+}
+.ff-bagger figcaption {
+    color: #555555;
+    font-size: 13px;
+    margin-top: 6px;
+    text-align: center;
+}
+.reveal .slides section.template-slide.ba-slide .ba-fall2:has(.ff-s4.visible) .ff-bagger img {
+    max-height: 150px;
+}
+
+/* ff-s3: (a) und (b) gleich groß (gleiche Höhe) + Pfeil a→b nach dem Übergang */
+.reveal .slides section.template-slide.ba-slide .ba-fall2:has(.ff-s3.visible) .ff-img img {
+    height: 260px;
+    max-height: none;
+    max-width: none;
+    width: auto;
+}
+
+.ff-arrow {
+    color: #00549f;
+    font-size: 46px;
+    font-weight: 700;
+    left: 50%;
+    opacity: 0;
+    position: absolute;
+    top: 47%;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.4s ease;
+    z-index: 5;
+}
+
+.ba-fall2:has(.ff-s3.visible) .ff-arrow {
+    opacity: 1;
+    transition-delay: 0.55s;
+}
+
+/* ff-s4 (Übersicht) überschreibt: Bilder klein, kein a→b-Pfeil */
+.reveal .slides section.template-slide.ba-slide .ba-fall2:has(.ff-s4.visible) .ff-img img {
+    height: auto;
+    max-height: 200px;
+    max-width: 100%;
+    width: auto;
+}
+
+.ba-fall2:has(.ff-s4.visible) .ff-arrow {
+    opacity: 0;
+    transition-delay: 0s;
+}
+
+/* Übersicht (ff-s4): (a) und (b) exakt gleich groß (gleiche Höhe, keine Breitenbegrenzung) */
+.reveal .slides section.template-slide.ba-slide .ba-fall2:has(.ff-s4.visible) .ff-img img {
+    height: 172px;
+    max-height: none;
+    max-width: none;
+    width: auto;
+}
+
+/* Übersicht: "?" bei Materialoptionen hervorheben */
+.ff-mat strong { color: #d1332e; }
+
+/* Übersicht (ff-s4): Fakten als Spalte direkt unter den Bagger */
+.ba-fall2:has(.ff-s4.visible) .ff-facts {
+    bottom: auto;
+    flex-direction: column;
+    gap: 8px;
+    left: 16%;
+    opacity: 1;
+    top: 60%;
+    transform: translate(-50%, 0);
+    width: auto;
+}
+
+/* Klick 5: Erklär-Kasten zu den Materiallisten */
+.ff-note {
+    background: #fdf6ea;
+    border: 1px solid #ead9bd;
+    border-left: 4px solid #d1332e;
+    border-radius: 8px;
+    bottom: 10px;
+    color: #333333;
+    font-size: 14px;
+    left: 62%;
+    line-height: 1.35;
+    opacity: 0;
+    padding: 12px 16px;
+    position: absolute;
+    transform: translateX(-50%);
+    transition: opacity 0.4s ease;
+    width: 640px;
+    z-index: 6;
+}
+.ff-note strong {
+    color: #b3121b;
+    display: block;
+    margin-bottom: 3px;
+}
+.ba-fall2:has(.ff-s5.visible) .ff-note {
+    opacity: 1;
+}
+
+/* Fakten wieder nebeneinander (Zeile), unter dem Bagger */
+.ba-fall2:has(.ff-s4.visible) .ff-facts {
+    bottom: auto;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: flex-start;
+    left: 3%;
+    top: 64%;
+    transform: none;
+    width: auto;
+}
+
+/* Erklär-Kasten horizontal zentriert (zwischen Bildern und Folienrand) */
+.ff-note {
+    left: 50%;
+}
+
+/* Erklär-Kasten neben die Fakten (rechts daneben, mit Abstand) –
+   top 65 %, damit er unter den Bildunterschriften von (a)/(b) bleibt */
+.ff-note {
+    bottom: auto;
+    left: 40%;
+    top: 65%;
+    transform: none;
+    width: 580px;
+}
+
+/* Pfeil vom "?" auf den Kasten (erscheint mit Klick 5) –
+   läuft unten herum, von links ("?") nach rechts (Kasten) */
+.ff-note-arrow {
+    height: 96px;
+    left: 18%;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 74%;
+    transition: opacity 0.4s ease;
+    width: 260px;
+    z-index: 7;
+}
+.ba-fall2:has(.ff-s5.visible) .ff-note-arrow {
+    opacity: 1;
+}
+
+/* ===== Folie 16 – Was wurde erreicht? (Kapitel 7) ===== */
+.ba-res-fq {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.ba-res-fcard {
+    background: #f7fbff;
+    border: 1px solid #9cc2e6;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 14px;
+    min-height: 140px;
+    padding: 16px 20px 18px 20px;
+}
+
+.ba-res-fcard .ba-res-badge {
+    align-items: center;
+    background: #00549f;
+    border-radius: 50%;
+    color: #ffffff;
+    display: inline-flex;
+    font-size: 20px;
+    font-weight: 700;
+    grid-column: 1;
+    grid-row: 1;
+    height: 48px;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    width: 48px;
+}
+
+.ba-res-fcard strong {
+    align-self: center;
+    color: #111111;
+    display: block;
+    font-size: 23px;
+    grid-column: 2;
+    grid-row: 1;
+    line-height: 1.18;
+    margin: 0;
+}
+
+.ba-res-fcard > span:not(.ba-res-badge) {
+    color: #444444;
+    display: block;
+    font-size: 19px;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    line-height: 1.38;
+    margin-top: 16px;
+}
+
+.ba-res-proof {
+    background: #eef5fc;
+    border: 1px solid #9cc2e6;
+    border-radius: 10px;
+    margin-top: 14px;
+    padding: 12px 15px;
+}
+
+.ba-res-proof-head {
+    color: #00549f;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.ba-res-proof-row {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.ba-res-proof-row > div {
+    background: #ffffff;
+    border: 1px solid #c9ddf1;
+    border-radius: 8px;
+    padding: 9px 12px;
+}
+
+.ba-res-proof-row strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+.ba-res-num strong {
+    color: #00549f;
+    font-size: 26px;
+    line-height: 1.05;
+}
+
+.ba-res-va strong {
+    color: #8a5a00;
+}
+
+.ba-res-vb strong {
+    color: #2f6b34;
+}
+
+.ba-res-proof-row span {
+    color: #444444;
+    display: block;
+    font-size: 14px;
+    line-height: 1.25;
+}
+
+.ba-res-open {
+    color: #8a6d3b;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+/* Folie 13 – Klick 1: statt Bagger verkleinern → Bagger nach links + Projekt-Stichpunkte rechts */
+.ba-fall2:has(.ff-s1.visible) .ff-bagger {
+    left: 27%;
+    transform: translate(-50%, -50%);
+}
+
+.ff-bagger-points {
+    left: 70%;
+    list-style: disc;
+    margin: 0;
+    opacity: 0;
+    padding-left: 22px;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.4s ease;
+    width: 540px;
+}
+.ff-bagger-points li {
+    color: #333333;
+    font-size: 18px;
+    line-height: 1.35;
+    margin-bottom: 16px;
+}
+.ba-fall2:has(.ff-s1.visible) .ff-bagger-points { opacity: 1; }
+.ba-fall2:has(.ff-s2.visible) .ff-bagger-points { opacity: 0; }
+
+/* Backup: Vergleich Kompaktheitsmaße (Abb. 4.2) */
+.ba-kompakt-figure {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+.reveal .slides section.template-slide.ba-slide .ba-kompakt-figure img {
+    background: #ffffff;
+    max-height: 350px;
+    max-width: 92%;
+    width: auto;
+}
+
+.ba-kompakt-note {
+    background: #eef5fc;
+    border-left: 4px solid #00549f;
+    border-radius: 6px;
+    font-size: 16px;
+    line-height: 1.35;
+    margin: 14px auto 0;
+    padding: 10px 16px;
+    width: 92%;
+}
+
+/* Backup: Kapitel 5 – ergänzende Formeln */
+.ba-k5-grid {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.ba-k5-card {
+    background: #ffffff;
+    border: 1px solid #9cc2e6;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 6px 12px;
+}
+
+.ba-k5-wide {
+    grid-column: 1 / -1;
+}
+
+.ba-slide .ba-k5-card h4 {
+    color: #00549f;
+    font-size: 13.5px;
+    margin: 0 0 3px;
+}
+
+.ba-k5-card small {
+    color: #6a7682;
+    display: block;
+    font-size: 11.5px;
+    margin-top: 2px;
+}
+
+.ba-k5-note {
+    color: #8a6d3b;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.ba-k5-symbols {
+    background: #f4f6f8;
+    border-radius: 6px;
+    color: #444444;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 6px;
+    padding: 6px 10px;
+}
+
+/* Backup: Manuelle Referenz – interaktive 3D-Ansicht */
+.mr-fig {
+    margin: 0;
+    text-align: center;
+}
+
+.reveal .slides section.template-slide.ba-slide .mr-frame {
+    background: #ffffff;
+    border: 1px solid #e3e9ef;
+    border-radius: 8px;
+    display: block;
+    height: 400px;
+    width: 100%;
+}
+
+.mr-fig figcaption {
+    color: #555555;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+/* Backup: Wirkflächeneigenschaften nach Scholl */
+.ba-wfe-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 20px;
+}
+
+.ba-wfe-chip {
+    background: #f4f6f8;
+    border: 1px solid #c3ccd4;
+    border-radius: 10px;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 24px 10px;
+    text-align: center;
+}
+
+.ba-wfe-chip.ba-wfe-abs {
+    background: #eef5fc;
+    border-color: #9cc2e6;
+    color: #00549f;
+}
+
+.ba-wfe-chip.ba-wfe-opt {
+    background: #f0f8f1;
+    border-color: #cfe3d0;
+    color: #2f6b34;
+}
+
+.ba-wfe-chip.ba-wfe-hyb {
+    background: #fdf6ea;
+    border-color: #ead9bd;
+    color: #8a5a00;
+}
+
+.ba-wfe-legend {
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-top: 18px;
+}
+
+.ba-wfe-key {
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 1px 10px;
+}
+
+.ba-wfe-key.ba-wfe-abs { background: #eef5fc; color: #00549f; }
+.ba-wfe-key.ba-wfe-opt { background: #f0f8f1; color: #2f6b34; }
+.ba-wfe-key.ba-wfe-hyb { background: #fdf6ea; color: #8a5a00; }

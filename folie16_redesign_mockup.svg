@@ -1,0 +1,68 @@
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="1280" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="60" y="56" font-size="29" font-weight="700" fill="#111111">Was wurde erreicht?</text>
+  <text x="60" y="84" font-size="17" fill="#555555">Drei Forschungsfragen beantwortet – und am realen Fallbeispiel gezeigt</text>
+  <rect x="60" y="98" width="1160" height="3" fill="#00549f"/>
+
+  <!-- Reihe 1: 3 Forschungsfragen -->
+  <g>
+    <!-- F1 -->
+    <rect x="60" y="120" width="372" height="150" rx="10" fill="#f7fbff" stroke="#9cc2e6"/>
+    <circle cx="94" cy="154" r="17" fill="#00549f"/><text x="94" y="160" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">F1</text>
+    <text x="122" y="160" font-size="17" font-weight="700" fill="#111">Variable Optionen</text>
+    <text x="82" y="196" font-size="14" fill="#444">Intervallbasierte Modellierung:</text>
+    <text x="82" y="218" font-size="14" fill="#444">mehrere Material- &amp; Positions-</text>
+    <text x="82" y="240" font-size="14" fill="#444">optionen je Wirkfläche.</text>
+
+    <!-- F2 -->
+    <rect x="454" y="120" width="372" height="150" rx="10" fill="#f7fbff" stroke="#9cc2e6"/>
+    <circle cx="488" cy="154" r="17" fill="#00549f"/><text x="488" y="160" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">F2</text>
+    <text x="516" y="160" font-size="17" font-weight="700" fill="#111">Ein gemeinsames Modell</text>
+    <text x="476" y="196" font-size="14" fill="#444">Zuordnung, Material &amp; Position</text>
+    <text x="476" y="218" font-size="14" fill="#444">gekoppelt als ein MILP</text>
+    <text x="476" y="240" font-size="14" fill="#444">(Kapitel 5).</text>
+
+    <!-- F3 -->
+    <rect x="848" y="120" width="372" height="150" rx="10" fill="#f7fbff" stroke="#9cc2e6"/>
+    <circle cx="882" cy="154" r="17" fill="#00549f"/><text x="882" y="160" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">F3</text>
+    <text x="910" y="160" font-size="17" font-weight="700" fill="#111">Harte Regeln integriert</text>
+    <text x="870" y="196" font-size="14" fill="#444">ML/CL, Mindestgröße und</text>
+    <text x="870" y="218" font-size="14" fill="#444">Bauraum direkt im Modell</text>
+    <text x="870" y="240" font-size="14" fill="#444">erzwungen (nicht nachgefiltert).</text>
+  </g>
+
+  <!-- Reihe 2: Nachweis am Fallbeispiel -->
+  <rect x="60" y="292" width="1160" height="176" rx="10" fill="#eef5fc" stroke="#9cc2e6"/>
+  <text x="82" y="324" font-size="16" font-weight="700" fill="#00549f">Nachweis am Fallbeispiel „Dezentrale Hydraulik II" · 94 Wirkflächen</text>
+
+  <rect x="82" y="342" width="360" height="108" rx="8" fill="#ffffff" stroke="#c9ddf1"/>
+  <text x="102" y="392" font-size="34" font-weight="700" fill="#00549f">~37 %</text>
+  <text x="102" y="418" font-size="13.5" fill="#444">kleinere Bounding-Box durch</text>
+  <text x="102" y="437" font-size="13.5" fill="#444">Nutzung der Positionsspielräume</text>
+
+  <rect x="460" y="342" width="360" height="108" rx="8" fill="#ffffff" stroke="#c9ddf1"/>
+  <text x="480" y="372" font-size="17" font-weight="700" fill="#8a5a00">Variante A</text>
+  <text x="480" y="400" font-size="13.5" fill="#444">reproduziert die Referenz und</text>
+  <text x="480" y="419" font-size="13.5" fill="#444">integriert funktionsübergreifende</text>
+  <text x="480" y="438" font-size="13.5" fill="#444">Wirkflächen.</text>
+
+  <rect x="838" y="342" width="360" height="108" rx="8" fill="#ffffff" stroke="#c9ddf1"/>
+  <text x="858" y="372" font-size="17" font-weight="700" fill="#2f6b34">Variante B</text>
+  <text x="858" y="400" font-size="13.5" fill="#444">erweiterte Materialauswahl →</text>
+  <text x="858" y="419" font-size="13.5" fill="#444">kompaktere Lösung mit</text>
+  <text x="858" y="438" font-size="13.5" fill="#444">weniger Gruppen.</text>
+
+  <!-- Offen -->
+  <text x="60" y="502" font-size="13.5" fill="#8a6d3b">Offen: Validierung, da für Wirkflächengruppen keine eindeutige Ground Truth existiert.</text>
+
+  <!-- Takeaway -->
+  <rect x="60" y="556" width="1160" height="2" fill="#00549f"/>
+  <text x="60" y="590" font-size="19" font-weight="700" fill="#111">Intervallbasiertes Clustering als MILP: geeignet zur automatisierten Bauteilstrukturierung in MBSE. Zielsetzung erfüllt.</text>
+
+  <!-- Footer -->
+  <rect x="60" y="672" width="1160" height="2" fill="#d3dae1"/>
+  <text x="60" y="694" font-size="12" fill="#8a97a3">Folie 16 · Redesign „Was wurde erreicht?" (Kapitel 7) · Jan Michael Hendriks</text>
+  <text x="1220" y="694" font-size="12" fill="#8a97a3" text-anchor="end">Lehrstuhl für Software Engineering · RWTH Aachen</text>
+</svg>

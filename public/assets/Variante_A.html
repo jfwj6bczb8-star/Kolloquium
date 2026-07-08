@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <title>Cluster 3D - Minimal</title>
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="vendor/plotly-2.35.2.min.js"></script>
+  <script>window.Plotly || document.write('<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"><\/script>');</script>
   <style>
     html, body { width: 100%; height: 100%; margin: 0; }
     #cluster3d { width: 100vw; height: 100vh; }
 
     .plot-controls {
+      display: none; /* auf der Folie ausgeblendet */
       position: fixed;
       left: 12px;
       top: 12px;
@@ -198,6 +200,20 @@
       applyStableSceneLayout();
       setAxisFontSize(axisFontSlider.value);
       setPreset(defaultCameraName);
+      zoomInitialCamera();
+    }
+
+    // Folienansicht: näher ans Objekt (weniger weiße Ränder), Kontroll-Buttons ausgeblendet
+    function zoomInitialCamera() {
+      const f = 0.55;
+      const cam = cloneCamera(cameraPresets[defaultCameraName]);
+      const c = cam.center || { x: 0, y: 0, z: 0 };
+      cam.eye = {
+        x: c.x + (cam.eye.x - c.x) * f,
+        y: c.y + (cam.eye.y - c.y) * f,
+        z: c.z + (cam.eye.z - c.z) * f
+      };
+      Plotly.relayout(plot, { "scene.camera": cam });
     }
 
     Plotly.newPlot("cluster3d", traces, layout, {responsive: true, displayModeBar: false}).then(init3DControls);

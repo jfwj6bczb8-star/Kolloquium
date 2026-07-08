@@ -40,11 +40,10 @@ export function applyTemplateChrome(slideContainer) {
 }
 
 const phaseSteps = [
-    "Kontext",
-    "Problem",
-    "Abstrahieren",
-    "Modellieren",
-    "Implementieren",
+    "Motivation",
+    "Stand der Technik",
+    "Problemstellung",
+    "Lösungsverfahren",
     "Auswerten"
 ];
 
